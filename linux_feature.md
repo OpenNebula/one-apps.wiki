@@ -32,9 +32,12 @@ CONTEXT = [
 
 When OpenNebula finds this option it adds the IP information for each of the network interfaces configured plus extra information that resides in the Virtual Network template, like DNS, gateway and network mask.
 
+> [!WARNING]
+> When having several NICs with GATEWAY defined, it is important to have different `METRIC` attributes on each. If this attribute is missing, they will default to the same value and that could cause issues with certain `NETCFG_TYPE` network configuration types.
+
 ### Guest Network Management Service
 
-The context scripts provide flexibility in selecting the guest network management service, responsible for assigning IP addresses, configuring routes, and initializing interfaces within the guest OS. By setting the context variable `NETCFG_TYPE`, users can choose from various network configuration types. 
+The context scripts provide flexibility in selecting the guest network management service, responsible for assigning IP addresses, configuring routes, and initializing interfaces within the guest OS. By setting the context variable `NETCFG_TYPE`, users can choose from various network configuration types.
 
 > [!IMPORTANT]
 > The default behavior, when `NETCFG_TYPE` is empty, involves autodetection to determine the most suitable configuration type for the platform. Only set the configuration type if you have specific requirements for a given type.
