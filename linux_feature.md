@@ -69,29 +69,27 @@ For IPv6:
 
 It's important to note that selectable configuration types and IP configuration methods are **limited to the following specific platforms**:
 
-| Platform                                                      | Network Type (`NETCFG_TYPE`)              |
-|---------------------------------------------------------------|-------------------------------------------|
-| Alpine Linux 3.15+                                            | `interfaces`                              |
-| ALT Linux p9, p10                                             | `networkd`, `nm`                          |
-| Amazon Linux 2                                                | `scripts`                                 |
-| Debian 10+                                                    | `interfaces`, `netplan`, `nm`, `networkd` |
-| Devuan 3,4                                                    | `interfaces`                              |
-| Fedora 36+                                                    | `scripts`, `nm`, `networkd`               |
-| FreeBSD 12+                                                   | `bsd`                                     |
-| openSUSE 15                                                   | `scripts`                                 |
-| RHEL-like 7 (CentOS, Oracle Linux)                            | `scripts`                                 |
-| RHEL-like 8 (CentOS, Oracle/Rocky/AlmaLinux)                  | `nm`, `scripts`, `networkd`               |
-| RHEL-like 9 (CentOS Stream 9, Oracle/Rocky/AlmaLinux)         | `nm`, `networkd`                          |
-| Ubuntu 20.04, 22.04                                           | `netplan`, `networkd`, `nm`, `interfaces` |
+| Platform                                             | Network Type (`NETCFG_TYPE`)              |
+| ---------------------------------------------------- | ----------------------------------------- |
+| Alpine                                               | `interfaces`                              |
+| ALT                                                  | `networkd`, `nm`                          |
+| Amazon Linux                                         | `scripts`                                 |
+| Debian 12                                            | `netplan`, `networkd`, `interfaces`, `nm` |
+| Debian 11-                                           | `interfaces`, `netplan`, `nm`, `networkd` |
+| Devuan                                               | `interfaces`, `netplan`, `nm`, `networkd` |
+| FreeBSD                                              | `bsd`                                     |
+| openSUSE, SLES, SLED                                 | `scripts`                                 |
+| RHEL-like   (Fedora, CentOS, Oracle/Rocky/AlmaLinux) | `nm`, `networkd`, `scripts`               |
+| Ubuntu                                               | `netplan`, `networkd`, `interfaces`, `nm` |
 
 (other platforms not listed above are not supported for using `NETCFG_TYPE` nor `METHOD`/`IP6_METHOD`!):
 
-Known Issues:
+## Known Issues
 
 - Alpine Linux: `IP6_METHOD=dhcp` runs DHCPv4 client instead of DHCPv6,
-- Debian 10: `NETCFG_TYPE=netplan` with **networkd** doesn't configure IPv6 (only) SLAAC (`IP6_METHOD=auto`) when no IPv4 is configured,
+- Alt Linux: `DEV_PREFIX=vd` is the only `DEV_PREFIX` that results in a booting OS.
 - Debian/Ubuntu: `NETCFG_TYPE=netplan` with **NetworkManager** might not configure IPv6 SLAAC (`IP6_METHOD=auto`) for hot-plugged interfaces,
-- Debian 10 and Ubuntu 18.04, 20.04: might trigger DHCPv6 with `IP6_METHOD=auto`
+- Ubuntu 20.04: might trigger DHCPv6 with `IP6_METHOD=auto`
   - on `NETCFG_TYPE=netplan` with **networkd**,
   - on `NETCFG_TYPE=networkd`.
 
