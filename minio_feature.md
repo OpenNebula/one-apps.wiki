@@ -50,39 +50,39 @@ Then update the template to use the persistent image:
 
 ```
     CONTEXT=[
-    NETWORK="YES",
-    ONEAPP_MINIO_HOSTNAME="$ONEAPP_MINIO_HOSTNAME",
-    ONEAPP_MINIO_OPTS="$ONEAPP_MINIO_OPTS",
-    ONEAPP_MINIO_ROOT_PASSWORD="$ONEAPP_MINIO_ROOT_PASSWORD",
-    ONEAPP_MINIO_ROOT_USER="$ONEAPP_MINIO_ROOT_USER",
-    ONEAPP_MINIO_TLS_CERT="$ONEAPP_MINIO_TLS_CERT",
-    ONEAPP_MINIO_TLS_KEY="$ONEAPP_MINIO_TLS_KEY",
-    SSH_PUBLIC_KEY="$USER[SSH_PUBLIC_KEY]" ]
+        NETWORK="YES",
+        ONEAPP_MINIO_HOSTNAME="$ONEAPP_MINIO_HOSTNAME",
+        ONEAPP_MINIO_OPTS="$ONEAPP_MINIO_OPTS",
+        ONEAPP_MINIO_ROOT_PASSWORD="$ONEAPP_MINIO_ROOT_PASSWORD",
+        ONEAPP_MINIO_ROOT_USER="$ONEAPP_MINIO_ROOT_USER",
+        ONEAPP_MINIO_TLS_CERT="$ONEAPP_MINIO_TLS_CERT",
+        ONEAPP_MINIO_TLS_KEY="$ONEAPP_MINIO_TLS_KEY",
+        SSH_PUBLIC_KEY="$USER[SSH_PUBLIC_KEY]" ]
     CPU="1"
     DISK=[
-    DEV_PREFIX="vd",
-    IMAGE="service-MinIO",
+        DEV_PREFIX="vd",
+        IMAGE="service-MinIO",
     IMAGE_UNAME="oneadmin" ]
     DISK=[
-    IMAGE="MinIO-disk-1",
-    IMAGE_UNAME="oneadmin" ]
+        IMAGE="MinIO-disk-1",
+        IMAGE_UNAME="oneadmin" ]
     GRAPHICS=[
-    LISTEN="0.0.0.0",
-    TYPE="VNC" ]
+        LISTEN="0.0.0.0",
+        TYPE="VNC" ]
     HOT_RESIZE=[
     CPU_HOT_ADD_ENABLED="NO",
     MEMORY_HOT_ADD_ENABLED="NO" ]
     HYPERVISOR="kvm"
-    LOGO="images/logos/minio.png"
+    LOGO="images/logos/ubuntu.png"
     MEMORY="2048"
     MEMORY_UNIT_COST="MB"
     USER_INPUTS=[
-    ONEAPP_MINIO_HOSTNAME="O|text|MinIO hostname for TLS certificate| |localhost,minio-*.example.net",
-    ONEAPP_MINIO_OPTS="O|text|Additional commandline options for MinIO server| |--console-address :9001",
-    ONEAPP_MINIO_ROOT_PASSWORD="O|password|MinIO root user password for MinIO server",
-    ONEAPP_MINIO_ROOT_USER="O|text|MinIO root user for MinIO server| |myminioadmin",
-    ONEAPP_MINIO_TLS_CERT="O|text64|MinIO TLS certificate (.crt)| |",
-    ONEAPP_MINIO_TLS_KEY="O|text64|MinIO TLS key (.key)| |" ]
+        ONEAPP_MINIO_HOSTNAME="O|text|MinIO hostname for TLS certificate| |localhost,minio-*.example.net",
+        ONEAPP_MINIO_OPTS="O|text|Additional commandline options for MinIO server| |--console-address :9001",
+        ONEAPP_MINIO_ROOT_PASSWORD="O|password|MinIO root user password for MinIO server",
+        ONEAPP_MINIO_ROOT_USER="O|text|MinIO root user for MinIO server| |myminioadmin",
+        ONEAPP_MINIO_TLS_CERT="O|text64|MinIO TLS certificate (.crt)| |",
+        ONEAPP_MINIO_TLS_KEY="O|text64|MinIO TLS key (.key)| |" ]
 ```
 
 To configure a Single-Node Multi-Drive instance with persistent storage, just create a persistent image for each disk on the deployment and add them to the VM template.
