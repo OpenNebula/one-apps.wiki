@@ -8,7 +8,7 @@ This appliance deploys a Single-Node Single-Drive or a Single-Node Multi-Drive M
 
 The latest version of MinIO appliance can be downloaded from the OpenNebula public Marketplace:
 
-* TODO add links
+* [Service MinIO](http://marketplace.opennebula.io/appliance/e2c4538a-1e7a-11ef-949c-97e1d7dcfb6f)
 
 ## Components
 
