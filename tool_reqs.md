@@ -47,6 +47,7 @@ The following ansible tasks can be included in your playbooks to automate the in
 - name: Install OS packages
   ansible.builtin.package:
     name: "{{ _packages[ansible_os_family] }}"
+    update_cache: true
   vars:
     _packages:
       Debian: [bash, cloud-utils, genisoimage, libguestfs0, libguestfs-tools, make, nginx, qemu-utils, rpm, rsync, ruby, qemu, qemu-system-x86]
