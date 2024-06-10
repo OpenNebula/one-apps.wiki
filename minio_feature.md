@@ -4,6 +4,7 @@ This appliance comes with a preinstalled MinIO service, including the following 
 
 - Based on the latest MinIO release on Ubuntu 22.04 LTS
 - TLS enabled by default
+- Single-Drive and Multi-Drive deployment
 
 ## Contextualization
 The contextualization parameters ([Context Section](https://docs.opennebula.io/6.8/management_and_operations/references/template.html#template-context)) in the VM template controls the configuration of the service, see the table below:
