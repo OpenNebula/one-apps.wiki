@@ -25,7 +25,7 @@ Available services:
     service_Wordpress service_VRouter service_OneKE service_OneKEa
 ```
 
-The build must be done as the user `root`, otherwise the postprocessing stage where the machine ID is erased will fail.
+**IMPORTANT: The build must be done as the user `root`** (i.e. `sudo make ubuntu2204` to create a ubuntu2204 image), otherwise the postprocessing stage will fail. In this stage the user must have chroot permissions to delete the machine ID and some other unneeded data from the image.
 
 The products of the building process are stored in the following folders:
 * Linux context packages in `context-linux/out/` folder
