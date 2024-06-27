@@ -430,9 +430,13 @@ provider "opennebula" {
   password      = var.one_password
 }
 
+resource "random_id" "oneke" {
+  byte_length = 4
+}
+
 resource "opennebula_image" "oneke" {
   for_each     = local.md5_to_url
-  name         = "${local.name} ${each.key}"
+  name         = "${local.name} ${each.key} ${random_id.oneke.id}"
   datastore_id = 1
   persistent   = false
   permissions  = 642
@@ -443,7 +447,7 @@ resource "opennebula_image" "oneke" {
 
 resource "opennebula_template" "oneke" {
   for_each = local.roles
-  name     = "${local.name} ${each.key}"
+  name     = "${local.name} ${each.key} ${random_id.oneke.id}"
   cpu      = try(each.value["opennebula_template"].CPU, null)
   vcpu     = try(each.value["opennebula_template"].VCPU, null)
   memory   = try(each.value["opennebula_template"].MEMORY, null)
@@ -474,7 +478,7 @@ resource "opennebula_template" "oneke" {
 }
 
 resource "opennebula_service_template" "oneke" {
-  name        = local.name
+  name        = "${local.name} ${random_id.oneke.id}"
   permissions = 642
   uname       = "oneadmin"
   gname       = "oneadmin"
@@ -492,7 +496,7 @@ resource "opennebula_service_template" "oneke" {
 }
 
 resource "opennebula_service" "oneke" {
-  name        = local.name
+  name        = "${local.name} ${random_id.oneke.id}"
   template_id = opennebula_service_template.oneke.id
   extra_template = jsonencode({
     networks_values = [
