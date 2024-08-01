@@ -142,6 +142,11 @@ NAME = MyBackend
 ...
 NIC = [ NETWORK = "private" ]
 
+# The ONEGATE_* values below are created inside the "User Template" of the backend VM.
+
+ONEGATE_LB0_IP = "<ETH0_EP0>"
+ONEGATE_LB0_PORT = 80
+
 CONTEXT = [
   ...
   NETWORK = YES,
@@ -154,13 +159,6 @@ CONTEXT = [
 Once the VM is created look for the assigned IP in the ``private`` network (for example let's assume it is 172.20.0.133) and update the user template contents with the IP/PORT pairs (e.g. `onevm update`):
 
 ```dosini
-# The ONEGATE_* values below are created inside the "User Template" of the backend VM.
-
-ONEGATE_LB0_IP = "<ETH0_EP0>"
-ONEGATE_LB0_PORT = 80
-
-# Dynamic backends:
-
 ONEGATE_LB0_SERVER_HOST = "172.20.0.133"
 ONEGATE_LB0_SERVER_PORT = 8080
 ```
@@ -180,6 +178,11 @@ NAME = MyBackend
 ...
 NIC = [ NETWORK = "private" ]
 
+# The ONEGATE_* values below are created inside the "User Template" of the backend VM.
+
+ONEGATE_HAPROXY_LB0_IP = "<ETH0_EP0>"
+ONEGATE_HAPROXY_LB0_PORT = 80
+
 CONTEXT = [
   ...
   NETWORK = YES,
@@ -191,13 +194,6 @@ CONTEXT = [
 
 And then update it with the target IP/PORT pairs (e.g. `onevm update`):
 ```dosini
-# The ONEGATE_* values below are created inside the "User Template" of the backend VM.
-
-ONEGATE_HAPROXY_LB0_IP = "<ETH0_EP0>"
-ONEGATE_HAPROXY_LB0_PORT = 80
-
-# Dynamic backends:
-
 ONEGATE_HAPROXY_LB0_SERVER_HOST = "172.20.0.133"
 ONEGATE_HAPROXY_LB0_SERVER_PORT = 8080
 ```
