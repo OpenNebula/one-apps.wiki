@@ -130,7 +130,8 @@ CONTEXT = [
 The procedure is as follows:
 
 1. Add `ONEAPP_VNF_LB_ONEGATE_ENABLED="YES"` or `ONEAPP_VNF_HAPROXY_ONEGATE_ENABLED="YES"` to the Virtual Router context, to set one or both LBs in the **dynamic** mode.
-2. Create a new Virtual Machine that includes the IP/HOST, and PORT pairs; and ``BACKEND = YES`` in its ``CONTEXT`` attribute (not required in OneFlow).
+2. Create a new Virtual Machine that includes ``BACKEND = YES`` in its ``CONTEXT`` attribute (not required in OneFlow).
+3. Update the VM to include the IP/HOST, and PORT pairs with the target IP
 
 ### Keepalived LVS
 
@@ -141,16 +142,6 @@ NAME = MyBackend
 ...
 NIC = [ NETWORK = "private" ]
 
-# The ONEGATE_* values below are created inside the "User Template" of the backend VM.
-
-ONEGATE_LB0_IP = "<ETH0_EP0>"
-ONEGATE_LB0_PORT = 80
-
-# Dynamic backends:
-
-ONEGATE_LB0_SERVER_HOST = "$NIC[IP, NETWORK=\"private\"]"
-ONEGATE_LB0_SERVER_PORT = 8080
-
 CONTEXT = [
   ...
   NETWORK = YES,
@@ -158,6 +149,20 @@ CONTEXT = [
   BACKEND = YES, # NOTE: This isn't required when running inside OneFlow.
   ...
 ]
+```
+
+Once the VM is created look for the assigned IP in the ``private`` network (for example let's assume it is 172.20.0.133) and update the user template contents with the IP/PORT pairs (e.g. `onevm update`):
+
+```dosini
+# The ONEGATE_* values below are created inside the "User Template" of the backend VM.
+
+ONEGATE_LB0_IP = "<ETH0_EP0>"
+ONEGATE_LB0_PORT = 80
+
+# Dynamic backends:
+
+ONEGATE_LB0_SERVER_HOST = "172.20.0.133"
+ONEGATE_LB0_SERVER_PORT = 8080
 ```
 
 > [!NOTE]
@@ -175,16 +180,6 @@ NAME = MyBackend
 ...
 NIC = [ NETWORK = "private" ]
 
-# The ONEGATE_* values below are created inside the "User Template" of the backend VM.
-
-ONEGATE_HAPROXY_LB0_IP = "<ETH0_EP0>"
-ONEGATE_HAPROXY_LB0_PORT = 80
-
-# Dynamic backends:
-
-ONEGATE_HAPROXY_LB0_SERVER_HOST = "$NIC[IP, NETWORK=\"private\"]"
-ONEGATE_HAPROXY_LB0_SERVER_PORT = 8080
-
 CONTEXT = [
   ...
   NETWORK = YES,
@@ -192,6 +187,19 @@ CONTEXT = [
   BACKEND = YES, # NOTE: This isn't required when running inside OneFlow.
   ...
 ]
+```
+
+And then update it with the target IP/PORT pairs (e.g. `onevm update`):
+```dosini
+# The ONEGATE_* values below are created inside the "User Template" of the backend VM.
+
+ONEGATE_HAPROXY_LB0_IP = "<ETH0_EP0>"
+ONEGATE_HAPROXY_LB0_PORT = 80
+
+# Dynamic backends:
+
+ONEGATE_HAPROXY_LB0_SERVER_HOST = "172.20.0.133"
+ONEGATE_HAPROXY_LB0_SERVER_PORT = 8080
 ```
 
 ## Virtual Router Standalone vs OneFlow Modes.
