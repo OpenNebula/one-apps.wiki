@@ -188,6 +188,7 @@ CONTEXT = [
   NETWORK = YES,
   SSH_PUBLIC_KEY = "$USER[SSH_KEY]",
   BACKEND = YES, # NOTE: This isn't required when running inside OneFlow.
+  TOKEN = YES
   ...
 ]
 ```
@@ -196,6 +197,12 @@ And then update it with the target IP/PORT pairs (e.g. `onevm update`):
 ```dosini
 ONEGATE_HAPROXY_LB0_SERVER_HOST = "172.20.0.133"
 ONEGATE_HAPROXY_LB0_SERVER_PORT = 8080
+```
+
+This can be added as a start script on the VM template, so the VM is configured on instantiation:
+```dosini
+onegate vm update --data "ONEGATE_HAPROXY_LB0_SERVER_HOST=\"$ETH0_IP\""
+onegate vm update --data "ONEGATE_HAPROXY_LB0_SERVER_PORT=\"8080\""
 ```
 
 ## Virtual Router Standalone vs OneFlow Modes.
