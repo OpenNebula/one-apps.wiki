@@ -1,12 +1,12 @@
 # Overview
 
-The public [OpenNebula Marketplace](https://marketplace.opennebula.io/) includes easy-to-use appliances, which are preconfigured Virtual Machines that can be used to deploy different services. These appliance include the images with all necessary packages installed for the service run, including the OpenNebula contextualization packages and specific scripts that bring the service up on boot. This allows to customize the final service state by the cloud user via special contextualization parameters.
+The public [OpenNebula Marketplace](https://marketplace.opennebula.io/) includes easy-to-use appliances, which are preconfigured Virtual Machines that can be used to deploy different services. These appliances include the images with all necessary packages installed for the service to run, including the OpenNebula contextualization packages and specific scripts that bring the service up on boot. This allows users to customize the final service via special contextualization parameters.
 
 No security credentials are persisted in the distributed appliances. Initial passwords are provided via the contextualization parameters or are dynamically generated for each new virtual machine. No two virtual machines with default contextualization parameters share the same passwords or database credentials.
 
 ## Managing MarketPlace Appliances
 
-[In the following link](https://docs.opennebula.io/stable/marketplace/appliances/marketapps.html) you can find all the information about how to manage (browse, download and instantiate) a MarketPlace App from OpenNebula. The documentation in this project is dedicated to specific information of each App, as well as to describe the details about their internal operation.
+For details on how to manage (browse, download and instantiate) an OpenNebula Marketplace app, please see [Managing Marketplace Appliances](https://docs.opennebula.io/stable/marketplace/appliances/marketapps.html). The documentation in this project is designed to provide specifics for each App, as well as details on their internal operation.
 
 ## Appliance Life Cycle
 
@@ -27,7 +27,7 @@ To find out more about the service script and the appliance-specific contextuali
 
 ### Installation
 
-This stage was already done during the image build for all the appliance in the OpenNebula Marketplace. It includes the configuration of the package repositories and installation of all packages required by the service the appliance is meant to deliver.
+This stage was already performed during the image build for all the appliances in the OpenNebula Marketplace. It includes the configuration of the package repositories and installation of all packages required by the service the appliance is meant to deliver.
 
 For example for the [WordPress Appliance](wp_intro): install Apache, MySQL, download and extract WordPress
 
