@@ -39,9 +39,9 @@ KVM acceleration is required to build the appliances.
 
 It is recommended to install the latest version of Packer from [Hashicorp official repositories](https://developer.hashicorp.com/packer/tutorials/docker-get-started/get-started-install-cli#installing-packer). As a dependency, the Qemu Packer plugin will be installed as part of the build process.
 
-### Ansible Dependencies Installation
+### Installing Dependencies Through Ansible
 
-The following ansible tasks can be included in your playbooks to automate the installation of the one-apps repo dependencies:
+To automate the installation of the `one-apps` repo dependencies, you can include the following Ansible tasks in your playbooks:
 
 ```yaml
 - name: Install OS packages
