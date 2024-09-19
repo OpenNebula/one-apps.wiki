@@ -72,4 +72,4 @@ To automate the installation of the `one-apps` repo dependencies, you can includ
     creates: /usr/local/bin/fpm
 ```
 
-It is recommended that you use a recent ansible version. Ansible < 2.10 will not successfully execute the last step. This ansible tasks do not include the build requirements for generating the windows context packages.
+It is recommended that you use a recent Ansible version. Ansible < 2.10 will not successfully execute the last step. These Ansible tasks do not include the build requirements for generating the Windows context packages.
