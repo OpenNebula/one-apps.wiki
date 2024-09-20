@@ -12,6 +12,7 @@ The OneApps project gives you the possibility of easily building your own custom
 
 ## Contents
 
+* [OneApps Quick Intro](tool_quick_intro)
 * Build Instructions
   * [Requirements](tool_reqs)
   * [Using the build tools](tool_use)
