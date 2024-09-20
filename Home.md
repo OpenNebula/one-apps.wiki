@@ -1,11 +1,14 @@
 # OpenNebula Apps Documentation
 
-The OpenNebula Apps project offers a comprehensive suite of tools to construct specialized appliances tailored for your OpenNebula cloud environment. Within this repository, you'll find:
+OpenNebula [appliances](https://docs.opennebula.io/stable/marketplace/appliances/overview.html) are Virtual Machines designed to provide specific functions or deploy various services in an OpenNebula cloud. They are distributed through the [OpenNebula Marketplace](https://marketplace.opennebula.io/) and pre-configured to run on any OpenNebula infrastructure.
 
-* Contextualization packages designed for both Linux and Windows operating systems.
+The OneApps project gives you the possibility of easily building your own customized appliances, by providing the same tools used by OpenNebula to build them for the Marketplace. In the `one-apps` repository you will find:
+
+* Contextualization packages for Linux and Windows operating systems. These packages facilitate seamless integration of VM guests with OpenNebula by configuring networking, user accounts and SSH keys; running customized startup scripts, and performing various other operations.
 * Packer build scripts crafted to generate contextualized qcow2 disk images compatible with a variety of standard Linux OS distributions.
+* The OneKE Kubernetes distribution, which greatly streamlines deployment of Kubernetes, ensuring a more efficient and optimized experience.
 * The Virtual Router (VR) appliance, which delivers multiple virtualized network functions (VNFs) to enhance network operations in your cloud.
-* The OneKE appliance, which greatly streamlines deployment of Kubernetes, ensuring a more efficient and optimized experience.
+* Specialized appliances: the OpenNebula Wordpress appliance, the Harbor Container Registry, and the MiniIO S3 Appliance.
 
 ## Contents
 
