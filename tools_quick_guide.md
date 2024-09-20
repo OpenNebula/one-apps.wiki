@@ -191,18 +191,22 @@ The image is ready to import and in your OpenNebula Front-end.
 
 To use the image, copy it to your OpenNebula Front-end node.
 
-To copy the image into a datastore, as user `oneadmin` run:
+To import the image into a datastore, as user `oneadmin` run:
 
 ```
 oneimage create -d <datastore ID> --name one-apps_alpine320 --path /path/to/image/alpine320.qcow2
 ```
 
-Replace <datastore ID> and `/path/to/image` with the proper values.
+For example, importing to the default datastore:
+
+```
+oneimage create -d 1 --name one-apps_alpine320 --path /var/tmp/one/alpine320.qcow2
+```
 
 > [!NOTE]
-> Before copying, ensure to place the image in a directory where you are allowed to copy from. To check where to place it, run the below command for the datastore you wish to copy the image to:
+> Before copying, ensure to place the image in a directory where you are allowed to copy from. To check which directories are allowed, run the below command for the datastore you wish to copy the image to:
 > `onedatastore show <datastore ID>`
-> In the command output check the value of `RESTRICTED_DIRS` and `SAFE_DIRS`.
+> In the command output check the values of `RESTRICTED_DIRS` and `SAFE_DIRS`.
 
 To verify that the image was properly imported, run:
 
@@ -227,7 +231,7 @@ Now you can select a VM template to instantiate on the image. See available temp
 
 ```
 onetemplate list
-  ID USER     GROUP    NAME                                                                                                                                                                                  REGTIME
+  ID USER     GROUP    NAME                                                                                                       REGTIME
    4 oneadmin oneadmin Alpine Linux 3.17                                                                                          09/19 14:43:36
    2 oneadmin oneadmin Ubuntu 22.04                                                                                               08/11 12:38:48
    1 oneadmin oneadmin Ubuntu 24.04                                                                                               08/10 15:31:56
