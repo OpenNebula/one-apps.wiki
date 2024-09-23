@@ -6,7 +6,7 @@ This page is a quick guide to:
 * Build a Linux OS image
 * Deploy a VM to the new image
 
-This page is a brief high-level outline. For complete information on installing and using `one-apps` please refer to [Requirements](tool_reqs) and [Using the build tools](tool_use).
+This page presents a brief high-level outline. For complete information on installing and using `one-apps` please refer to [Requirements](tool_reqs) and [Using the build tools](tool_use).
 
 ## Installing Prerequisites on Debian-based Systems
 
