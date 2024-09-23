@@ -24,5 +24,5 @@ The context packages are actively tested for the following distributions:
 | Ubuntu                          | 20.04, 22.04                             |
 | Ubuntu Minimal                  | 20.04, 22.04                             |
 
-These packages may also function on other Linux versions or flavors not explicitly mentioned.
+These packages may also work on other Linux versions or flavors not explicitly mentioned.
 
