@@ -1,6 +1,6 @@
 # Using the build tools
 
-Building appliances and contextualization packages is made simple with the provided Makefile. To explore available options, just run `make help`:
+Building appliances and contextualization packages is made simple with the provided Makefile. To explore available options, in the `one-apps` directory run `make help`:
 
 ```
 Usage examples:
@@ -15,6 +15,14 @@ Usage examples:
     make context-linux     -- build context linux packages
     make context-windows   -- build windows linux packages
 
+Available distros:
+    alma8 alma9 alpine316 alpine317 alpine318 alpine319 alpine320
+    alt10 amazon2 amazon2023 debian11 debian12 devuan4 devuan5
+    fedora38 fedora39 fedora40 freebsd13 freebsd14 ol8 ol9
+    opensuse15 rocky8 rocky9 ubuntu2004 ubuntu2004min ubuntu2204
+    ubuntu2204min ubuntu2404 ubuntu2404min
+
++++
 Available distros:
     alma8 alma9 alpine316 alpine317 alpine318 alt9 alt10 amazon2
     centos7 centos8stream debian10 debian11 debian12 devuan3 devuan4
