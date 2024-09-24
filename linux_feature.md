@@ -1,6 +1,6 @@
 # Guest Contextualization Features
 
-The OpenNebula contextualization process plays a pivotal role in configuring various aspects of the VM guest during boot time. Leveraging information from the VM within the OpenNebula cloud, this package ensures streamlined integration. The OpenNebula contextualization process enables users to:
+The OpenNebula contextualization process plays a pivotal role in configuring various aspects of the guest VM at boot time. Contextualization packages ensure streamlined integration of the VM in the OpenNebula cloud, by leveraging information from the VM. The OpenNebula contextualization process enables users to:
 
 * Configure guest networking and hostname settings.
 * Set up user credentials for seamless VM access.
@@ -8,7 +8,7 @@ The OpenNebula contextualization process plays a pivotal role in configuring var
 * Resize disk partitions as needed.
 * Execute custom actions during boot.
 
-Configuration parameters are passed to the contextualization packages through the ``CONTEXT`` attribute of the virtual machine. The most common attributes are network configuration, user credentials or startup scripts. These parameters can be both added using the CLI to the template or using Sunstone Template wizard. Here is an example of the context section using the CLI:
+Configuration parameters are passed to the contextualization packages through the `CONTEXT` attribute of the virtual machine. The most common attributes are network configuration, user credentials or startup scripts. These parameters can be added to the template by using the CLI or the Sunstone Template Wizard. Below is an example of the context section in the CLI:
 
 ```dosini
 
@@ -22,7 +22,7 @@ Configuration parameters are passed to the contextualization packages through th
 
 ## Network Configuration
 
-OpenNebula does not rely on a DHCP server to configure networking in the Virtual Machines. To do this configuration it injects the network information in the contextualization section. This is done with option ``NETWORK = "YES"``:
+OpenNebula does not rely on a DHCP server to configure networking in the Virtual Machines. Instead, it injects the network information in the contextualization section. This is activated by the option `NETWORK = "YES"`:
 
 ```dosini
 CONTEXT = [
@@ -30,13 +30,13 @@ CONTEXT = [
 ]
 ```
 
-When OpenNebula finds this option it adds the IP information for each of the network interfaces configured plus extra information that resides in the Virtual Network template, like DNS, gateway and network mask.
+When OpenNebula finds this option, it adds the IP information for each of the configured network interface, plus extra information that resides in the Virtual Network template such as DNS, gateway and network mask.
 
 > [!IMPORTANT]
-> VM NIC and Virtual Networks can define multiple attributes that are passed through `CONTEXT` to the guest OS, like `GATEWAY`, `DNS` or `METRIC`, please [check the complete list here](https://docs.opennebula.io/stable/management_and_operations/references/vnet_template.html#contextualization-attributes) for setting up the guest interfaces.
+> VM NIC and Virtual Networks can define multiple attributes that are passed through `CONTEXT` to the guest OS, such as `GATEWAY`, `DNS` or `METRIC`. To set up the guest interfaces, please check the documentation for the [complete list](https://docs.opennebula.io/stable/management_and_operations/references/vnet_template.html#contextualization-attributes).
 
 > [!WARNING]
-> When having several NICs with GATEWAY defined, it is important to have different `METRIC` attributes on each. If this attribute is missing, they will default to the same value and that could cause issues with certain `NETCFG_TYPE` network configuration types.
+> When having several NICs with GATEWAY defined, it is important to define different `METRIC` values for each. If this attribute is missing, the NICs will default to the same value, which could cause issues with certain `NETCFG_TYPE` network configuration types.
 
 ### Guest Network Management Service
 
