@@ -1,8 +1,9 @@
-# Using the build tools
+# Using the Build Tools
 
 Building appliances and contextualization packages is made simple with the provided Makefile. To explore available options, in the `one-apps` directory run `make help`:
 
 ```
+one-apps$ make help
 Usage examples:
     make <distro>          -- build just one distro
     make <service>         -- build just one service
@@ -26,27 +27,28 @@ Available services:
     service_Wordpress service_VRouter service_OneKE service_OneKEa service_Harbor service_MinIO service_example
 ```
 
-**IMPORTANT: The build must be done as the user `root`** (i.e. `sudo make ubuntu2204` to create a ubuntu2204 image), otherwise the postprocessing stage will fail. In this stage the user must have chroot permissions to delete the machine ID and some other unneeded data from the image.
+> [!IMPORTANT]
+> You must run the build process as the `root` user (e.g. `sudo make ubuntu2404` to create an ubuntu2404 image), since the user needs chroot permissions to delete the machine ID and some unnecessary data from the image. If the build is not run as root, it will fail during the postprocessing stage.
 
 The products of the building process are stored in the following folders:
-* Linux context packages in `context-linux/out/` folder
-* Linux context packages in `context-windows/out/` folder
-* Appliance images in `export` folder
+* Linux context packages in the `context-linux/out/` folder
+* Linux context packages in the `context-windows/out/` folder
+* Appliance images in the `export` folder
 
-## Configuration options
+## Configuration Options
 
-Fine-tune the Makefile's behavior, such as defining the distributions to build or configuring output folders, by adjusting the following variables. Simply create a `Makefile.local` file and set the variables as needed:
+You can change configuration options by modifying variables in the Makefile. To do so, create a `Makefile.local` file and set the below variables as you need.
 
 | Variable              | Description                                                                                   |
 |-----------------------|-----------------------------------------------------------------------------------------------|
-| `VERSION`             | Defines the context packages version. Useful for releasing oficial packages                   |
+| `VERSION`             | Defines the context packages version. Useful for releasing official packages                  |
 | `RELEASE`             | Specifies the release version.                                                                |
 | `VERBOSE`             | Controls verbosity in logging for troubleshooting.                                            |
 | `PACKER_LOG`          | Enables logging for Packer builds.                                                            |
 | `PACKER_HEADLESS`     | Sets Packer to run in headless mode.                                                          |
 | `DISTROS`             | Lists supported Linux distributions for building.                                             |
 | `SERVICES`            | Lists service appliances available for building.                                              |
-| `DIR_BUILD`           | Default directory for building artifacts (out of packer)                                      |
+| `DIR_BUILD`           | Default directory for building artifacts with Packer.                                         |
 | `DIR_EXPORT`          | Default directory for storing produced artifacts.                                             |
 | `LINUX_CONTEXT_PACKAGES`         | Lists Linux context packages generated.                                            |
 | `WINDOWS_CONTEXT_PACKAGES`       | Lists Windows context packages generated.                                          |
