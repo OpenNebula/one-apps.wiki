@@ -2,7 +2,7 @@
 
 To effortlessly run a Linux Guest with pre-installed contextualization packages, simply download one of the pre-built appliances from the [OpenNebula Marketplace](https://marketplace.opennebula.io/appliance) via the Sunstone interface.
 
-Alternatively, if you prefer manual installation of the contextualization package, please refer to the instructions below.
+Alternatively, if you prefer to manually install the contextualization package please follow the instructions below.
 
 ### RHEL 8.x (CentOS/AlmaLinux/RockyLinux/Oracle Linux 8.x)
 ```bash
