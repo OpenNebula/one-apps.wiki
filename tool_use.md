@@ -22,15 +22,8 @@ Available distros:
     opensuse15 rocky8 rocky9 ubuntu2004 ubuntu2004min ubuntu2204
     ubuntu2204min ubuntu2404 ubuntu2404min
 
-+++
-Available distros:
-    alma8 alma9 alpine316 alpine317 alpine318 alt9 alt10 amazon2
-    centos7 centos8stream debian10 debian11 debian12 devuan3 devuan4
-    fedora37 fedora38 freebsd12 freebsd13 ol8 ol9 opensuse15 rocky8
-    rocky9 ubuntu2004 ubuntu2004min ubuntu2204 ubuntu2204min
-    
 Available services:
-    service_Wordpress service_VRouter service_OneKE service_OneKEa
+    service_Wordpress service_VRouter service_OneKE service_OneKEa service_Harbor service_MinIO service_example
 ```
 
 **IMPORTANT: The build must be done as the user `root`** (i.e. `sudo make ubuntu2204` to create a ubuntu2204 image), otherwise the postprocessing stage will fail. In this stage the user must have chroot permissions to delete the machine ID and some other unneeded data from the image.
