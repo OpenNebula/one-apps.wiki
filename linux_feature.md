@@ -40,10 +40,10 @@ When OpenNebula finds this option, it adds the IP information for each of the co
 
 ### Guest Network Management Service
 
-The context scripts provide flexibility in selecting the guest network management service, responsible for assigning IP addresses, configuring routes, and initializing interfaces within the guest OS. By setting the context variable `NETCFG_TYPE`, users can choose from various network configuration types.
+In the guest OS, the network management service is responsible for assigning IP addresses, configuring routes, and initializing interfaces. The contextualization package contains scripts that allow you to select the guest network management service, by setting the value of the context variable `NETCFG_TYPE`.
 
 > [!IMPORTANT]
-> The default behavior, when `NETCFG_TYPE` is empty, involves autodetection to determine the most suitable configuration type for the platform. Only set the configuration type if you have specific requirements for a given type.
+> Leave the value of `NETCFG_TYPE` empty unless you require a specific network configuration type. If `NETCFG_TYPE` is empty, the default behavior is to perform autodetection to determine the most suitable configuration type for the platform.
 
 The available network configuration types include:
 
@@ -56,14 +56,14 @@ The available network configuration types include:
 - `nm`: Manages NetworkManager.
 - `scripts`: Sets up legacy Red Hat-style configurations via `/etc/sysconfig/network-scripts/ifcfg-ethX` files.
 
-Users can also customize the method for configuring interface IP addresses through the NIC attribute `METHOD` for IPv4 and `IP6_METHOD` for IPv6. The supported methods include:
+Users can also customize the method for configuring interface IP addresses through the NIC attributes `METHOD` (for IPv4) and `IP6_METHOD` (for IPv6). The supported methods include:
 
-For IPv4:
+`METHOD` - IPv4:
 - Empty or `static`: Assigns static addresses based on context variables.
-- `dhcp`: Utilizes DHCPv4.
+- `dhcp`: Uses DHCPv4.
 - `skip`: Bypasses IPv4 configuration.
 
-For IPv6:
+`IP6_METHOD` - IPv6:
 - Empty or `static`: Assigns static addresses based on context variables.
 - `auto`: Enables SLAAC (Stateless Address Autoconfiguration).
 - `dhcp`: Facilitates SLAAC and DHCPv6.
@@ -86,7 +86,8 @@ It's important to note that selectable configuration types and IP configuration 
 | RHEL-like 9 (CentOS Stream 9, Oracle/Rocky/AlmaLinux)| `nm`, `networkd`                          |
 | Ubuntu                                               | `netplan`, `networkd`, `interfaces`, `nm` |
 
-(other platforms not listed above are not supported for using `NETCFG_TYPE` nor `METHOD`/`IP6_METHOD`!):
+> [!IMPORTANT]
+> Platforms not listed above do not support `NETCFG_TYPE` nor `METHOD`/`IP6_METHOD`.
 
 ### Known Issues
 
