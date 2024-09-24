@@ -50,7 +50,7 @@ Appliances are constructed using [Packer.io](https://www.packer.io/) templates, 
 
 * A Packer template file
 * Customization scripts (*.sh files)
-* cloud-init.yaml user data (if required)
+* `cloud-init.yaml` user data (if required)
 
 ```
 └── packer
@@ -68,40 +68,43 @@ Appliances are constructed using [Packer.io](https://www.packer.io/) templates, 
     │   └── variables.pkr.hcl
 ```
 
+If there are multiple versions of the same distribution (as in the case of [Debian 10, 11 and 12](https://github.com/OpenNebula/one-apps/blob/master/packer/debian/debian.pkr.hcl)), a shared Packer template is used for all them, and the version number is passed to Packer as a parameter.
 
-For multiple versions of the same distribution, like [Debian 10, 11, and 12](https://github.com/OpenNebula/one-apps/blob/master/packer/debian/debian.pkr.hcl), a shared Packer template is used, with the version passed to Packer as a parameter.
+Whenever feasible, distributions with "cloud" images serve as the starting point, launched via `cloud-init` within the Packer [Qemu Builder](https://developer.hashicorp.com/packer/integrations/hashicorp/qemu/latest/components/builder/qemu). In cases where "cloud" images aren't available, the default image is used, and an installer is executed.
 
-Whenever feasible, distributions with 'cloud' images serve as the starting point, launched via cloud-init within the Packer [Qemu Builder](https://developer.hashicorp.com/packer/integrations/hashicorp/qemu/latest/components/builder/qemu). In cases where 'cloud' images aren't available, the default image is used, and an installer is executed.
+Primarily, this stage focuses on installing "one-context" packages, updating packages, and removing redundant elements.
 
-Primarily, this stage focuses on installing 'one-context' packages, alongside package updates and the removal of redundant elements.
+Subsequently, [post-processing](https://github.com/OpenNebula/one-apps/blob/master/packer/postprocess.sh) takes place within Packer. This involves the utilization of [virt-sysprep](https://www.libguestfs.org/virt-sysprep.1.html) and [virt-sparsify](https://www.libguestfs.org/virt-sparsify.1.html).
 
-Subsequently, [post-processing](https://github.com/OpenNebula/one-apps/blob/master/packer/postprocess.sh) takes place within Packer, involving the utilization of [virt-sysprep](https://www.libguestfs.org/virt-sysprep.1.html) and [virt-sparsify](https://www.libguestfs.org/virt-sparsify.1.html).
+Lastly, the image undergoes compression using `qemu-img convert -c`. While image compression can be optionally be performed within Packer, a separate final compression step often yields smaller image sizes.
 
-Lastly, the image undergoes compression using `qemu-img convert -c`. While image compression can be a Packer option, a separate final compression step often yields smaller image sizes.
+## Creating a New Appliance
 
-## Create a new Appliance
+To create a new appliance, you'll need to:
 
-In order to create a new appliance you'll need to
+- Create your custom appliance logic within a directory at `./appliances`.
+  - Use the provided set of Bash and Ruby libraries for the framework that handles interaction with `one-context` and streamlines the build process.
+  - Define the logic for the install phase. This logic will be invoked when running the `make <your_appliance_name>` command.
+  - Define the logic for the configure phase. This logic will be invoked when the appliance is instantiated as a VM by the OpenNebula Front-end.
+- Create a new set of Packer scripts for the appliance:
+  - Link your custom appliance logic on the Packer entry point.
+  - Source a base Linux distribution to extend from that as the base OS.
+- Add a `Makefile` and `Makefile.cfg` entry linking those Packer scripts.
 
-- Create your custom appliance logic within a directory at `./appliances`
-  - We provide a set of bash and a ruby libraries to use the framework that handles the inteaction with `one-context` and streamlines the build process.
-  - Define the logic for the install phase. This logic will be invoked when the `make <your_appliance_name>` command is executed.
-  - Define the logic for the configure phase. This logic will be invoked when the appliance is instantiated as a VM by the OpenNebula frontend.
-- Create a new set of packer scripts for the appliance
-  - link your custom appliance logic on the packer entrypoint
-  - source a base Linux distribution to extend from that as the base OS
-- add a `Makefile` and `Makefile.cfg` entry linking those packer scripts
+### Example Use Case: Database as a Service
 
-### Example Database as a Service use case
+An example appliance is provided at `./appliances/example`. It will create a qcow2 image that holds a **Database as a Service** workload using MariaDB behind the scenes. To build it, run:
 
-An example appliance exists at `./appliances/example`. It will create a qcow2 image that holds a **Database as a Service** type of workload using mariadb behind the scenes.
+```
+make service_example
+```
 
-In order to build it, run `make service_example`. This will
-- build the context packages if these are not already built
-- build the alma8 Linux image if it is not already built. This appliance is based on AlmaLinux 8.
-- build the `service_example.qcow2` image at `./export`
-  - The appliance build logic for this step is defined at `./appliances/example/example.sh` within the function `service_install`
-  - This script is sourced by packer at `./packer/service_example/example.pkr.hcl` using the following code
+This will:
+- Build the context packages if these are not already built.
+- Build the Alma8 Linux image if it is not already built. This appliance is based on AlmaLinux 8.
+- Build the `service_example.qcow2` image in the `./export` directory. The appliance build logic for this step is defined at `./appliances/example/example.sh` within the function `service_install`.
+
+This `example.sh` script is sourced by Packer at `./packer/service_example/example.pkr.hcl` using the following code:
 ```hcl
   provisioner "file" {
     source      = "appliances/example/example.sh"
@@ -109,11 +112,11 @@ In order to build it, run `make service_example`. This will
   }
 ```
 
-All of the source code mentioned in this example has plenty of comments showcasing why it is there. Refer to it for more details.
+The source code in this example is thoroughly commented; please refer to it for more details.
 
-### Use the new appliance
+### Using the New Appliance
 
-In order to use it, you create a VM Template with the following contents
+To use the new appliance, create a VM template with the following contents:
 
 ```
 CONTEXT=[
@@ -137,7 +140,7 @@ OS=[
 VCPU="2"
 ```
 
-The important bit here is the following attributes in the CONTEXT section
+Note the following attributes in the CONTEXT section:
 
 ```
   ONEAPP_DB_NAME="mariadb_database",
@@ -146,7 +149,8 @@ The important bit here is the following attributes in the CONTEXT section
   ONEAPP_DB_USER="mariadb_user",
 ```
 
-These parameters dictate the database connection information. Then you instantiate the VM Template and you should get a VM with a mariadb server with a database that you can connect to. The logic for this process is defined at at `./appliances/example/example.sh` within the function `service_configure`.
+These parameters define the information for connecting to the database.
 
-You can also modify this VM Template and use the [User Inputs](https://docs.opennebula.io/stable/management_and_operations/vm_management/vm_templates.html#vm-guide-user-inputs) feature to create a Wizard experience for the end user when the VM is instantiated through both the Web Interface and the CLI.
+When you instantiate this template, you should obtain a VM with a MariaDB server running a database that you can connect to. The logic for this process is defined at `./appliances/example/example.sh`, within the function `service_configure`.
 
+You can also modify this VM Template and use OpenNebula's [User Inputs](https://docs.opennebula.io/stable/management_and_operations/vm_management/vm_templates.html#vm-guide-user-inputs) feature to create a Wizard where the end user can provide values for the VM parameters, making it possible to instantiate the VM through both the CLI and the web UI.
