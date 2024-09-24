@@ -3,27 +3,27 @@
 ## Repository Structure
 
 ```
-├── appliances                  # src for "service appliances" holding the appliance logic
-│   ├── VRouter                 # Vrouter logic
-│   ├── legacy                  # bash libraries for appliance service management
-│   ├── lib                     # ruby libraries for appliance service management
+├── appliances             # src for "service appliances", containing the appliance logic
+│   ├── example            # example appliance implementation logic
+│   ├── Harbor             # Harbor Docker Registry appliance
+│   ├── lib                # Ruby libraries for appliance service management
+│   ├── MinIO              # MinIO storage solution appliance logic
+│   ├── OneKE              # OneKE service logic
 │   ├── scripts
-│   └── service
+│   ├── VRouter            # VRouter logic
+│   └── Wordpress          # Logic for the WordPress appliance from the OpenNebula Marketplace
 ├── build
-├── context-linux               # src for linux context pacakges
-├── context-windows             # src for windows context pacakges
-├── export                      # where built images are dumped to
+├── context-linux          # src for Linux content packages
+├── context-windows        # src for Windows context packages
+├── export                 # where built images are dumped to
 │   ├── alma8.qcow2
-│   ├── alpine317.qcow2
 │   ├── alpine318.qcow2
-│   └── service_wordpress.qcow2
-└── packer                      # Packer build scripts for each distribution
+└── packer                 # Packer build scripts for each distribution
     ├── alma
     ├── alpine
     ├── alt
     ├── amazon
     ├── build.sh
-    ├── centos
     ├── debian
     ├── devuan
     ├── fedora
@@ -31,14 +31,16 @@
     ├── ol
     ├── opensuse
     ├── plugins.pkr.hcl
-    ├── postprocess.sh          # script used by every appliance to remove any ID the VM acquired during the build process
+    ├── postprocess.sh     # Script used by every appliance to remove any ID acquired during the build process from the VM
     ├── rhel
     ├── rocky
+    ├── service_example
+    ├── service_Harbor
+    ├── service_MinIO
     ├── service_OneKE
     ├── service_OneKEa -> service_OneKE/
     ├── service_VRouter
-    ├── service_vnf
-    ├── service_wordpress
+    ├── service_Wordpress
     └── ubuntu
 ```
 
