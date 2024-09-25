@@ -1,8 +1,32 @@
 # Developer Information
 
-## Repository structure
+## Repository Structure
 
-All code is located under `context-linux/src/` and structure follows the installation directory structure. Files for different environments/targets are picked by the tag, tags are part of the filename separated from the installation name by 2 hashes (`##`). Tags are dot-separated.
+All code is located under `context-linux/src/`. Here the directory structure follows the installation directory structure:
+
+```
+├── etc
+│   ├── cron.d
+│   ├── devd
+│   ├── init
+│   ├── init.d
+│   ├── modules-load.d
+│   ├── NetworkManager
+│   ├── one-context.d
+│   ├── periodic
+│   ├── rc.d
+│   ├── systemd
+│   └── udev
+├── lib
+│   └── udev
+└── usr
+    ├── bin
+    ├── lib
+    ├── local
+    └── sbin
+```
+
+Filenames may contain one or more tags. Tags appended to the filename name after two hashes (`##`), e.g. `script##systemd`. The tags on the filename select the file for use in different environments or targets. If more than one tag is present, they are separated by dots, .eg. `script##systemd.rpm`.
 
 Examples:
 
@@ -10,11 +34,11 @@ Examples:
 * `script##systemd` - file tagged with **systemd**
 * `script##systemd.rpm` - file tagged with **systemd** and **rpm**
 
-## Contextualization scripts
+## Contextualization Scripts
 
-Contextualization scripts, which are executed on every boot and during the reconfiguration, are located in `context-linux/src/etc/one-context.d/`. Scripts are divided into following 2 parts:
+Contextualization scripts are executed on every boot and during reconfiguration. They are located in `context-linux/src/etc/one-context.d/`. Scripts are divided into two classes:
 
-* local - pre-networking, prefixed with `loc-`
-* post-networking, prefixed with `net-`
+* Local scripts, run before networking, prefixed with `loc-`
+* Post-networking scripts, prefixed with `net-`
 
-All other scripts, which are not prefixed with `loc-` or `net-`, are executed as a first during the post-networking contextualization stage.
+All other scripts not prefixed with `loc-` or `net-` are executed first during the post-networking contextualization stage.
