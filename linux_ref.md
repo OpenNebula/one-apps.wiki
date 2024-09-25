@@ -5,7 +5,7 @@ This table lists all the attributes supported by the context packages.
 
 | Attribute                     | Description                                                                                   |
 |-------------------------------|-----------------------------------------------------------------------------------------------|
-| `START_SCRIPT`                | Script executed on machine boot. The attribute can contain shebang if not calling a default shell script. Example: `START_SCRIPT="yum upgrade"` or `START_SCRIPT="choco upgrade all"` for Bash and PowerShell respectively. |
+| `START_SCRIPT`                | Script executed on machine boot. The attribute may contain a shebang if not calling a default shell script. Example: `START_SCRIPT="yum upgrade"` or `START_SCRIPT="choco upgrade all"` for Bash and PowerShell respectively. |
 | `START_SCRIPT_BASE64`         | Same as `START_SCRIPT`, but encoded in Base64.                                                  |
 | `TOKEN`                       | Set to `YES` to create a `token.txt` file for OneGate monitoring.                    |
 | `ONEGATE_ENDPOINT`            | Listening address of the OneGate server. Automatically added by OpenNebula if `TOKEN` is `YES`. Defaults to `http://169.254.16.9:5030`. Value loaded from `/etc/one/oned.conf`. |
