@@ -102,7 +102,7 @@ It's important to note that selectable configuration types and IP configuration 
 
 User credentials are an essential configuration item. You will need these credentials to connect to the newly-created Virtual Machine. For Linux base images we recommend using public SSH authentication, which OpenNebula makes very convenient to use.
 
-To add configure user credentials with SSH, begin by adding your SSH public key(s) to your OpenNebula user configuration. You can [add SSH keys using the Sunstone web UI](https://docs.opennebula.io/6.10/management_and_operations/end-user_web_interfaces/fireedge_sunstone.html#sections) or [using the CLI](https://docs.opennebula.io/6.10/installation_and_configuration/large-scale_deployment/advanced_ssh_usage.html).
+To add SSH user credentials, begin by adding your SSH public key(s) to your OpenNebula user configuration. You can [add SSH keys using the Sunstone web UI](https://docs.opennebula.io/6.10/management_and_operations/end-user_web_interfaces/fireedge_sunstone.html#sections) or [using the CLI](https://docs.opennebula.io/6.10/installation_and_configuration/large-scale_deployment/advanced_ssh_usage.html).
 
 Next, ensure that the Virtual Machine will inherit the SSH key of the user that initiated it. In the VM template, include the following option:
 
