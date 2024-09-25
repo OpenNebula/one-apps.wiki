@@ -72,27 +72,26 @@ CONTEXT = [
 ]
 ```
 
-For more intricate scripts, utilize the `START_SCRIPT_BASE64` option, which accepts a base64 encoded string that will be decoded before writing the temporary script file.
+For more intricate scripts, use the `START_SCRIPT_BASE64` option, which accepts a base64-encoded string that will be decoded before writing the temporary script file.
 
 ## File System Configuration
 
-OpenNebula enables resizing VM disk images before boot, allowing users to provide lightweight base images.  In this case you can instruct the context packages to grow the file systems to match the new disk size. In particular, you can add to the ``CONTEXT`` section the following options:
+OpenNebula enables resizing VM disk images before boot, allowing users to provide lightweight base images. In this case you can instruct the context packages to grow the file systems to match the new disk size. In particular you can add to the ``CONTEXT`` section the following options:
 
 - `GROW_ROOTFS`: Automatically grows the root file system.
 - `GROW_FS`: Specifies drives to grow (e.g., `C:`).
 
-
 ## Other System Configuration
 
-The following `CONTEXT` attributes allow configuring additional guest aspects:
+The following `CONTEXT` attributes allow for defining additional configuration on the guest:
 
-- `TIMEZONE`: Specifies the time zone to set, matching the zone file name relative to `/usr/share/zoneinfo/` (e.g., `US/Central`).
+- `TIMEZONE`: Specifies the time zone to set.
 - `SET_HOSTNAME`: Sets the VM hostname. Alternatively, add `DNS_HOSTNAME = "YES"` to set the VM hostname to the reverse DNS name from the first IP.
 
 ## OneGate Client
 
-OpenNebula offers [a centralized service](https://docs.opennebula.io/stable/management_and_operations/multivm_service_management/onegate_usage.html?#onegate-usage) to share data between Virtual Machines and the main daemon. You can tailor the interaction between the onegate client in the VM and the onegate server by using several parameters in the CONTEXT section
+OpenNebula offers [a centralized service](https://docs.opennebula.io/stable/management_and_operations/multivm_service_management/onegate_usage.html?#onegate-usage) that enables sharing of data between Virtual Machines and the main OpenNebula daemon. You can tailor the interaction between the OpenNebula OneGate server and the OneGate client in the VM, by using the below parameters in the `CONTEXT` section:
 
-- `TOKEN`: When set to `YES` it adds a security token for the VM to authenticate in the onegate server.
-- `ONEGATE_ENDPOINT`: The URL where the onegate server is running. OpenNebula will automatically add this variable if `TOKEN=YES` is set. Defaults to `http://169.254.16.9:5030`. The value is loaded from [/etc/one/oned.conf](https://github.com/OpenNebula/one/blob/release-6.8.0/share/etc/oned.conf#L799).
-- `REPORT_READY`: When set to `YES` the onegate client will report the VM to be `READY` to the onegate client. This is useful for the [oneflow service](https://docs.opennebula.io/6.8/management_and_operations/multivm_service_management/appflow_use_cli.html#oneflow-services-management) to determine when a VM is RUNNING as the VM might be RUNNING from the perspective of the hypervisor, but still booting and or configuring important services, like the `one-context` daemon.
+- `TOKEN`: When set to `YES`, adds a security token for the VM to authenticate to the OneGate server.
+- `ONEGATE_ENDPOINT`: The URL where the OneGate server is running. OpenNebula will automatically add this variable if `TOKEN=YES` is set. Defaults to `http://169.254.16.9:5030`. The value is loaded from [/etc/one/oned.conf](https://github.com/OpenNebula/one/blob/release-6.8.0/share/etc/oned.conf#L799).
+- `REPORT_READY`: When set to `YES` the OneGate client in the VM will report to the OneGate server that the VM is `READY`. This is useful for the [OneFlow service](https://docs.opennebula.io/6.8/management_and_operations/multivm_service_management/appflow_use_cli.html#oneflow-services-management) to ensure that a VM has finished booting and is effectively in the `RUNNING` state.
