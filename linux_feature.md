@@ -100,11 +100,11 @@ It's important to note that selectable configuration types and IP configuration 
 
 ## User Credentials
 
-One of the other very important things you have to configure is user credentials to connect to the newly created Virtual Machine. For linux base images we recommend to use SSH public key authentication and using it with OpenNebula is very convenient.
+User credentials are an essential configuration item. You will need these credentials to connect to the newly-created Virtual Machine. For Linux base images we recommend using public SSH authentication, which OpenNebula makes very convenient to use.
 
-Begin by adding your SSH public key (or keys) to your OpenNebula user configuration. This can be accomplished through the Settings section on the web interface or via the command line interface.
+To add configure user credentials with SSH, begin by adding your SSH public key(s) to your OpenNebula user configuration. You can [add SSH keys using the Sunstone web UI](https://docs.opennebula.io/6.10/management_and_operations/end-user_web_interfaces/fireedge_sunstone.html#sections) or [using the CLI](https://docs.opennebula.io/6.10/installation_and_configuration/large-scale_deployment/advanced_ssh_usage.html).
 
-Next, in the Virtual Machine Template, include the following option so the VM will inherit the SSH public key of the user who initiated them :
+Next, ensure that the Virtual Machine will inherit the SSH key of the user that initiated it. In the VM template, include the following option:
 
 ```plaintext
 CONTEXT = [
@@ -112,7 +112,7 @@ CONTEXT = [
 ]
 ```
 
-Additionally, the options `USERNAME` and `PASSWORD` can be used to create an initial administrator and set their password:
+You can also use the options `USERNAME` and `PASSWORD` to create an initial administrator and set their password:
 
 ```plaintext
 CONTEXT = [
@@ -124,11 +124,11 @@ CONTEXT = [
 > [!NOTE]
 > This password is encrypted both within the virtual machine and in the virtual machine template.
 
-## Execute Scripts on Boot
+## Running Scripts on Boot
 
-To execute commands during boot you can use the `START_SCRIPT` option. This option creates and executes a new file containing the specified value. The scripting language used can be any installed in the base image, accompanied by the appropriate shebang line.
+To execute commands during boot you can use the `START_SCRIPT` option. This option creates and executes a new file containing the specified value. The scripting language used can be any language installed in the base image, invoked by the appropriate shebang line.
 
-In the following example, a bash script will be executed to install the `ntpdate` package and set the time:
+In the below example, a Bash script is called to install the `ntpdate` package and set the time:
 
 ```plaintext
 CONTEXT = [
@@ -139,7 +139,7 @@ ntpdate 0.pool.ntp.org"
 ]
 ```
 
-For more intricate scripts, utilize the `START_SCRIPT_BASE64` option, which accepts a base64 encoded string that will be decoded before writing the temporary script file.
+For more intricate scripts, use the `START_SCRIPT_BASE64` option, which accepts a base64-encoded string that will be decoded before writing the temporary script file.
 
 ## File System Configuration
 
@@ -152,25 +152,25 @@ Also, you can skip the automatic mounting of any detected swap device with `IGNO
 
 ## Other System Configuration
 
-The following `CONTEXT` attributes allow configuring additional guest aspects:
+The following `CONTEXT` attributes allow for defining additional configuration on the guest:
 
 - `TIMEZONE`: Specifies the time zone to set, matching the zone file name relative to `/usr/share/zoneinfo/` (e.g., `US/Central`).
 - `SET_HOSTNAME`: Sets the VM hostname. Alternatively, add `DNS_HOSTNAME = "YES"` to set the VM hostname to the reverse DNS name from the first IP.
 
 ## OneGate Client
-OpenNebula offers [a centralized service](https://docs.opennebula.io/stable/management_and_operations/multivm_service_management/onegate_usage.html?#onegate-usage) to share data between Virtual Machines and the main daemon. You can tailor the interaction between the onegate client in the VM and the onegate server by using several parameters in the CONTEXT section
+OpenNebula includes OneGate, [a centralized service](https://docs.opennebula.io/stable/management_and_operations/multivm_service_management/onegate_usage.html?#onegate-usage) that enables sharing of data between Virtual Machines and the main OpenNebula daemon. You can tailor the interaction between the OpenNebula OneGate server and the OneGate client in the VM, by using the below parameters in the `CONTEXT` section:
 
-- `TOKEN`: When set to `YES` it adds a security for the VM to authenticate in the onegate server.
-- `ONEGATE_ENDPOINT`: The URL where the onegate server is running. OpenNebula will automatically add this variable if `TOKEN=YES` is set. Defaults to `http://169.254.16.9:5030`. The value is loaded from [/etc/one/oned.conf](https://github.com/OpenNebula/one/blob/release-6.8.0/share/etc/oned.conf#L799).
-- `REPORT_READY`: When set to `YES` the onegate client will report the VM to be `READY` to the onegate client. This is useful for the [oneflow service](https://docs.opennebula.io/6.8/management_and_operations/multivm_service_management/appflow_use_cli.html#oneflow-services-management) to determine when a VM is RUNNING as the VM might be RUNNING from the perspective of the hypervisor, but still booting and or configuring important services, like the `one-context` daemon.
-- `READY_SCRIPT`: When the variable is defined, the `REPORT_READY` functionality will only be used after the contents of the variable are succesfully executed. It is useful to customize your appliance readiness. For example `READY_SCRIPT="nc -vz localhost 8000"` will only return 0 if the port 8000 is up.
-- `READY_SCRIPT_PATH`: Similar to `READY_SCRIPT` but the script exists in the Guest filesystem and its path is what needs to be defined on the `CONTEXT` section. For example `READY_SCRIPT_PATH=/usr/bin/echo`.
+- `TOKEN`: When set to `YES`, adds a security token for the VM to authenticate to the OneGate server.
+- `ONEGATE_ENDPOINT`: The URL where the OneGate server is running. OpenNebula will automatically add this variable if `TOKEN=YES` is set. Defaults to `http://169.254.16.9:5030`. The value is loaded from [/etc/one/oned.conf](https://github.com/OpenNebula/one/blob/release-6.8.0/share/etc/oned.conf#L799).
+- `REPORT_READY`: When set to `YES` the OneGate client in the VM will report to the OneGate server that the VM is `READY`. This is useful for the [OneFlow service](https://docs.opennebula.io/6.8/management_and_operations/multivm_service_management/appflow_use_cli.html#oneflow-services-management) to ensure that a VM is effectively `RUNNING`.
+- `READY_SCRIPT`: When this variable is defined, the `REPORT_READY` functionality will only be used after the contents of the variable are successfully executed. This is useful to customize the desired `READY` state for the appliance. For example, `READY_SCRIPT="nc -vz localhost 8000"` will only return 0 if port 8000 is up.
+- `READY_SCRIPT_PATH`: Similar to `READY_SCRIPT`, but the script exists in the Guest filesystem and its path must be defined in the `CONTEXT` section. For example `READY_SCRIPT_PATH=/usr/bin/echo`.
 - `RETRY_COUNT`: Amount of attempts to try `REPORT_READY`. Defaults to 3.
-- `RETRY_INTERVAL`: How long to to wait between each attempt. Defaults to 1 second.
+- `RETRY_INTERVAL`: How long to wait between each attempt. Defaults to 1 second.
 
-## Re-contextualization a VM Guest
+## Recontextualization of a VM Guest
 
-Recontextualization is triggerd by udev on following events:
+Recontextualization is triggered by `udev` on the following events:
 
 | Event                                                 | Service started                           |
 |-------------------------------------------------------|-------------------------------------------|
