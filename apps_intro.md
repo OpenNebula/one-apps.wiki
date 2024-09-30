@@ -1,12 +1,16 @@
 # Overview
 
-The public [OpenNebula Marketplace](https://marketplace.opennebula.io/) includes easy-to-use appliances, which are preconfigured Virtual Machines that can be used to deploy different services. These appliances include the images with all necessary packages installed for the service to run, including the OpenNebula contextualization packages and specific scripts that bring the service up on boot. This allows users to customize the final service via special contextualization parameters.
+The public [OpenNebula Marketplace](https://marketplace.opennebula.io/) offers ready-to-use appliances, which are preconfigured Virtual Machines that provide various services for your OpenNebula cloud. Some appliances comprise multiple VMs, such as the OneKE Service which provides a Kubernetes distribution with VMs for the master nodes, worker nodes, and virtual router. Others provide functionality for the OpenNebula cloud, such as the virtual router itself.
 
-No security credentials are persisted in the distributed appliances. Initial passwords are provided via the contextualization parameters or are dynamically generated for each new virtual machine. No two virtual machines with default contextualization parameters share the same passwords or database credentials.
+Appliances are integrated into the OpenNebula cloud by means of contextualization packages. These packages predefine the configuration of the VM(s) in an appliance, before the appliance is deployed. They allow to define user credentials, network parameters, disk partitions and filesystems, and custom actions to run during boot.
 
-## Managing MarketPlace Appliances
+The OpenNebula `one-apps` project offers you the possibility of downloading the contextualization packages and scripts that preconfigure OpenNebula appliances, so you can modify them to create your own appliances customized to your needs.
 
-For details on how to manage (browse, download and instantiate) an OpenNebula Marketplace app, please see [Managing Marketplace Appliances](https://docs.opennebula.io/stable/marketplace/appliances/marketapps.html). The documentation in this project is designed to provide specifics for each App, as well as details on their internal operation.
+This page provides details on the life cycle of an OpenNebula appliance. For details on how to manage (browse, download and instantiate) an OpenNebula Marketplace app, please see [Managing Marketplace Appliances](https://docs.opennebula.io/stable/marketplace/appliances/marketapps.html).
+
+For an overview of what you can do with one-apps, please refer to the [OneApps Quick Intro](general_quick_intro).
+
+The other pages in this wiki are divided by component: the contextualization packages themselves, and individual appliances.
 
 ## Appliance Life Cycle
 
@@ -16,13 +20,21 @@ Every appliance goes through the following stages:
 2. [Configuration](#configuration) (instantiation time)
 3. [Bootstrap](#bootstrap) (instantiation time)
 
-Each stage is handled by a script installed in the appliance in ``/etc/one-appliance/service``. In the **install** stage this script is triggered during the image build. For the remaining stages, it's triggered as part of the regular OS contextualization. The selected stage is an argument of this script.
+These stages are handled by a script in the appliance: `/etc/one-appliance/service`. In the first stage, the script is triggered during the image build. In the remaining stages, it's triggered as part of the regular OS contextualization. The selected stage is an argument of this script.
 
-To find out more about the service script and the appliance-specific contextualization parameters, run with argument ``help``:
+To find out more about the service script and the appliance-specific contextualization parameters, run with argument `help`:
 
 ```bash
 
     $ /etc/one-appliance/service help
+```
+
+In the `one-apps` distribution, this script is included as `appliances/service.sh`:
+
+```bash
+
+    /user/one-apps$ ls appliances/
+    example  Harbor  lib  MinIO  OneKE  scripts  service.rb  service.sh  VRouter  Wordpress
 ```
 
 ### Installation
