@@ -1,14 +1,22 @@
-# OS Appliances update policy
+# OS Appliances Update Policy
 
-1. Primary distributions: _AlmaLinux, Alpine, Debian, Devuan, FreeBSD, OracleLinux, Rocky, Ubuntu, Ubuntu Minimal_
-  - We regularly update all major versions until reaching end-of-life
-  - For Ubuntu we only support LTS versions
+## Primary Distributions
 
-2. Secondary distributions: _Alt, Amazon, OpenSUSE_
-  - We regularly update only the last major version
+AlmaLinux, Alpine, Debian, Devuan, FreeBSD, OracleLinux, Rocky, Ubuntu, Ubuntu Minimal
 
-3. Updates are done regularly, at worse every 2 months
+  - Regular updates are provided for all major versions, until their end of life.
+  - For Ubuntu, only LTS versions are supported.
 
-4. We remove outdated appliances from Marketplace not before 6 months after reaching end-of-life
+## Secondary Distributions
 
-5. New appliances are added based on broad demand and can be requested via [one-apps issues](https://github.com/OpenNebula/one-apps/issues)
+Alt, Amazon, OpenSUSE
+
+  - Regular updates are provided only for the latest major version.
+
+## Notes
+
+Updates are provided regularly, at most every two months.
+
+At the latest, outdated appliances are removed from the Marketplace six months after they have reached their end of life.
+
+New appliances are added to the Marketplace based on demand, and can be requested via [one-apps issues](https://github.com/OpenNebula/one-apps/issues).
