@@ -2,7 +2,7 @@
 
 # Release Notes
 
-Details for each release are available on the [release page](https://github.com/OpenNebula/one-apps/releases), providing comprehensive information about every version.
+Details for each release are available on the [releases page](https://github.com/OpenNebula/one-apps/releases), which provides comprehensive information for every version.
 
 |          | [OneKE 1.27](https://marketplace.opennebula.io/appliance/0b0d2ae3-c5ec-4949-bd2e-7f4f2da0cb96)          | [OneKE 1.29](https://marketplace.opennebula.io/appliance/d6278d1b-66a4-4188-acd0-e2628296046e)          |
 |----------|---------------------|---------------------|
@@ -15,4 +15,4 @@ Details for each release are available on the [release page](https://github.com/
 | CLEANER        | ruby:2.7-alpine3.16 | ruby:3.3-alpine3.18 |
 
 > [!NOTE]
-> Old OneKE changelog can be found [here](https://docs.opennebula.io/6.8/marketplace/appliances/oneke_changelog.html).
+> The old OneKE changelog can be found [here](https://docs.opennebula.io/6.8/marketplace/appliances/oneke_changelog.html).
