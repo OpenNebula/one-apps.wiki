@@ -22,30 +22,29 @@ Service OneKE 1.29 Airgapped
 
 A specific version of OneKE consists of:
 
-- A single OneFlow template `Service OneKE 1.29` used to instantiate a cluster.
-- VM templates `OneKE 1.29 VNF`, `OneKE 1.29`, `OneKE 1.29 Storage` used to instantiate VMs.
-- Disk images `OneKE 1.29 OS disk`, `OneKE 1.29 Storage disk` (all Kubernetes nodes are cloned from the `OneKE 1.29 OS disk` image).
+- A single OneFlow template, `Service OneKE 1.29`, used to instantiate a cluster.
+- VM templates `OneKE 1.29 VNF`, `OneKE 1.29`, and `OneKE 1.29 Storage` used to instantiate VMs.
+- Disk images `OneKE 1.29 OS disk` and `OneKE 1.29 Storage disk` (all Kubernetes nodes are cloned from the `OneKE 1.29 OS disk` image).
+
+A service template links to VM templates which link to disk images, in such a way that everything is recursively downloaded when importing the Virtual Appliance in the OpenNebula Cloud.
 
 > [!NOTE]
-> Different versions of OneKE follow the same structure but with different version numbers, e.g. `Service OneKE 1.29`
-
-> [NOTE]
-> The "Airgapped" versions try to include all needed docker images during install step (image build) and those images are significantly larger. They also deploy a bit slower because all docker images have to be decompressed during the configure step (appliance deployment).
+> Different versions of OneKE follow the same structure but with different version numbers, e.g. `Service OneKE 1.29`.
 
 > [!NOTE]
-> A service template links to VM templates which link to disk images, in such a way that everything is recursively downloaded when importing the Virtual Appliance in the OpenNebula Cloud.
+> The "Airgapped" versions aim to include all necessary Docker images during the installation step (image build) and those images are significantly larger. They also deploy a bit slower, because all Docker images need to be decompressed during the configuration step (appliance deployment).
 
-The OneKE virtual appliance is implemented as a OneFlow Service. OneFlow allows you to define, execute, and manage muli-tiered applications, known as Services, composed of interconnected Virtual Machines with deployment dependencies between them. Each group of Virtual Machines is deployed and managed as a single entity (called role).
+The OneKE virtual appliance is implemented as a OneFlow Service. OneFlow allows you to define, execute, and manage multi-tiered applications, known as Services, which are composed of interconnected Virtual Machines with deployment dependencies between them. Each group of Virtual Machines is deployed and managed as a single entity (called a _role_).
 
 > [!NOTE]
 > For a full OneFlow API/template reference, please refer to the [OneFlow Specification](https://docs.opennebula.io/stable/integration_and_development/system_interfaces/appflow_api.html).
 
 ## OneKE Service Roles
 
-OneKE Service comprises four different **Roles**:
+The OneKE Service comprises four different **Roles**:
 
 - **VNF**: Load Balancer for Control-Plane and Ingress Traffic
-- **Master**: Control-Plane nodes
+- **Master**: Control Plane nodes
 - **Worker**: Nodes to run application workloads
 - **Storage**: Dedicated storage nodes for Persistent Volume replicas
 
@@ -63,15 +62,13 @@ storage
 
 ### VNF (Virtual Network Functions) Role
 
-VNF is a multi-node service that provides Routing, NAT, and Load-Balancing to OneKE clusters. VNF has been implemented on top of [Keepalived](https://www.keepalived.org/) which allows for basic HA/Failover functionality via Virtual IPs (VIPs).
+VNF is a multi-node service that provides Routing, NAT, and Load-Balancing to OneKE clusters. VNF has been implemented on top of [Keepalived](https://www.keepalived.org/), which allows for basic HA/Failover functionality via Virtual IPs (VIPs).
 
 OneKE operates in a dual subnet environment: VNF facilitates NAT and Routing between public and private VNETs. When the public VNET acts as a gateway to the public Internet, it also enables Internet connectivity to all internal VMs.
 
-Dedicated documentation for VNF can be found in the [VNF documentation](service_vnf).
-
 ### Master Role
 
-The master role is responsible for running RKE2's **Control Plane**, managing the etcd database, API server, controller manager, scheduler, along with the worker nodes. It has been implemented according to principles defined in [RKE2's High Availability](https://docs.rke2.io/install/ha/) section. Specifically, the **fixed registration address** is an HAProxy instance exposing TCP port `9345` on a VNF node.
+The master role is responsible for running RKE2's **Control Plane**, managing the `etcd` database, API server, controller manager, and scheduler; along with the worker nodes. It has been implemented according to principles defined in [RKE2's High Availability](https://docs.rke2.io/install/ha/) section. Specifically, the **fixed registration address** is an HAProxy instance exposing TCP port `9345` on a VNF node.
 
 ### Worker Role
 
