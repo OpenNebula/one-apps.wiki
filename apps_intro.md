@@ -1,14 +1,14 @@
 # Overview
 
-The public [OpenNebula Marketplace](https://marketplace.opennebula.io/) offers ready-to-use appliances, which are preconfigured Virtual Machines that provide various services for your OpenNebula cloud. Some appliances comprise multiple VMs, such as the OneKE Service which provides a Kubernetes distribution with VMs for the master nodes, worker nodes, and virtual router. Others provide functionality for the OpenNebula cloud, such as the virtual router itself.
+The public [OpenNebula Marketplace](https://marketplace.opennebula.io/) offers ready-to-use appliances, which are preconfigured Virtual Machines that provide various services for your OpenNebula cloud. Appliances may comprise multiple VMs. An example is the OneKE Service which provides a Kubernetes distribution with VMs for the master nodes, worker nodes, and virtual router. Other appliances provide functionality for the OpenNebula cloud, such as the virtual router itself.
 
-Appliances are integrated into the OpenNebula cloud by means of contextualization packages. These packages predefine the configuration of the VM(s) in an appliance, before the appliance is deployed. They allow to define user credentials, network parameters, disk partitions and filesystems, and custom actions to run during boot.
+Appliances are integrated into the OpenNebula cloud by means of contextualization packages. These packages predefine the configuration of the VM(s) in an appliance, before the appliance is deployed. They allow users to define VM network parameters, user credentials, disk partitions and filesystems, and custom actions to run during boot.
 
-The OpenNebula `one-apps` project offers you the possibility of downloading the contextualization packages and scripts that preconfigure OpenNebula appliances, so you can modify them to create your own appliances customized to your needs.
+The OpenNebula `one-apps` project offers the possibility of downloading the contextualization packages and scripts that preconfigure OpenNebula appliances, so you can modify them to create your own appliances customized to your needs.
 
-This page provides details on the life cycle of an OpenNebula appliance. For details on how to manage (browse, download and instantiate) an OpenNebula Marketplace app, please see [Managing Marketplace Appliances](https://docs.opennebula.io/stable/marketplace/appliances/marketapps.html).
+This page provides details on the life cycle of an OpenNebula appliance. For details on how to manage OpenNebula Marketplace apps (i.e. how to find, download and instantiate them), please see [Managing Marketplace Appliances](https://docs.opennebula.io/stable/marketplace/appliances/marketapps.html).
 
-For an overview of what you can do with one-apps, please refer to the [OneApps Quick Intro](general_quick_intro).
+For an overview of what you can do with `one-apps`, please refer to the [OneApps Quick Intro](general_quick_intro).
 
 The other pages in this wiki are divided by component: the contextualization packages themselves, and individual appliances.
 
