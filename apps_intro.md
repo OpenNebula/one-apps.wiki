@@ -22,40 +22,40 @@ Every appliance goes through the following stages:
 
 These stages are handled by a script in the appliance: `/etc/one-appliance/service`. In the first stage, the script is triggered during the image build. In the remaining stages, it's triggered as part of the regular OS contextualization. The selected stage is an argument of this script.
 
-To find out more about the service script and the appliance-specific contextualization parameters, run with argument `help`:
+To find out more about the service script and the appliance-specific contextualization parameters, you can run it with the `help` argument:
 
 ```bash
 
     $ /etc/one-appliance/service help
 ```
 
-In the `one-apps` distribution, this script is included as `appliances/service.sh`:
-
-```bash
-
-    /user/one-apps$ ls appliances/
-    example  Harbor  lib  MinIO  OneKE  scripts  service.rb  service.sh  VRouter  Wordpress
-```
+> [!TIP]
+> In the `one-apps` distribution, this script is included as `appliances/service.sh`:
+>```bash
+>
+>    /user/one-apps$ ls appliances/
+>    example  Harbor  lib  MinIO  OneKE  scripts  service.rb  service.sh  VRouter  Wordpress
+>```
 
 ### Installation
 
 This stage was already performed during the image build for all the appliances in the OpenNebula Marketplace. It includes the configuration of the package repositories and installation of all packages required by the service the appliance is meant to deliver.
 
-For example for the [WordPress Appliance](wp_intro): install Apache, MySQL, download and extract WordPress
+For example, for the [WordPress Appliance](wp_intro): install Apache, MySQL, download and extract WordPress.
 
 ### Configuration
 
 This stage configures the installed services on the virtual machine (with defaults or user-provided contextualization parameters), enables and runs them. At the end of this stage, the services are ready to use.
 
-For example for the [WordPress Appliance](wp_intro): create database, configure connections, setup web virtual hosts and place SSL certificates, enable and start web server and database
+For example, for the [WordPress Appliance](wp_intro): create database, configure connections, setup web virtual hosts and place SSL certificates, enable and start web server and database.
 
 ### Bootstrap (Optional)
 
-Bootstrap is an optional stage, It makes additional configuration of the running service based on user-provided contextualization parameters. There are no defaults for this stage, it's skipped if all required parameters aren't specified.
+This is an optional stage. It applies additional configuration for the running service, based on user-provided contextualization parameters. There are no defaults for this stage, and it is skipped if all required parameters aren't specified.
 
-It offers an opportunity to streamline the service start to a fully configured service, avoiding any manual steps which would be necessary (e.g., click through the initial web wizard).
+This stage provides an opportunity to streamline the service so that it launches as a fully-configured service, allowing you to avoid any manual configuration steps such as clicking through the service's initial web wizard.
 
-For example for the [WordPress Appliance](wp_intro): configure initial WordPress blog name and administrator
+For example, for the [WordPress Appliance](wp_intro): configure initial WordPress blog name and administrator.
 
 ## Reports and Logs
 
