@@ -2,10 +2,12 @@
 
 # Quick Start
 
-In this section we focus on a quick deployment of OneKE using CLI commands. For Sunstone UI guide (with screenshots) please refer to the [Running Kubernetes Clusters](https://docs.opennebula.io/stable/quick_start/usage_basics/running_kubernetes_clusters.html) quick-start document.
+In this section we will focus on quickly deploying OneKE using CLI commands. If you wish to install OneKE using the Sunstone web UI, please refer to the [Running Kubernetes Clusters](https://docs.opennebula.io/stable/quick_start/usage_basics/running_kubernetes_clusters.html) guide, which provides step-by-step instructions including screenshots.
+
+## OneKE Network Diagram
 
 > [!NOTE]
-> The simplest configuration doesn't require any VIP definitions.
+> In its simplest configuration, OneKE does not require any VIP definitions.
 
 ```
 Public Network
@@ -41,6 +43,8 @@ Private Network              │                   │
  └ ─ ─ ─ ─ ─ ─ ─ ─┘  └ ─ ─ ─ ─ ─ ─ ─ ─┘  └ ─ ─ ─ ─ ─ ─ ─ ─┘
 ```
 
+## Downloading and Deploying OneKE
+
 1. Download the `Service OneKE 1.29` from the OpenNebula Marketplace:
 
    ```shell
@@ -58,12 +62,12 @@ Private Network              │                   │
    ```
 
 > [!NOTE]
-> IDs are automatically assigned and their actual values depend on the state of the OpenNebula cluster at hand.
+> IDs are automatically assigned and their actual values will depend on the state of the OpenNebula cluster at hand.
 
 > [!IMPORTANT]
-> You can also use the `Service OneKE 1.29 Airgapped`, the airgapped version that includes all the docker images required for initial deployment (without the Internet connection).
+> You can also use **Service OneKE 1.29 Airgapped**, the airgapped version that includes all the Docker images required for initial deployment, without the Internet connection.
 
-2. [*Optional*] Adjust Flow and VM templates to meet you needs. (You may want to increase `CPU` and `MEMORY` for workers, add `HOT_RESIZE=[...]` or setup anti-affined VM groups, etc...)
+2. (*Optional*.) Adjust Flow and VM templates to your needs. (You may want to increase `CPU` and `MEMORY` for workers, add `HOT_RESIZE=[...]` or set up anti-affined VM groups, etc...)
 
    ```shell
    $ oneflow-template update 104
@@ -73,9 +77,9 @@ Private Network              │                   │
    ```
 
 > [!WARNING]
-> The `HOT_RESIZE=[...]` vector **cannot** be added to a running VM, it can only be pre-configured in a VM template.
+> The `HOT_RESIZE=[...]` vector **cannot** be added to a running VM; it can only be pre-configured in the VM template.
 
-3. Instantiate the Flow service. You need to select the OpenNebula Virtual Networks that will be used as Public/Private (in the example below VNETs 0 and 1, please adjust to your installation), and the components you want to enable for your k8s cluster:
+3. Configure networks and components for the OneKE service. You need to select the OpenNebula public and private networks that the OneKE service will use (in the example below, VNETs 0 and 1; adjust for your installation). Additionally, select the components you want to enable for your K8s cluster.
 
    ```shell
    $ cat >/tmp/OneKE-instantiate <<'EOF'
@@ -125,18 +129,23 @@ Private Network              │                   │
        }
    }
    EOF
+   ```
+
+4. Instantiate the Flow service.
+
+   ```shell
    $ oneflow-template instantiate 'Service OneKE 1.29' /tmp/OneKE-instantiate
    ID: 105
    ```
 
-   After successful deployment the Flow service should be in the `RUNNING` state:
+   After successful deployment, the Flow service should be appear in the `RUNNING` state:
 
    ```shell
    $ oneflow list
      ID USER     GROUP    NAME                           STARTTIME STAT
     105 oneadmin oneadmin Service OneKE 1.29        05/13 12:34:56 RUNNING
    ```
-   and all VMs are also in RUNNING state
+   All VMs also display the `RUNNING` state:
 
    ```shell
    $ onevm list -f NAME~'service_105' -l NAME,STAT
