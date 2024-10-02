@@ -72,7 +72,7 @@ The master role is responsible for running RKE2's **Control Plane**, managing th
 
 ### Worker Role
 
-The worker role deploys standard RKE2 nodes without any taints or labels and serves as the default destination for regular workloads.
+The worker role deploys standard RKE2 nodes without any taints or labels, and serves as the default destination for regular workloads.
 
 ## Storage Role
 
@@ -108,20 +108,21 @@ parameters:
   fromBackup: ""
 ```
 
-Further information about Kubernetes storage classes can be found in the [storage classes documentation](https://kubernetes.io/docs/concepts/storage/storage-classes/).
+For further information about Kubernetes storage classes, please refer to the [storage classes documentation](https://kubernetes.io/docs/concepts/storage/storage-classes/).
 
-**Warning:** Each storage node requires a dedicated storage block device attached to the VM (`/dev/vdb` by default) to hold Longhorn's replicas (mounted at `/var/lib/longhorn/`). Deleting a cluster will also remove all its Longhorn replicas, so always ensure to back up your data!
+> [!WARNING]
+> Each storage node requires a dedicated storage block device attached to the VM (`/dev/vdb` by default) to hold Longhorn's replicas, which mounted at `/var/lib/longhorn/`. _Deleting a cluster will also remove all its Longhorn replicas_, so always ensure to back up your data!
 
 ## Networking
 
-OneKE's OneFlow Service necessitates two networks: a **public** and a **private** VNET. These can be simple [bridged networks](https://docs.opennebula.io/stable/open_cluster_deployment/networking_setup/bridged.html).
+OneKE's OneFlow Service necessitates two networks: a _public_ and a _private_ VNET. These can be simple [bridged networks](https://docs.opennebula.io/stable/open_cluster_deployment/networking_setup/bridged.html).
 
 Consider the following network settings:
 
-- The **public** VNET/subnet: `10.2.11.0/24` with the IPv4 range `10.2.11.200-10.2.11.249`, providing public Internet access via NAT.
-- The **private** VNET/subnet: `172.20.0.0/24` with the IPv4 range `172.20.0.100-172.20.0.199`, DNS context value `1.1.1.1`, and complete isolation from the public Internet.
+- The **public** VNET/subnet: `10.2.11.0/24` with IPv4 range `10.2.11.200-10.2.11.249`, providing public Internet access via NAT.
+- The **private** VNET/subnet: `172.20.0.0/24` with IPv4 range `172.20.0.100-172.20.0.199`, DNS context value `1.1.1.1`, and complete isolation from the public Internet.
 
-Avoid including VIP addresses within VNET ranges to prevent possible conflicts. For example:
+To prevent possible conflicts, avoid including VIP addresses within VNET ranges. For example:
 
 | VIP                        | IPv4        |
 |----------------------------|-------------|
@@ -137,13 +138,13 @@ graph LR;
     style master text-align:left
     style worker text-align:left
     style storage text-align:left
-    vnf[["vnf (NAT 🔀)"<br><hr>eth0:10.2.11.86<br><hr>eth1:172.20.0.68]];
+    vnf[["vnf (NAT 🔀)"<br><hr>eth0:10.2.11.86<br><hr>eth1:172.20.0.86]];
     master[master<br><hr>eth0:172.20.0.101<br><hr>GW:172.20.0.86<br>DNS:1.1.1.1];
     worker[worker<br><hr>eth0:172.20.0.102<br><hr>GW:172.20.0.86<br>DNS:1.1.1.1];
     storage[storage<br><hr>eth0:172.20.0.103<br><hr>GW:172.20.0.86<br>DNS:1.1.1.1];
 ```
 
-On a leader VNF node IP/NAT configuration will look like these listings:
+On a leader VNF node IP/NAT configuration will look like the below listing:
 
 ```shell
 localhost:~# ip address list
@@ -178,7 +179,7 @@ Chain POSTROUTING (policy ACCEPT 20778 packets, 1247K bytes)
  2262  139K MASQUERADE  all  --  *      eth0    0.0.0.0/0            0.0.0.0/0
 ```
 
-On Kubernetes nodes the Routing/DNS configuration will look like these listings:
+On Kubernetes nodes the Routing/DNS configuration will look like the below listing:
 
 ```shell
 root@oneke-ip-172-20-0-101:~# ip route list
@@ -195,7 +196,7 @@ nameserver 1.1.1.1
 ```
 
 > [!NOTE]
-> Please refer to the [Virtual Networks](https://docs.opennebula.io/stable/management_and_operations/network_management/manage_vnets.html) document for more info about networking in OpenNebula.
+> For information about networking in OpenNebula, please refer to [Virtual Networks](https://docs.opennebula.io/stable/management_and_operations/network_management/manage_vnets.html).
 
 > [!NOTE]
-> The default gateway on every Kubernetes node is automatically set to the **private** VIP address, which facilitates (NATed) access to the public Internet.
+> The default gateway on every Kubernetes node is automatically set to the _private_ VIP address, which facilitates (NATed) access to the public Internet.
