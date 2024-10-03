@@ -66,7 +66,7 @@ oneke-ip-172-20-0-105   Ready    control-plane,etcd,master   10m    v1.29.4+rke2
 > [!IMPORTANT]
 > If you'd like to use a custom domain name for the Control Plane endpoint instead of the direct public VIP address, you need to add the domain to the `ONEAPP_K8S_EXTRA_SANS` context parameter, for example `localhost,127.0.0.1,k8s.yourdomain.it`, and set the domain inside the `~/.kube/config` file as well. You can set up your domain in a public/private DNS server or in your local `/etc/hosts` file.
 
-## Accessing K8s API via SSH tunnels
+## Accessing the K8s API via SSH Tunnels
 
 By default Kubernetes API Server's extra SANs are set to `localhost,127.0.0.1` which allows you to access Kubernetes API via SSH tunnels.
 
@@ -81,9 +81,9 @@ $ scp -o ProxyCommand='ssh -A root@10.2.11.86 -W %h:%p' root@172.20.0.101:/etc/r
 ```
 
 > [!NOTE]
-> The `10.2.11.86` is the **public** VIP address, `172.20.0.101` is a **private** address of a master node inside the **private** VNET.
+> The `10.2.11.86` is the _public_ VIP address, `172.20.0.101` is a _private_ address of a master node inside the _private_ VNET.
 
-Create SSH tunnel, forward the `6443` TCP port:
+Create SSH tunnel, forward TCP port 6443:
 
 ```shell
 $ ssh -o ProxyCommand='ssh -A root@10.2.11.86 -W %h:%p' -L 6443:localhost:6443 root@172.20.0.101
@@ -103,7 +103,7 @@ oneke-ip-172-20-0-105   Ready    control-plane,etcd,master   29m    v1.29.4+rke2
 
 ## Usage Examples
 
-### Create a Longhorn PVC
+### Create a Longhorn Persistent Volume Claim (PVC)
 
 To create a 4 GiB persistent volume apply the following manifest using `kubectl`:
 
@@ -192,7 +192,7 @@ pod/nginx-6b5d47679b-sjd9p   1/1     Running   0          32s
 
 ### Create a Traefik IngressRoute
 
-To expose the running NGINX instance over HTTP, on the port `80`, on the public VNF VIP address, apply the following manifest using `kubectl`:
+To expose the running NGINX instance over HTTP, on port 80 of the public VNF VIP address, apply the following manifest using `kubectl`:
 
 ```yaml
 ---
@@ -250,9 +250,9 @@ $ curl -fsSL http://10.2.11.86/ | grep title
 <title>Welcome to nginx!</title>
 ```
 
-### Create a MetalLB LoadBalancer service
+### Create a MetalLB LoadBalancer Service
 
-To expose the running NGINX instance over HTTP, on the port `80`, using a private `LoadBalancer` service provided by `MetalLB`, apply the following manifest using `kubectl`:
+To expose the running NGINX instance over HTTP on the port 80 using a private `LoadBalancer` service provided by **MetalLB**, apply the following manifest using `kubectl`:
 
 ```yaml
 ---
@@ -291,7 +291,10 @@ $ curl -fsSL http://172.20.0.87/ | grep title
 <title>Welcome to nginx!</title>
 ```
 
-## Upgrade
+## Upgrading
+
+> [!IMPORTANT]
+> When upgrading, enabling access to the public internet is recommended, since RKE2 will need to download various Docker images to complete the upgrade.
 
 K8s clusters can be upgraded with the
 [System Upgrade Controller](https://rancher.com/docs/k3s/latest/en/upgrades/automated/#install-the-system-upgrade-controller) provided by RKE2. Here's a handy bash snippet to illustrate the procedure:
@@ -387,16 +390,15 @@ EOF
 kubectl label nodes --all rke2-upgrade=true
 ```
 
-> [!IMPORTANT]
-> To make the upgrade happen RKE2 needs to be able to download various docker images, that's why enabling access to the public Internet during the upgrade procedure is recommended.
-
 ### Component Upgrade (INCOMPLETE!)
 
 By default OneKE deploys Longhorn, Traefik, and MetalLB during cluster bootstrap. All these apps are deployed
-as **Addons** using [RKE2's Helm Integration](https://docs.rke2.io/helm/#helm-integration) and official Helm charts. To illustrate the process let's upgrade Traefik Helm chart from the `23.0.0` to the `28.0.0` version according to these
-four basic steps:
+as **Addons** using [RKE2's Helm Integration](https://docs.rke2.io/helm/#helm-integration) and official Helm charts. To illustrate the process, let's upgrade Traefik Helm chart from version `23.0.0` to `28.0.0`, following four basic steps.
 
-1. To avoid downtime make sure the number of worker nodes is at least `2` so `2` (anti-affined) Traefik replicas are running.
+> [!IMPORTANT]
+> When upgrading, enabling access to the public internet is recommended, since RKE2 will need to download various Docker images to complete the upgrade.
+
+1. To avoid downtime, ensure that the number of worker nodes is at least 2, so 2 (anti-affined) Traefik replicas are running.
 
 ```shell
 $ oneflow scale 'Service OneKE 1.29' worker 2
@@ -425,7 +427,7 @@ traefik:2.7.1
 traefik:2.7.1
 ```
 
-2. Update Helm repositories to be able to download Traefik Helm charts.
+2. To enable downloading Traefik Helm chartes, update the Helm repositories.
 
 ```shell
 $ helm repo add traefik https://helm.traefik.io/traefik
@@ -471,7 +473,7 @@ EOF
 kubectl kustomize /opt/one-appliance/addons/ | tee /opt/one-appliance/addons/one-traefik.yaml
 ```
 
-4. Verify that Traefik's pods have beed recreated.
+4. Verify that Traefik's pods have been recreated.
 
 ```shell
 $ kubectl -n traefik-system get pods
@@ -490,7 +492,4 @@ docker.io/traefik:v3.0.0
 > Since Treafik **3.0.0** the `apiVersion: traefik.containo.us/v1alpha1` field in CRD objects must be replaced with `apiVersion: traefik.io/v1alpha1`. Please update/patch all your Traefik-specific CRD objects.
 
 > [!IMPORTANT]
-> To make the upgrade happen RKE2 needs to be able to download various docker images, that's why enabling access to the public Internet during the upgrade procedure is recommended.
-
-> [!IMPORTANT]
-> This was a very simple and quick Helm chart upgrade, but in general config changes in the **spec.valuesContent** field may also be required. **Please plan your upgrades ahead!**
+> This example was a very simple and quick Helm chart upgrade, but in general config changes in the `spec.valuesContent` field may also be required. **Please plan your upgrades ahead!**
