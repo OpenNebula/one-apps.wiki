@@ -599,15 +599,13 @@ When instantiating OneKE's OneFlow Service Template, you can further customize t
 | `ONEAPP_VNF_ROUTER4_ENABLED`      | `YES`                             | vnf           | Enable IPv4 forwarding for selected NICs         |
 | `ONEAPP_VNF_ROUTER4_INTERFACES`   | `eth0,eth1`                       | vnf           | IPv4 Router - NICs selected for IPv4 forwarding  |
 
-> [!IMPORTANT]
-> `ONEAPP_VROUTER_ETH0_VIP0` - VNF cluster uses this VIP to bind and expose Kubernetes API port `6443` and RKE2's management port `9345`.
-> The `eth0` NIC should be connected to the **public** subnet (Routed or NATed).
-> **You can leave this parameter empty, then OneKE will assume it's a non-HA setup and it will try to use a regular IP (non-VIP) address of the VNF instance (single VM).**
 
 > [!IMPORTANT]
-> `ONEAPP_VROUTER_ETH1_VIP0` - VNF cluster uses this VIP to act as a NAT gateway for every other VM deployed inside the **private** subnet.
-> The `eth1` NIC should be connected to the **private** subnet.
-> **You can leave this parameter empty, then OneKE will assume it's a non-HA setup and it will try to use a regular IP (non-VIP) address of the VNF instance (single VM).**
+> **Virtual IP Parameters**
+>
+> `ONEAPP_VROUTER_ETH0_VIP0`: The VNF cluster uses this VIP to bind and expose the Kubernetes API port `6443` and RKE2's management port `9345`. The `eth0` NIC should be connected (routed or NATed) to the _public_ subnet. Note that you can leave this parameter empty; in this case OneKE will assume this is a non-HA configuration, and will try to use a regular IP (non-VIP) address of the VNF instance (single VM).
+> 
+> `ONEAPP_VROUTER_ETH0_VIP0`: The VNF cluster uses this VIP to act for every VM deployed in the _private_ subnet. The `eth1` NIC should be connected to the _private_ subnet. Note that you can leave this parameter empty; in this case OneKE will assume this is a non-HA configuration, and will try to use a regular IP (non-VIP) address of the VNF instance (single VM).
 
 > [!IMPORTANT]
->  If you enable Longhorn (via `ONEAPP_K8S_LONGHORN_ENABLED`), then you also need to scale up the **storage** role or modify the `cardinality` parameter in the service template.
+>  If you enable Longhorn (via `ONEAPP_K8S_LONGHORN_ENABLED`), you will also need to scale up the **storage** role or modify the `cardinality` parameter in the service template.
