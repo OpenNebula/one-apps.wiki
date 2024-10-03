@@ -2,9 +2,9 @@
 
 # Operating OneKE
 
-## Accessing K8s Cluster
+## Accessing the Kubernetes Cluster
 
-The leader VNF node runs an HAProxy instance that by default exposes Kubernetes API port `6443` on the **public** VIP address over the HTTPS protocol (secured with two-way SSL/TLS certificates).
+The leader VNF node runs an HAProxy instance that by default exposes Kubernetes API port `6443` on the _public_ VIP address over the HTTPS protocol, secured with two-way SSL/TLS certificates.
 
 This HAProxy instance can be used in two ways:
 
@@ -20,13 +20,13 @@ graph LR;
     style master text-align:left
     style worker text-align:left
     style storage text-align:left
-    vnf[["vnf (NAT 🔀)"<br>haproxy - *:6443<br><hr>eth0:10.2.11.86<br><hr>eth1:172.20.0.68]];
+    vnf[["vnf (NAT 🔀)"<br>haproxy - *:6443<br><hr>eth0:10.2.11.86<br><hr>eth1:172.20.0.86]];
     master[master<br>kube-apiserver - *:6443<br><hr>eth0:172.20.0.101<br><hr>GW:172.20.0.86<br>DNS:1.1.1.1];
     worker[worker<br><hr>eth0:172.20.0.102<br><hr>GW:172.20.0.86<br>DNS:1.1.1.1];
     storage[storage<br><hr>eth0:172.20.0.103<br><hr>GW:172.20.0.86<br>DNS:1.1.1.1];
 ```
 
-To access the Kubernetes API you'll need a **kubeconfig** file which, in the case of RKE2, can be copied from the `/etc/rancher/rke2/rke2.yaml` file located on every master node, for example:
+To access the Kubernetes API you'll need a **kubeconfig** file. In the case of RKE2, you can copy the `/etc/rancher/rke2/rke2.yaml` file located on every master node. For example:
 
 ```shell
 $ install -d ~/.kube/
@@ -36,7 +36,7 @@ Warning: Permanently added '172.20.0.101' (ED25519) to the list of known hosts.
 rke2.yaml
 ```
 
-Additionally you must adjust the Control Plane endpoint inside the file to point to the **public** VIP:
+Additionally you must adjust the Control Plane endpoint in the file to point to the _public_ VIP:
 
 ```shell
 $ gawk -i inplace -f- ~/.kube/config <<'EOF'
@@ -45,7 +45,7 @@ $ gawk -i inplace -f- ~/.kube/config <<'EOF'
 EOF
 ```
 
-**Since OneKE 1.29, it's also possible to extract kubeconfig file from *user template* of any master VMs in the master role, for example:**
+Since OneKE 1.29, it's also possible to extract the kubeconfig file _from the user template_ of any master VMs in the master role. For example:
 
 ```shell
 onevm show 'master_0_(service_1)' --json | jq -r '.VM.USER_TEMPLATE.ONEKE_KUBECONFIG|@base64d' | install -m u=rw,go= -D /dev/fd/0 ~/.kube/config
@@ -64,7 +64,7 @@ oneke-ip-172-20-0-105   Ready    control-plane,etcd,master   10m    v1.29.4+rke2
 ```
 
 > [!IMPORTANT]
-> If you'd like to use a custom domain name for the Control Plane endpoint instead of the direct public VIP address, you need to add the domain to the `ONEAPP_K8S_EXTRA_SANS` context parameter, for example `localhost,127.0.0.1,k8s.yourdomain.it`, and set the domain inside the `~/.kube/config` file as well. You can set up your domain in a public/private DNS server or in your local `/etc/hosts` file, whatever works for you.
+> If you'd like to use a custom domain name for the Control Plane endpoint instead of the direct public VIP address, you need to add the domain to the `ONEAPP_K8S_EXTRA_SANS` context parameter, for example `localhost,127.0.0.1,k8s.yourdomain.it`, and set the domain inside the `~/.kube/config` file as well. You can set up your domain in a public/private DNS server or in your local `/etc/hosts` file.
 
 ## Accessing K8s API via SSH tunnels
 
