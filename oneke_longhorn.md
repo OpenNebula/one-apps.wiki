@@ -63,22 +63,22 @@ parameters:
 
 - A dedicated namespace `longhorn-system` is provided.
 - Tolerations and nodeSelectors are applied to specific components of the Longhorn cluster to prevent storage nodes from handling regular workloads.
-- Additional storage class is provided.
+- An additional storage class is provided.
 
 > [!IMPORTANT]
 > To deploy Longhorn:
 >  - Set `ONEAPP_K8S_LONGHORN_ENABLED` to "YES".
->  - In order to avoid split-brain situations, Longhorn expect at least three storage nodes. Scale up the `storage` role cardinality to **at least three VMs** (or modify the `Service OneKE 1.27` template before instantiating).
+>  - To avoid split-brain situations, Longhorn expects at least three storage nodes. Scale up the `storage` role cardinality to _at least three VMs_ (or modify the `Service OneKE 1.27` template before instantiating).
 
 
 ## Accessing the Longhorn Web UI
-You can manage Longhorn through its Web UI. Longhorn should have created a ClusterIP Kubernetes service, you can check the IP address and port with:
+You can manage Longhorn through its Web UI. Longhorn should have created a ClusterIP Kubernetes service; you can check its IP address and port with:
 
 ```shell 
 kubectl -n longhorn-system get svc | grep longhorn-frontend
 ```
 
-You should be able to reach the Web UI from any of the cluster nodes or using a SOCKs proxy (i.e. the SSH SOCKS proxy functionality) to open the Web UI in a web browser. 
+You should be able to reach the Web UI from any of the cluster nodes, or using a SOCKs proxy (i.e. the SSH SOCKS proxy functionality) to open the Web UI in a web browser. 
 
 Alternatively, if Traefik is enabled in the cluster, you can expose the Longhorn service through the external VNF IP by creating an IngressRoute object. To do so, create the following Kubernetes manifest in the Master node (or in any device with access to the Kubernetes control plane):
 
@@ -126,10 +126,10 @@ spec:
           scheme: http
 ```
 
-Apply it with:
+Apply the manifest with:
 
 ```shell
 kubectl apply -f manifest.yml
 ```
 
-The Longhorn Web UI will be accessible using a web browser through `http://<VNF-EXTERNAL-IP>/longhorn`
+The Longhorn Web UI will be accessible using a web browser through `http://<VNF-EXTERNAL-IP>/longhorn`.
