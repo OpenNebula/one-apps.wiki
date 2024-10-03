@@ -158,10 +158,10 @@ Private Network    │         │              │           │             �
    ```
 
 > [!NOTE]
-> By default, cardinality of the `storage` role is set to `0` to allow deployments with Longhorn disabled.
+> By default, the cardinality of the `storage` role is set to `0` to allow deployments with Longhorn disabled.
 
 > [!NOTE]
-> You can set the cardinilaty of each role in step 2 when you update the template.
+> You can set the cardinality of each role in step 2 when you update the template.
 
 > [!WARNING]
 > You can scale the master role up to an odd number of masters, but be careful if scaling down as it may break your cluster. If you require multi-master HA, start with a single master, then scale up to 3 and keep it that way.
@@ -194,16 +194,16 @@ oneke-ip-172-20-0-105   Ready    control-plane,etcd,master   10m     v1.29.4+rke
 ```
 
 > [!WARNING]
-> Please plan ahead and avoid scaling down **master** and **storage** roles as it may break ETCD's quorum or cause data loss. There is no obvious restriction for the **worker** role, however. It can be safely rescaled at will.
+> Please plan ahead and avoid scaling down **master** and **storage** roles as it may break ETCD's quorum or cause data loss. There is no obvious restriction for the **worker** role, however; it can be safely rescaled at will.
 
 ## Anti-affinity
 
-VMs related to the same role should be scheduled on different physical hosts in an HA setup to guarantee HA in case of a host failure. OpenNebula provides `VM Group` resources to achieve proper Host/VM
+In an HA configuration, VMs related to the same role should be scheduled on different physical hosts to guarantee HA in case of a host failure. OpenNebula provides `VM Group` resources to achieve proper Host/VM
 [affinity/anti-affinity](https://docs.opennebula.io/stable/management_and_operations/capacity_planning/affinity.html#virtual-machine-affinity).
 
 In the following section, we provide an example of how to create `VM Group` resources and how to modify OneKE's OneFlow Service Template to include VM groups.
 
-Let's assume that `epsilon` and `omicron` are hosts we want to use to deploy OneKE; a VM Group may be created in the following way:
+Let's assume that `epsilon` and `omicron` are hosts we want to use to deploy OneKE; a VM Group may be created as shown below:
 
 ```shell
 $ cat >/tmp/OneKE-vmgroup <<'EOF'
@@ -234,9 +234,9 @@ ID: 1
 ```
 
 > [!IMPORTANT]
-> The **worker** role does not have `POLICY` defined, this allows you to reuse hosts multiple times!
+> For the **worker** role, `POLICY` is not defined, which allows you to reuse hosts multiple times.
 
-Now, let's modify the OneKE OneFlow Service Template:
+Now we can modify the OneKE OneFlow Service Template. In the example below we'll pipe the template in JSON format and modify it with the `jq` command-line JSON processor.
 
 ```shell
 $ oneflow-template show 'Service OneKE 1.29' --json | >/tmp/OneKE-update.json jq -r --arg vmgroup 'Service OneKE 1.29' -f /dev/fd/3 3<<'EOF'
@@ -248,7 +248,7 @@ $ oneflow-template show 'Service OneKE 1.29' --json | >/tmp/OneKE-update.json jq
 EOF
 ```
 
-Content of the update (`/tmp/OneKE-update.json`) will look like this:
+The above command adds the template contents for the VMs in the OneKE service. The contents of the updated file, `/tmp/OneKE-update.json`, are shown below:
 
 ```json
 {
@@ -345,7 +345,7 @@ Content of the update (`/tmp/OneKE-update.json`) will look like this:
 ```
 
 > [!NOTE]
->  We removed the **registration_time** key from the document as it is immutable.
+>  In the `jq` command we removed the `registration_time` key from the document as it is immutable.
 
 Next, let's update the template:
 
@@ -356,9 +356,9 @@ $ oneflow-template update 'Service OneKE 1.29' /tmp/OneKE-update.json
 ## Deploying with Terraform
 
 > [!NOTE]
-> You can learn more about the OpenNebula Terraform Provider [here](https://registry.terraform.io/providers/OpenNebula/opennebula/latest/docs).
+> For information about the OpenNebula Terraform Provider please see [the documentation](https://registry.terraform.io/providers/OpenNebula/opennebula/latest/docs).
 
-An example `HCL2` single-file config to deploy a basic non-Airgapped / non-HA OneKE instance could look like this:
+Below is an example `HCL2` single-file config to deploy a basic non-Airgapped, non-HA OneKE instance:
 
 ```hcl
 terraform {
@@ -557,11 +557,11 @@ resource "opennebula_service" "oneke" {
 ```
 
 > [!IMPORTANT]
-> The script above takes care of downloading templates and images, no preliminary `oneflow export` operation is required.
+> The above script takes care of downloading templates and images; no preliminary `oneflow export` operation is required.
 
-## Deployment Customization
+## Customizing the Deployment
 
-It is possible to modify VM templates related to the OneKE Virtual Appliance in order to customize the deployment, for example by adding more VM memory, VCPU cores to the workers, and resizing the Disk for the storage nodes. This should be done before the creation of the K8s cluster, i.e. before instantiating the OneKE OneFlow Service Template.
+It is possible to modify VM templates related to the OneKE Virtual Appliance in order to customize the deployment, for example by adding more VM memory or VCPU cores to the workers, and resizing the disks for the storage nodes. This should be done before the creation of the K8s cluster, i.e. before instantiating the OneKE OneFlow Service Template.
 
 When instantiating OneKE's OneFlow Service Template, you can further customize the deployment using the following
 [custom attributes](https://docs.opennebula.io/stable/management_and_operations/multivm_service_management/appflow_use_cli.html#using-custom-attributes):
