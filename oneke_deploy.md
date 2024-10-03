@@ -2,20 +2,20 @@
 
 # Deploying OneKE
 
-In this section we focus on some advanced topics when deploying your Kubernetes clusters:
+In this section we'll focus on advanced topics when deploying your Kubernetes clusters:
   * High Availability (HA) deployments
   * Using affinity rules in HA deployments
   * Using Terraform to create your OneKE Kubernetes clusters
-  * Customize the Kubernetes components deployed with the cluster
+  * Customizing the Kubernetes components deployed with the cluster
 
-For those seeking a quick start, we recommend referring to the Quick Start guide [here](oneke_quick), which provides step-by-step instructions to get up and running with OneKE.
+For those seeking a quick start, we recommend referring to the [Quick Start Guide](oneke_quick), which provides step-by-step instructions to get up and running with OneKE. Additionally, for simple deployments using the Sunstone web UI, you can check [Running Kubernetes Clusters](https://docs.opennebula.io/stable/quick_start/usage_basics/running_kubernetes_clusters.html) in the OpenNebula documentation.
 
 ## High Availability OneKE
 
 > [!IMPORTANT]
-> For the highly-available setup both VIPs need to be provided.
+> For high availability both Virtual IPs (VIPs) must be provided.
 
-By default, OneKE Virtual Appliance is preconfigured to work as a non-Highly-Available K8s cluster, since OneFlow Service Templates deploys each service role as a single VM. Kubernetes High-Availability is about setting up a Kubernetes cluster, along with its components, in such a way that there is no single point of failure. To achieve high-availability, the following OneKE components should be scaled up: VNF (at least 2 VMs), master (at least 3 VMs) and storage (at least 2 VMs), see figure below:
+By default, the OneKE Virtual Appliance is preconfigured to work as a non-Highly-Available K8s cluster, since OneFlow Service Templates deploy each service role as a single VM. Kubernetes High-Availability involves setting up a Kubernetes cluster, along with its components, in such a way that there is no single point of failure. To achieve high-availability, the following OneKE components should be scaled up: **VNF** (at least 2 VMs), **master** (at least 3 VMs) and **storage** (at least 2 VMs). See figure below:
 
 ```
 Public Network
@@ -49,8 +49,14 @@ Private Network    │         │              │           │             �
  └ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─┘ └ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ┘ └ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─┘
 ```
 
-1. Download the `Service OneKE 1.29` (or the *airgapped* version `Service OneKE 1.29 Airgapped`):
+### Downloading and Deploying
 
+1. Download the `Service OneKE 1.29` (or the *airgapped* version, `Service OneKE 1.29 Airgapped`) from the OpenNebula Marketplace:
+
+   ```
+   onemarketapp export 'Service OneKE 1.29' 'Service OneKE 1.29' --datastore 1
+   ```
+   Output should be similar to the following:
    ```shell
    $ onemarketapp export 'Service OneKE 1.29' 'Service OneKE 1.29' --datastore 1
    IMAGE
@@ -128,7 +134,7 @@ Private Network    │         │              │           │             �
    ID: 105
    ```
 
-   After successful deployment the Flow service should be in the `RUNNING` state:
+   After successful deployment the Flow service should display `RUNNING` state:
 
    ```shell
    $ oneflow list
@@ -152,13 +158,13 @@ Private Network    │         │              │           │             �
    ```
 
 > [!NOTE]
-> Cardinality of the `storage` role is set to 0 by default to allow deployments with Longhorn disabled.
+> By default, cardinality of the `storage` role is set to `0` to allow deployments with Longhorn disabled.
 
 > [!NOTE]
 > You can set the cardinilaty of each role in step 2 when you update the template.
 
 > [!WARNING]
-> You can scale the master role up to an odd number of masters, but be careful while scaling down as it may break your cluster. If you require multi-master HA, just start with a single master and then scale up to 3 and keep it that way.
+> You can scale the master role up to an odd number of masters, but be careful if scaling down as it may break your cluster. If you require multi-master HA, start with a single master, then scale up to 3 and keep it that way.
 
 After a while we can examine the service log:
 
@@ -175,7 +181,7 @@ LOG MESSAGES
 05/13/24 12:55 [I] New state: RUNNING
 ```
 
-And afterwards we can list cluster nodes using `kubectl`:
+And we can list the cluster nodes using `kubectl`:
 
 ```shell
 $ kubectl get nodes
