@@ -2,11 +2,14 @@
 
 # Troubleshooting
 
-## Broken OneGate access
+This page provides details on common problems encountered after deploying the OneKE Service.
 
-For detailed info about OneGate please refer to the
-[OneGate Usage](https://docs.opennebula.io/stable/management_and_operations/multivm_service_management/onegate_usage.html) and
-[OneGate Configuration](https://docs.opennebula.io/stable/installation_and_configuration/opennebula_services/onegate.html) documents.
+## Broken OneGate Access
+
+> [!TIP]
+> For detailed info on OneGate please refer to the
+> [OneGate Usage](https://docs.opennebula.io/stable/management_and_operations/multivm_service_management/onegate_usage.html) and
+> [OneGate Configuration](https://docs.opennebula.io/stable/installation_and_configuration/opennebula_services/onegate.html) documents.
 
 Because OneKE is a OneFlow service it requires OneFlow and OneGate OpenNebula components to be operational.
 
@@ -20,9 +23,13 @@ NAME                : vnf_0_(service_105)
 
 If the OneGate endpoint is not reachable from VNF nodes, you'll see an error/timeout message.
 
-If the OneKE service is stuck in the `DEPLOYING` state and all VMs from all roles are visible, and you've also confirmed that
-VMs from the VNF role can access the OneGate component, there still may be a networking issue on the leader VNF node itself.
-You can try to confirm if OneGate is reachable from Kubernetes nodes via SSH by executing the following command:
+If the OneKE service is stuck in the `DEPLOYING` state and all VMs from all roles are visible, and you've also confirmed that VMs from the VNF role can access the OneGate component, there still may be a networking issue on the leader VNF node itself. In this case you can try to confirm if OneGate is reachable from Kubernetes nodes via SSH by executing the following command:
+
+```
+ssh -J root@<VNF_public_IP> root@<master_private_IP> onegate vm show
+```
+
+An example with the IPs used throughout this documentation:
 
 ```shell
 $ ssh -J root@10.2.11.86 root@172.20.0.101 onegate vm show
@@ -32,9 +39,9 @@ NAME                : master_0_(service_105)
 
 If you see error/timeout message on a Kubernetes node, but not on a VNF node, you should investigate networking config and logs on the leader VNF VM, specifically the `/var/log/messages` file.
 
-## Broken access to the public Internet
+## Broken Access to the Public Internet
 
-If you're constantly getting the `ImagePullBackOff` error in Kubernetes, please log in to a worker node and check:
+If you're constantly getting an `ImagePullBackOff` error in Kubernetes, log in to a worker node and check:
 
 - Check if the default gateway points to the private VIP address:
 
