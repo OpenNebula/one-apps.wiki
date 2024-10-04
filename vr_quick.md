@@ -2,7 +2,7 @@
 
 # Quick Start
 
-A newly-created Virtual Router (VR) is a resource in OpenNebula, and as such does not perform any networking tasks by itself. To work with VR, you must first instantiate `Service Virtual Router` Virtual Machines.
+A newly-created Virtual Router (VR) is simply a resource in OpenNebula, and as such does not perform any networking tasks by itself. To work with VR, you must first instantiate `Service Virtual Router` Virtual Machines.
 
 Let's assume you have two OpenNebula Virtual networks *public* and *private*, and you want to deploy a Virtual Router with failover capabilities so the VMs in the *private* network can reach the Internet. The topology will be as follows:
 
