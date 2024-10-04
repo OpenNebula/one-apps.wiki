@@ -2,10 +2,10 @@
 
 # OpenRC Services
 
-Each feature of the VR is represented by an OpenRC service. There are two types of such services, some are one-shot line `NAT4`,
+Each feature of the VR is represented by an OpenRC service. There are two types of such services, some are one-shot like `NAT4`,
 and others are daemons like `SDNAT4` or `HAProxy`.
 
-To list all running services:
+To list all running services, run `rc-status`:
 
 ```shell
 $ rc-status
@@ -49,6 +49,7 @@ $ rc-service <openrc-service> <start | stop | restart>
 ```
 
 The list of OpenRC services implementing each of the virtual router features are describes in the table below:
+The table below lists the OpenRC services and the VR features they implement:
 
 | OpenRC Service | Type      | Runlevel  | Config Path (INPUT)        | Config Path (OUTPUT)              | Log Path                                  |
 |----------------|-----------|-----------|----------------------------|-----------------------------------|-------------------------------------------|
@@ -72,7 +73,7 @@ The list of OpenRC services implementing each of the virtual router features are
 | `one-dhcp4`    | `daemon`  | `manual`  | `/run/one-context/one_env` | `/etc/kea/` (dir)                 | `/var/log/one-appliance/one-dhcp4.log`    |
 
 > [!NOTE]
-> Services prefixed with **one-** have been designed to automatically manage their counterparts (if present), so for example stopping `one-haproxy` automatically stops the `haproxy` service as well, etc.
+> Services prefixed with `one-` have been designed to automatically manage their counterparts (if present), so for example stopping `one-haproxy` automatically stops the `haproxy` service as well, etc.
 
 ## Contextualization
 
@@ -81,14 +82,14 @@ Each feature of the VR goes through three lifecycle steps:
 | Step        | Frequency   | Log Path                               | Description                                          |
 |-------------|-------------|----------------------------------------|------------------------------------------------------|
 | `install`   | `once`      | `/var/log/one-appliance/install.log`   | Install required software and render OpenRC scripts. |
-| `configure` | `recurring` | `/var/log/one-appliance/configure.log` | Render **static** configuration files.               |
+| `configure` | `recurring` | `/var/log/one-appliance/configure.log` | Render _static_ configuration files.                 |
 | `bootstrap` | `recurring` | `/var/log/one-appliance/bootstrap.log` | No operation for VR.                                 |
 
 > [!NOTE]
 > The `install` stage is executed during image build, only **once**.
 
 > [!NOTE]
-> The `configure` and `bootstrap` stages are executed every time (re)contextualization happens, i.e. on occasions like: initial deployment, reboot, context modification, NIC attach, etc.
+> The `configure` and `bootstrap` stages are executed every time (re)contextualization takes place, i.e. on occasions like: initial deployment, reboot, context modification, NIC attach, etc.
 
 > [!NOTE]
 > During (re)contextualization the `one-contextd` daemon creates (among others) the `/run/one-context/one_env` file, which is then loaded for each of the OpenRC services as environment variables (configuration).
