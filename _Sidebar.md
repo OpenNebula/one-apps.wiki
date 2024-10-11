@@ -61,5 +61,6 @@
   * [Overview](minio_intro)
   * [Quick Start](minio_quick)
   * [Features and usage](minio_feature)
+  * [Multi-Node](minio_multinode)
 * Development
   * [Virtual Router](vr_devel)
