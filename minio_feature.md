@@ -88,4 +88,4 @@ Then update the template to use the persistent image:
 
 To configure a Single-Node Multi-Drive instance with persistent storage, just create a persistent image for each disk on the deployment and add them to the VM template.
 
-Next: [MinIO Features and usage](minio_feature)
+Next: [Multi-Node](minio_multinode)
