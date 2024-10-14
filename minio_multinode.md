@@ -17,7 +17,7 @@ The Multi-Node deployment mode is delivered as a OneFlow Service template, using
 4. Configure Role MinIO parameters to match your needs. In this step you can enable the TLS configuration, in which case the TLS certificate and key parameters have to be provided, in plain text, so the configuracion succeeds.
 
 > [!NOTE]
-> If you want to disable the TLS configuration, remember to change the "LB port for MinIO Console parameter" to the port 80 in both roles.
+> If you want to disable the TLS configuration, remember to change the "LB port for MinIO Console parameter" to the port 80 -or the port of your choice- instead of 443 in both roles.
 
 > [!IMPORTANT]
 > The MinIO hostname parameter is necessary for the MinIO instances to be able to communicate internally, please configure a valid hostname (e.g. minio.example.local). The provided certificate for the TLS connection must match this hostname.
