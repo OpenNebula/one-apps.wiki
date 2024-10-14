@@ -34,5 +34,5 @@ The Multi-Node deployment mode is delivered as a OneFlow Service template, using
 * OpenNebula version: >= 6.8
 * [OneFlow](https://docs.opennebula.io/stable/management_and_operations/multivm_service_management/overview.html) and [OneGate](https://docs.opennebula.io/stable/management_and_operations/multivm_service_management/onegate_usage.html) for multi-node orchestration.
 * Minimal Memory per VM: 512 MB (**VR**), 2 GB (**MinIO**).
-* Minimal Cores (VCPU) per VM: 1 (**vnf**), 1 (**MinIO**).
+* Minimal Cores (VCPU) per VM: 1 (**VR**), 1 (**MinIO**).
 * Recommended specs for MinIO VMs: Check [MinIO Hardware Recommendations](https://min.io/docs/minio/linux/operations/checklists/hardware.html#production-hardware-recommendations).
