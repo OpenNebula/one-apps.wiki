@@ -2,7 +2,7 @@
 
 [MinIO](https://min.io/docs/minio/linux/index.html) is an object storage solution that provides an Amazon Web Services S3-compatible API and supports all core S3 features. MinIO is built to deploy anywhere - public or private cloud, baremetal infrastructure, orchestrated environments, and edge infrastructure.
 
-This appliance deploys a Single-Node Single-Drive or a Single-Node Multi-Drive MinIO instance running on Ubuntu, using the latest stable MinIO DEB.
+This appliance deploys a Single-Node Single-Drive or a Single-Node Multi-Drive MinIO instance running on Ubuntu, using the latest stable MinIO DEB. For Multi-Node Multi-Drive deployments, refer to the [MinIO Multi-Node](https://github.com/OpenNebula/one-apps/wiki/minio_multinode) documentation.
 
 ## Download
 
