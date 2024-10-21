@@ -5,6 +5,7 @@
 You can easily create a container registry for your cloud with the Harbor Appliance. Once you have downloaded from the marketplace, simply instantiate the associated template. The following code includes an example with the minimum VM Template attributes needed to run a Harbor instance:
 
 ```
+NAME   = "service_Harbor"
 CPU    = "1.0"
 VCPU   = "1"
 MEMORY = "1536"
@@ -16,7 +17,7 @@ CONTEXT = [
   NETWORK        = "YES",
   SET_HOSTNAME   = "$NAME",
   SSH_PUBLIC_KEY = "$USER[SSH_PUBLIC_KEY]",
-  ONEAPP_HARBOR_ADMIN_PASSWORD="opennebula",
+  ONEAPP_HARBOR_ADMIN_PASSWORD="opennebula"
 ]
 
 ```
