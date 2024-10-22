@@ -6,6 +6,6 @@ Based on Ubuntu 22.04 (for x86-64).
 
 | Component | Version                         |
 | --------- | ------------------------------- |
-| MinIO     | RELEASE.2024-05-10T01-41-38Z 8Z |
+| MinIO     | [RELEASE.2024-10-02T17-50-41Z](https://github.com/minio/minio/releases/tag/RELEASE.2024-10-02T17-50-41Z) |
 
 Next: [MinIO Overview](minio_intro)
