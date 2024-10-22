@@ -1,6 +1,6 @@
 # MinIO Multi-Node OneFlow Service
 
-The Multi-Node deployment mode is delivered as a OneFlow Service template, using the same disk image as the one used for the Single-Node deployment described in the [Quick Start](https://github.com/OpenNebula/one-apps/wiki/minio_quick) guide with a customized VM template. The service template consists of two roles:
+The Multi-Node deployment mode is delivered as a OneFlow Service template, using the same disk image as the one used for the Single-Node deployment, check the [Features and usage](https://github.com/OpenNebula/one-apps/wiki/minio_feature) page for the list of available parameters. The service template consists of two roles:
 
 * **vr**: Uses the Virtual Router appliance with a custom VM template configured to enable [Load Balancing](https://github.com/OpenNebula/one-apps/wiki/vr_balancing) to the deployed MinIO instance (as recommended in the MinIO Multi-Node [Networking and Firewalls](https://min.io/docs/minio/linux/operations/install-deploy-manage/deploy-minio-multi-node-multi-drive.html#networking-and-firewalls) documentation. 
 * **minio**: MinIO backend servers to be configured in a Multi-Node deployment. Adjust this role's cardinality to set the number of MinIO backends (minimum recommended is 4).
