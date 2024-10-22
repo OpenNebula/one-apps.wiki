@@ -15,8 +15,8 @@ The latest version of MinIO appliance can be downloaded from the OpenNebula publ
 | Component                 | Version                      |
 | ------------------------- | ---------------------------- |
 | Ubuntu                    | 22.04 LTS                    |
-| MinIO                     | RELEASE.2024-05-10T01-41-38Z |
-| Contextualization package | 6.10.0                       |
+| MinIO                     | [RELEASE.2024-10-02T17-50-41Z](https://github.com/minio/minio/releases/tag/RELEASE.2024-10-02T17-50-41Z) |
+| Contextualization package | 6.10.0-2                       |
 
 ## Requirements
 
