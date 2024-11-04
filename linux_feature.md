@@ -146,8 +146,8 @@ For more intricate scripts, use the `START_SCRIPT_BASE64` option, which accepts 
 Additionally to the `START_SCRIPT` feature described before, you have the possibility of executing [cloud-config](https://cloudinit.readthedocs.io/en/latest/reference/examples.html) scripts on boot time specifying them on the `USER_DATA` parameter of the context. Like in the `START_SCRIPT` feature, you also have the option of encoding the cloud-init script in base64, needing to specify the `USER_DATA_ENCODING=base64` parameter in the `CONTEXT` block.
 
 For now, only the following modules are available:
-- [`write_files`](https://cloudinit.readthedocs.io/en/latest/reference/examples.html)
-- [`runcmd`](https://cloudinit.readthedocs.io/en/latest/reference/examples.html)
+- [`write_files`](https://cloudinit.readthedocs.io/en/latest/reference/examples.html#writing-out-arbitrary-files)
+- [`runcmd`](https://cloudinit.readthedocs.io/en/latest/reference/examples.html#run-commands-on-first-boot)
 
 This feature is compatible with cloud-init's [OpenNebula datasource](https://cloudinit.readthedocs.io/en/latest/reference/datasources/opennebula.html) contextualization disk `USER_DATA` and `USERDATA` variables.
 
