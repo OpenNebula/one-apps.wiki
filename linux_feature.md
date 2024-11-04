@@ -149,6 +149,8 @@ For now, only the following modules are available:
 - [`write_files`](https://cloudinit.readthedocs.io/en/latest/reference/examples.html)
 - [`runcmd`](https://cloudinit.readthedocs.io/en/latest/reference/examples.html)
 
+This feature is compatible with cloud-init's [OpenNebula datasource](https://cloudinit.readthedocs.io/en/latest/reference/datasources/opennebula.html) contextualization disk `USER_DATA` and `USERDATA` variables.
+
 > [!NOTE]
 > The cloud-init script will be executed just before the START_SCRIPT execution.
 
