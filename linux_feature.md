@@ -141,6 +141,22 @@ ntpdate 0.pool.ntp.org"
 
 For more intricate scripts, use the `START_SCRIPT_BASE64` option, which accepts a base64-encoded string that will be decoded before writing the temporary script file.
 
+### Cloud-config scripts
+
+Additionally to the `START_SCRIPT` feature described before, you have the possibility of executing [cloud-config](https://cloudinit.readthedocs.io/en/latest/reference/examples.html) scripts on boot time specifying them on the `USER_DATA` parameter of the context. Like in the `START_SCRIPT` feature, you also have the option of encoding the cloud-init script in base64, needing to specify the `USER_DATA_ENCODING=base64` parameter in the `CONTEXT` block.
+
+For now, only the following modules are available:
+- [`write_files`](https://cloudinit.readthedocs.io/en/latest/reference/examples.html)
+- [`runcmd`](https://cloudinit.readthedocs.io/en/latest/reference/examples.html)
+
+> [!NOTE]
+> The cloud-init script will be executed just before the START_SCRIPT execution.
+
+> [!NOTE]
+> The cloud-init script will be executed only once at VM boot time after enabling networking, regardless of any recontextualization. If you want to execute the cloud-config script again, you need to delete the `/var/lib/one-context/cloudinit/cloudinit-boot-finished` file manually and trigger a recontextualization.
+
+
+
 ## File System Configuration
 
 OpenNebula enables resizing VM disk images before boot, allowing users to provide lightweight base images.  In this case you can instruct the context packages to grow the file systems to match the new disk size. In particular you can add to the ``CONTEXT`` section the following options:
