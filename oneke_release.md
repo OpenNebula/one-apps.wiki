@@ -13,6 +13,3 @@ Details for each release are available on the [releases page](https://github.com
 | [MetalLB](https://metallb.universe.tf/) | 0.13.9              | 0.14.5              |
 | [Traefik](https://traefik.io/traefik/) | 23.0.0              | 28.0.0              |
 | CLEANER        | ruby:2.7-alpine3.16 | ruby:3.3-alpine3.18 |
-
-> [!NOTE]
-> The old OneKE changelog can be found [here](https://docs.opennebula.io/6.8/marketplace/appliances/oneke_changelog.html).
