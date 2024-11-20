@@ -143,9 +143,9 @@ For more intricate scripts, use the `START_SCRIPT_BASE64` option, which accepts 
 
 ### Cloud-config scripts
 
-Additionally to the `START_SCRIPT` feature described before, you have the possibility of executing [cloud-config](https://cloudinit.readthedocs.io/en/latest/reference/examples.html) scripts on boot time specifying them on the `USER_DATA` parameter of the context. Like in the `START_SCRIPT` feature, you also have the option of encoding the cloud-init script in base64, needing to specify the `USER_DATA_ENCODING=base64` parameter in the `CONTEXT` block.
+In addition to the `START_SCRIPT` feature previously described, you can execute [cloud-config](https://cloudinit.readthedocs.io/en/latest/reference/examples.html) scripts at boot time by specifying them in the `USER_DATA` parameter within the VM `CONTEXT`. Similar to the `START_SCRIPT` feature, you can encode the cloud-config script in base64 by setting the `USER_DATA_ENCODING=base64` parameter in the `CONTEXT` block.
 
-For now, only the following modules are available:
+Currently, only the following cloud-init modules are supported:
 - [`write_files`](https://cloudinit.readthedocs.io/en/latest/reference/examples.html#writing-out-arbitrary-files)
 - [`runcmd`](https://cloudinit.readthedocs.io/en/latest/reference/examples.html#run-commands-on-first-boot)
 
@@ -156,8 +156,6 @@ This feature is compatible with cloud-init's [OpenNebula datasource](https://clo
 
 > [!NOTE]
 > The cloud-init script will be executed only once at VM boot time after enabling networking, regardless of any recontextualization. If you want to execute the cloud-config script again, you need to delete the `/var/lib/one-context/cloudinit/cloudinit-boot-finished` file manually and trigger a recontextualization.
-
-
 
 ## File System Configuration
 
