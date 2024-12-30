@@ -43,6 +43,7 @@ The OneApps project gives you the possibility of easily building your own custom
     * [Load Balancing](oneke_lb)
   * [Deploying OneKE](oneke_deploy)
   * [Operating OneKE](oneke_ops)
+  * [OneKE Cloud Controller](oneke_cloud_controller)
   * [Troubleshooting](oneke_troubleshoot)
 * Virtual Router
   * [Overview & Release Notes](vr_intro)
