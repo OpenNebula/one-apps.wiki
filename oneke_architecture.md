@@ -4,32 +4,32 @@
 
 OneKE is available as a Virtual Appliance from the [OpenNebula Public MarketPlace](https://marketplace.opennebula.io/appliance).
 
-Let's take a closer look at the **OneKE 1.29** MarketPlace app:
+Let's take a closer look at the **OneKE 1.31** MarketPlace app:
 
 ```shell
-$ onemarketapp list -f NAME~'OneKE 1.29' -l NAME --no-header | sort
-OneKE 1.29
-OneKE 1.29 Airgapped
-OneKE 1.29 Airgapped OS disk
-OneKE 1.29 Airgapped Storage
-OneKE 1.29 OS disk
-OneKE 1.29 Storage
-OneKE 1.29 Storage disk
-OneKE 1.29 VNF
-Service OneKE 1.29
-Service OneKE 1.29 Airgapped
+$ onemarketapp list -f NAME~'OneKE 1.31' -l NAME --no-header | sort
+OneKE 1.31
+OneKE 1.31 Airgapped
+OneKE 1.31 Airgapped OS disk
+OneKE 1.31 Airgapped Storage
+OneKE 1.31 OS disk
+OneKE 1.31 Storage
+OneKE 1.31 Storage disk
+OneKE 1.31 VNF
+Service OneKE 1.31
+Service OneKE 1.31 Airgapped
 ```
 
 A specific version of OneKE consists of:
 
-- A single OneFlow template, `Service OneKE 1.29`, used to instantiate a cluster.
-- VM templates `OneKE 1.29 VNF`, `OneKE 1.29`, and `OneKE 1.29 Storage` used to instantiate VMs.
-- Disk images `OneKE 1.29 OS disk` and `OneKE 1.29 Storage disk` (all Kubernetes nodes are cloned from the `OneKE 1.29 OS disk` image).
+- A single OneFlow template, `Service OneKE 1.31`, used to instantiate a cluster.
+- VM templates `OneKE 1.31 VNF`, `OneKE 1.31`, and `OneKE 1.31 Storage` used to instantiate VMs.
+- Disk images `OneKE 1.31 OS disk` and `OneKE 1.31 Storage disk` (all Kubernetes nodes are cloned from the `OneKE 1.31 OS disk` image).
 
 A service template links to VM templates which link to disk images, in such a way that everything is recursively downloaded when importing the Virtual Appliance in the OpenNebula Cloud.
 
 > [!NOTE]
-> Different versions of OneKE follow the same structure but with different version numbers, e.g. `Service OneKE 1.29`.
+> Different versions of OneKE follow the same structure but with different version numbers, e.g. `Service OneKE 1.31`.
 
 > [!NOTE]
 > The "Airgapped" versions aim to include all necessary Docker images during the installation step (image build) and those images are significantly larger. They also deploy a bit slower, because all Docker images need to be decompressed during the configuration step (appliance deployment).
@@ -53,7 +53,7 @@ The OneKE Service comprises four different **Roles**:
 To check the roles defined in the service template, use the following command:
 
 ```shell
-$ oneflow-template show -j 'Service OneKE 1.29' | jq -r '.DOCUMENT.TEMPLATE.BODY.roles[].name'
+$ oneflow-template show -j 'Service OneKE 1.31' | jq -r '.DOCUMENT.TEMPLATE.BODY.roles[].name'
 vnf
 master
 worker

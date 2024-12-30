@@ -45,10 +45,10 @@ Private Network              │                   │
 
 ## Downloading and Deploying OneKE
 
-1. Download the `Service OneKE 1.29` from the OpenNebula Marketplace:
+1. Download the `Service OneKE 1.31` from the OpenNebula Marketplace:
 
    ```shell
-   $ onemarketapp export 'Service OneKE 1.29' 'Service OneKE 1.29' --datastore 1
+   $ onemarketapp export 'Service OneKE 1.31' 'Service OneKE 1.31' --datastore 1
    IMAGE
        ID: 202
        ID: 203
@@ -65,7 +65,7 @@ Private Network              │                   │
 > IDs are automatically assigned and their actual values will depend on the state of the OpenNebula cluster at hand.
 
 > [!IMPORTANT]
-> You can also use **Service OneKE 1.29 Airgapped**, the airgapped version that includes all the Docker images required for initial deployment, without the Internet connection.
+> You can also use **Service OneKE 1.31 Airgapped**, the airgapped version that includes all the Docker images required for initial deployment, without the Internet connection.
 
 2. (*Optional*.) Adjust Flow and VM templates to your needs. (You may want to increase `CPU` and `MEMORY` for workers, add `HOT_RESIZE=[...]` or set up anti-affined VM groups, etc...)
 
@@ -97,13 +97,21 @@ Private Network              │                   │
            "ONEAPP_K8S_CONTROL_PLANE_EP": "ep0.eth0.vr:6443",
            "ONEAPP_K8S_EXTRA_SANS": "localhost,127.0.0.1,ep0.eth0.vr,${vnf.TEMPLATE.CONTEXT.ETH0_IP},k8s.yourdomain.it",
 
+           "ONEAPP_RKE2_CLOUD_CONTROLLER_ENABLED": "YES",
+
+           "ONEAPP_K8S_HTTP_PROXY": "",
+           "ONEAPP_K8S_HTTPS_PROXY": "",
+           "ONEAPP_K8S_NO_PROXY": "",
+
            "ONEAPP_K8S_MULTUS_ENABLED": "NO",
            "ONEAPP_K8S_MULTUS_CONFIG": "",
            "ONEAPP_K8S_CNI_PLUGIN": "cilium",
            "ONEAPP_K8S_CNI_CONFIG": "",
+           "ONEAPP_K8S_CILIUM_BGP_ENABLED": "YES",
            "ONEAPP_K8S_CILIUM_RANGE": "",
 
            "ONEAPP_K8S_METALLB_ENABLED": "NO",
+           "ONEAPP_K8S_METALLB_CLASS": "",
            "ONEAPP_K8S_METALLB_CONFIG": "",
            "ONEAPP_K8S_METALLB_RANGE": "",
 
@@ -134,8 +142,8 @@ Private Network              │                   │
 4. Instantiate the Flow service.
 
    ```shell
-   $ oneflow-template instantiate 'Service OneKE 1.29' /tmp/OneKE-instantiate
-   ID: 105
+   $ oneflow-template instantiate 'Service OneKE 1.31' /tmp/OneKE-instantiate
+   ID: 1
    ```
 
    After successful deployment, the Flow service should be appear in the `RUNNING` state:
@@ -143,17 +151,17 @@ Private Network              │                   │
    ```shell
    $ oneflow list
      ID USER     GROUP    NAME                           STARTTIME STAT
-    105 oneadmin oneadmin Service OneKE 1.29        05/13 12:34:56 RUNNING
+      1 oneadmin oneadmin Service OneKE 1.31        12/30 16:15:23 RUNNING
    ```
    All VMs also display the `RUNNING` state:
 
    ```shell
-   $ onevm list -f NAME~'service_105' -l NAME,STAT
+   $ onevm list -f NAME~'service_1' -l NAME,STAT
    NAME                    ... STAT
-   storage_0_(service_105) ... runn
-   worker_0_(service_105)  ... runn
-   master_0_(service_105)  ... runn
-   vnf_0_(service_105)     ... runn
+   storage_0_(service_1) ... runn
+   worker_0_(service_1)  ... runn
+   master_0_(service_1)  ... runn
+   vnf_0_(service_1)     ... runn
    ```
 
 ## Accessing the Cluster

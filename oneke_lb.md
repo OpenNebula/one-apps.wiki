@@ -9,9 +9,14 @@ OneKE includes the following load balancing components:
 
 ## Cilium
 
-When `ONEAPP_K8S_CNI_PLUGIN` is set to "cilium" and `ONEAPP_K8S_CILIUM_RANGE` is specified (for example `172.20.0.240/28`),
-then OneKE should be capable of deploying LoadBalancer services (without MetalLB). Fore more information on using BGP load balancers
-in Cilium please refer to the [official documentation](https://docs.cilium.io/en/stable/network/lb-ipam).
+When `ONEAPP_K8S_CNI_PLUGIN` is set to `"cilium"` and we enable the cilium BGC control plane setting `ONEAPP_K8S_CILIUM_BGP_ENABLED` to `YES` or we undeclare it, specifying a `ONEAPP_K8S_CILIUM_RANGE` (for example `172.20.0.240/28`), then OneKE should be capable of deploying LoadBalancer services (without MetalLB).
+For more information on using BGP load balancers in Cilium please refer to the [official documentation](https://docs.cilium.io/en/stable/network/lb-ipam).
+
+> [!IMPORTANT]
+> We must take into account that this feature could conflict with other Load Balancer Service Controllers, (e.g. MetalLB or ONE Cloud Provider)
+> as it will assign the external-IP to the service even if the LoadBalancer Service doesn't have defined a `.spec.loadBalancerClass` parameter.
+> This will be improved in [cilium 1.17](https://github.com/cilium/cilium/pull/33351) where we will be
+> allowed to define a special `defaultLBServiceIPAM` parameter in the configuration, so we expect to make it available in next OneKE versions.
 
 ## MetalLB
 
@@ -37,6 +42,7 @@ spec:
     speaker:
       image:
         pullPolicy: IfNotPresent
+    loadBalancerClass: <ONEAPP_K8S_METALLB_CLASS, defaults to 'metallb'>
 ```
 
 - A dedicated namespace `metallb-system` is provided.
@@ -46,6 +52,12 @@ spec:
 > [!IMPORTANT]
 >  To deploy MetalLB:
 >  - Set `ONEAPP_K8S_METALLB_ENABLED` to "YES".
+
+> [!IMPORTANT]
+> For advertising routes to your Kubernetes Services through MetalLB using ARP, you should set the
+> `.spec.loadBalancerClass` of your service to `metallb` (the LoadBalancer class name could be parameterized through `ONEAPP_K8S_METALLB_CLASS`). More info in the
+> [official documentation](https://metallb.io/installation/#setting-the-loadbalancer-class).
+
 
 > [!WARNING]
 > MetalLB is not suitable for use in AWS Edge Clusters, since AWS VPC is API-oriented and doesn't fully support networking protocols such as ARP or BGP in a standard way. For more information please refer to the [MetalLB's Cloud Compatibility](https://metallb.universe.tf/installation/clouds).

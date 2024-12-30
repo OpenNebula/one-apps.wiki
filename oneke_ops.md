@@ -56,11 +56,11 @@ And then your local `kubectl` command should work just fine:
 ```shell
 $ kubectl get nodes
 NAME                    STATUS   ROLES                       AGE    VERSION
-oneke-ip-172-20-0-101   Ready    control-plane,etcd,master   33m    v1.29.4+rke2r1
-oneke-ip-172-20-0-102   Ready    <none>                      28m    v1.29.4+rke2r1
-oneke-ip-172-20-0-103   Ready    <none>                      28m    v1.29.4+rke2r1
-oneke-ip-172-20-0-104   Ready    control-plane,etcd,master   12m    v1.29.4+rke2r1
-oneke-ip-172-20-0-105   Ready    control-plane,etcd,master   10m    v1.29.4+rke2r1
+oneke-ip-172-20-0-101   Ready    control-plane,etcd,master   33m    v1.31.3+rke2r1
+oneke-ip-172-20-0-102   Ready    <none>                      28m    v1.31.3+rke2r1
+oneke-ip-172-20-0-103   Ready    <none>                      28m    v1.31.3+rke2r1
+oneke-ip-172-20-0-104   Ready    control-plane,etcd,master   12m    v1.31.3+rke2r1
+oneke-ip-172-20-0-105   Ready    control-plane,etcd,master   10m    v1.31.3+rke2r1
 ```
 
 > [!IMPORTANT]
@@ -94,11 +94,11 @@ and then run `kubectl` in another terminal:
 ```shell
 $ kubectl get nodes
 NAME                    STATUS   ROLES                       AGE    VERSION
-oneke-ip-172-20-0-101   Ready    control-plane,etcd,master   58m    v1.29.4+rke2r1
-oneke-ip-172-20-0-102   Ready    <none>                      52m    v1.29.4+rke2r1
-oneke-ip-172-20-0-103   Ready    <none>                      52m    v1.29.4+rke2r1
-oneke-ip-172-20-0-104   Ready    control-plane,etcd,master   31m    v1.29.4+rke2r1
-oneke-ip-172-20-0-105   Ready    control-plane,etcd,master   29m    v1.29.4+rke2r1
+oneke-ip-172-20-0-101   Ready    control-plane,etcd,master   58m    v1.31.3+rke2r1
+oneke-ip-172-20-0-102   Ready    <none>                      52m    v1.31.3+rke2r1
+oneke-ip-172-20-0-103   Ready    <none>                      52m    v1.31.3+rke2r1
+oneke-ip-172-20-0-104   Ready    control-plane,etcd,master   31m    v1.31.3+rke2r1
+oneke-ip-172-20-0-105   Ready    control-plane,etcd,master   29m    v1.31.3+rke2r1
 ```
 
 ## Usage Examples
@@ -261,6 +261,7 @@ kind: Service
 metadata:
   name: nginx-lb
 spec:
+  loadBalancerClass: metallb
   selector:
     app: nginx
   type: LoadBalancer
@@ -302,8 +303,8 @@ K8s clusters can be upgraded with the
 ```shell
 #!/usr/bin/env bash
 
-: "${SUC_VERSION:=0.13.4}"
-: "${RKE2_VERSION:=v1.29.4+rke2r1}"
+: "${SUC_VERSION:=0.14.2}"
+: "${RKE2_VERSION:=v1.31.3+rke2r1}"
 
 set -o errexit -o nounset
 
@@ -401,8 +402,8 @@ as **Addons** using [RKE2's Helm Integration](https://docs.rke2.io/helm/#helm-in
 1. To avoid downtime, ensure that the number of worker nodes is at least 2, so 2 (anti-affined) Traefik replicas are running.
 
 ```shell
-$ oneflow scale 'Service OneKE 1.29' worker 2
-$ oneflow show 'Service OneKE 1.29'
+$ oneflow scale 'Service OneKE 1.31' worker 2
+$ oneflow show 'Service OneKE 1.31'
 ...
 LOG MESSAGES
 05/13/24 13:32 [I] New state: DEPLOYING_NETS
