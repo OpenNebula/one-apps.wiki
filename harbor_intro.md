@@ -4,3 +4,11 @@ It comes with all the necessary software. When instantiating it, the configurati
 
 > [!IMPORTANT]
 > This appliance is not prepared for reconfiguration, updating ``CONTEXT`` attributes once the service is deployed it has no effect.
+
+# Release Notes
+
+Based on Ubuntu 22.04 (for x86-64).
+
+| Component                       | Version                                  |
+|---------------------------------|------------------------------------------|
+| Harbor                          | latest   [ 2.9.4 ]                       |
