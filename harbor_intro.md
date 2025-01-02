@@ -7,7 +7,7 @@ It comes with all the necessary software. When instantiating it, the configurati
 
 # Release Notes
 
-Based on Ubuntu 22.04 (for x86-64).
+Details for each release are available on the [release page](https://github.com/OpenNebula/one-apps/releases), which provides comprehensive information for every version. The Harbor appliance is based  on Ubuntu 22.04 (for x86-64).
 
 | Component                       | Version                                  |
 |---------------------------------|------------------------------------------|
