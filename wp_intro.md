@@ -4,3 +4,10 @@ This OpenNebula marketplace appliance comes with a preinstalled [WordPress](http
 
 Without any parameters provided, the appliance boots into the web setup wizard and user has to finish the WordPress initial configuration manually in the browser. This part can be automated (as part of the bootstrap process) with [contextualization](wp_feature#contextualization) parameters.
 
+# Release Notes
+
+Based on the latest AlmaLinux 8 Linux distribution (for x86-64).
+
+| Component                       | Version                                  |
+|---------------------------------|------------------------------------------|
+| WordPress                       | 6.4.2                                    |
