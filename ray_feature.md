@@ -1,53 +1,53 @@
-# Features and usage
+# Features and Usage
 
-This appliance comes with the [Ray framework](https://docs.ray.io/) installed and the [Ray Serve](https://docs.ray.io/en/latest/serve/index.html) model serving library for building inference APIs. With the Ray AI appliance you will be able to easily deploy model serving applications. The appliance also integrates with models from Hugging Face (a Hugging Face account and token may be required for some models).
+The Ray appliance comes pre-installed with the [Ray framework](https://docs.ray.io/) and its [Ray Serve](https://docs.ray.io/en/latest/serve/index.html) library, enabling the deployment inference APIs. This appliance simplifies the deployment of model-serving applications and integrates seamlessly with models available on Hugging Face (a Hugging Face account and token may be required for certain models).
 
 ## Contextualization
 
-The contextualization parameters ([Context Section](https://docs.opennebula.io/stable/management_and_operations/references/template.html#template-context)) in the VM template controls several aspects of the service configuration:
+The appliance's behavior and configuration are controlled by contextualization parameters specified in the VM template's [Context Section](https://docs.opennebula.io/stable/management_and_operations/references/template.html#template-context). Below are the primary configurable aspects:
 
 ### Ray Application
 
-The Ray appliance includes a simple model serving application for testing purposes (see [config.rb here](https://github.com/OpenNebula/one-apps/blob/master/appliances/Ray/config.rb#L46). You can provide the application to deploy in Ray with the following parameters:
+A simple model-serving application is included with the Ray appliance for testing purposes. See the [config.rb file](https://github.com/OpenNebula/one-apps/blob/master/appliances/Ray/config.rb#L46) for details. The application deployment can be controlled using the following parameters:
 
 | Parameter                         | Default    | Description                                                                     |
 | --------------------------------- | ---------- | ------------------------------------------------------------------------------- |
-| ``ONEAPP_RAY_APPLICATION_URL``    | -          | URL to download the Python application                                          |
-| ``ONEAPP_RAY_APPLICATION_FILE64`` | -          | Python application to be deployed in the RAY framework (base64 encoded).        |
+| `ONEAPP_RAY_APPLICATION_URL`      | -          | URL to download the Python application.                                         |
+| `ONEAPP_RAY_APPLICATION_FILE64`   | -          | Python application to be deployed in the Ray framework (base64 encoded).        |
 
-### API endpoint
+### API Endpoint
 
 | Parameter                         | Default    | Description                                                                     |
 | --------------------------------- | ---------- | ------------------------------------------------------------------------------- |
-| ``ONEAPP_RAY_API_PORT``           | 8000       | Port number for the API endpoint.                                               |
-| ``ONEAPP_RAY_API_ROUTE``          | "/chat"    | Route path for the REST API exposed by the RAY application.                     |
+| `ONEAPP_RAY_API_PORT`             | 8000       | Port number for the API endpoint.                                               |
+| `ONEAPP_RAY_API_ROUTE`            | "/chat"    | Route path for the REST API exposed by the Ray application.                     |
 
 ### Application Model
 
-| Parameter                         | Default    | Description                                                                       
-| --------------------------------- | ---------- | --------------------------------------------------------------------------------- |
-| ``ONEAPP_RAY_MODEL_ID``           | meta-llama/Llama-3.2-1B-Instruct | Determines the AI model(s) to use for inference.            |
-| ``ONEAPP_RAY_MODEL_TEMPERATURE``  | 0.1                              | Temperature parameter for model outputs, controlling the randomness of generated text. |
-| ``ONEAPP_RAY_MODEL_TOKEN``  | -                              | Provides the authentication token required to access the specified AI model. |
+| Parameter                         | Default                           | Description                                                                     |
+| --------------------------------- | --------------------------------- | ------------------------------------------------------------------------------- |
+| `ONEAPP_RAY_MODEL_ID`             | meta-llama/Llama-3.2-1B-Instruct | Specifies the AI model(s) used for inference.                                   |
+| `ONEAPP_RAY_MODEL_TEMPERATURE`    | 0.1                               | Controls the randomness of generated text by adjusting the temperature setting. |
+| `ONEAPP_RAY_MODEL_TOKEN`          | -                                 | Provides the authentication token required to access the specified AI model.    |
 
 ### Configuration Files
 
-You can provide the configuration file for the Serve application to have full control over the application configuration (check [Ray Serve documentation for a full description](https://docs.ray.io/en/latest/serve/production-guide/config.html)):
- 
+To achieve full control over the application setup, you can provide a configuration file for the Ray Serve application. Refer to the [Ray Serve documentation](https://docs.ray.io/en/latest/serve/production-guide/config.html) for detailed a description. Use the following parameter to configure this:
+
 | Parameter                         | Default    | Description                                                                     |
 | --------------------------------- | ---------- | ------------------------------------------------------------------------------- |
-| ``ONEAPP_RAY_CONFIG_FILE64``      | -          | Serve application configuration file, base64 encoded.                           |                                               
+| `ONEAPP_RAY_CONFIG_FILE64`        | -          | Base64-encoded configuration file for the Serve application.                    |
 
+## Using GPUs
 
-# Using GPUs
+The appliance is designed to utilize all available CPU and GPU resources in the VM by default. However, GPU drivers are not pre-installed. To use GPUs, the appropriate drivers must be installed. GPUs can be added to the VM using:
 
-By default, the appliance will configure itself to use all CPU and GPU resources available in the VM. However it is not configured with any GPU drivers. These drivers need to be installed if you are planning to use GPU for the Ray applications. You can add GPU cards to the VM using:
+- **PCI Passthrough**
+- **SR-IOV vGPUs**
 
-* PCI passthrough
+Some configurations may require downloading proprietary drivers and configuring associated licenses. *Note*: When using NVIDIA cards, select a profile that supports OpenCL and CUDA applications (e.g., Q-series vGPU types). 
 
-* SR-IOV vGPUs
-
-For some of this configurations you may need to download proprietary versions for the guest OS and configure the associated license. *Note*: when using NVIDIA cards make sure to select a profile that supports OpenCL and CUDA applications (e.g. Q-series vGPU types). When the application is deployed you should be able to see the serve application process using the vGPU:
+After deployment, the application should utilize the GPU resources, as verified using `nvidia-smi`:
 
 ```bash
 root@ray-app-28245:~# nvidia-smi
@@ -71,5 +71,3 @@ Tue Dec 31 15:28:25 2024
 |=======================================================================================|
 |    0   N/A  N/A      2286      C   ray::ServeReplica:app1:ChatBot             6257MiB |
 +---------------------------------------------------------------------------------------+
-```
-
