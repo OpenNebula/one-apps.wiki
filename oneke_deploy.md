@@ -598,44 +598,44 @@ It is possible to modify VM templates related to the OneKE Virtual Appliance in 
 When instantiating OneKE's OneFlow Service Template, you can further customize the deployment using the following
 [custom attributes](https://docs.opennebula.io/stable/management_and_operations/multivm_service_management/appflow_use_cli.html#using-custom-attributes):
 
-| Parameter                         | Default                           | Roles         | Description                                      |
-|-----------------------------------|-----------------------------------|---------------|--------------------------------------------------|
-| `ONEAPP_VROUTER_ETH0_VIP0`        |                                   | all           | Control Plane Endpoint VIP (IPv4)                |
-| `ONEAPP_VROUTER_ETH1_VIP0`        |                                   | all           | Default Gateway VIP (IPv4)                       |
-| `ONEAPP_RKE2_SUPERVISOR_EP`       | `ep0.eth0.vr:9345`                | master        | RKE2 Supervisor endpoint                         |
-| `ONEAPP_K8S_CONTROL_PLANE_EP`     | `ep0.eth0.vr:6443`                | !vnf          | Control Plane endpoint                           |
-| `ONEAPP_K8S_EXTRA_SANS`           | `localhost,127.0.0.1,ep0.eth0.vr,${vnf.TEMPLATE.CONTEXT.ETH0_IP}` | master        | ApiServer extra certificate SANs                 |
-| `ONEAPP_RKE2_CLOUD_CONTROLLER_ENABLED`| `YES`                           | !vnf          | Enables default RKE2 cloud controller            |
-| `ONEAPP_K8S_HTTP_PROXY`           |                                   | !vnf          | Defines HTTP Proxy for cluster traffic           |
-| `ONEAPP_K8S_HTTPS_PROXY`          |                                   | !vnf          | Defines HTTPS Proxy for cluster traffic          |
-| `ONEAPP_K8S_NO_PROXY`             | `localhost,127.0.0.1/32,$ONEAPP_RKE2_SUPERVISOR_EP,$ONEAPP_K8S_CONTROL_PLANE_EP` | !vnf | Defines non-proxied exceptions for cluster traffic (only effective if HTTP proxy is enabled) |
-| `ONEAPP_K8S_MULTUS_ENABLED`       | `NO`                              | all           | Enable Multus                                    |
-| `ONEAPP_K8S_MULTUS_CONFIG`        |                                   | master        | Multus custom config                             |
-| `ONEAPP_K8S_CNI_PLUGIN`           | `cilium`                          | all           | CNI plugin (canal, calico or cilium)             |
-| `ONEAPP_K8S_CNI_CONFIG`           |                                   | master        | CNI custom config                                |
-| `ONEAPP_K8S_CILIUM_BGP_ENABLED`   | `NO`                              | master        | Enable BGP control plane for Cilium. It could conflict with other Service LB Controllers.|
-| `ONEAPP_K8S_CILIUM_RANGE`         |                                   | master        | Cilium LB IP/CIDR. Only effective if `ONEAPP_K8S_CILIUM_BGP_ENABLED` is set to `YES` or undefined.|
-| `ONEAPP_K8S_METALLB_ENABLED`      | `NO`                              | master,worker | Enable MetalLB                                   |
-| `ONEAPP_K8S_METALLB_CLASS`        | `metallb`                         | master        | MetalLB Load Balancer Class name                 |
-| `ONEAPP_K8S_METALLB_RANGE`        |                                   | master        | MetalLB IP range                                 |
-| `ONEAPP_K8S_METALLB_CONFIG`       |                                   | master        | MetalLB custom config                            |
-| `ONEAPP_K8S_LONGHORN_ENABLED`     | `NO`                              | all           | Enable Longhorn                                  |
-| `ONEAPP_STORAGE_DEVICE`           | `/dev/vdb`                        | storage       | Dedicated storage device for Longhorn            |
-| `ONEAPP_STORAGE_FILESYSTEM`       | `xfs`                             | storage       | Filesystem type to init dedicated storage device |
-| `ONEAPP_K8S_TRAEFIK_ENABLED`      | `NO`                              | master,worker | Enable Traefik                                   |
-| `ONEAPP_VNF_HAPROXY_INTERFACES`   | `eth0`                            | vnf           | Interfaces to run HAProxy on                     |
-| `ONEAPP_VNF_HAPROXY_REFRESH_RATE` | `30`                              | vnf           | HAProxy / OneGate refresh rate                   |
-| `ONEAPP_VNF_HAPROXY_LB0_PORT`     | `9345`                            | vnf,master    | HTTPS RKE2 Supervisor port                       |
-| `ONEAPP_VNF_HAPROXY_LB1_PORT`     | `6443`                            | vnf,master    | HTTPS API Server port                            |
-| `ONEAPP_VNF_HAPROXY_LB2_PORT`     | `443`                             | vnf,worker    | HTTPS ingress port                               |
-| `ONEAPP_VNF_HAPROXY_LB3_PORT`     | `80`                              | vnf,worker    | HTTP ingress port                                |
-| `ONEAPP_VNF_DNS_ENABLED`          | `YES`                             | all           | Enable DNS recursor                              |
-| `ONEAPP_VNF_DNS_INTERFACES`       | `eth1`                            | vnf           | DNS - Interfaces                                 |
-| `ONEAPP_VNF_DNS_NAMESERVERS`      | `1.1.1.1,8.8.8.8`                 | vnf           | DNS - Nameservers                                |
-| `ONEAPP_VNF_NAT4_ENABLED`         | `YES`                             | vnf           | Enable NAT for the whole cluster                 |
-| `ONEAPP_VNF_NAT4_INTERFACES_OUT`  | `eth0`                            | vnf           | NAT - Outgoing (public) interfaces               |
-| `ONEAPP_VNF_ROUTER4_ENABLED`      | `YES`                             | vnf           | Enable IPv4 forwarding for selected NICs         |
-| `ONEAPP_VNF_ROUTER4_INTERFACES`   | `eth0,eth1`                       | vnf           | IPv4 Router - NICs selected for IPv4 forwarding  |
+| Parameter                         | Default                           | Roles         | Description                                      | Example              |
+|-----------------------------------|-----------------------------------|---------------|--------------------------------------------------|----------------------|
+| `ONEAPP_VROUTER_ETH0_VIP0`        |                                   | all           | Control Plane Endpoint VIP (IPv4)                | `192.168.1.100`        |
+| `ONEAPP_VROUTER_ETH1_VIP0`        |                                   | all           | Default Gateway VIP (IPv4)                       | `192.168.1.1`          |
+| `ONEAPP_RKE2_SUPERVISOR_EP`       | `ep0.eth0.vr:9345`                | master        | RKE2 Supervisor endpoint                         | `192.168.1.101:9345`   |
+| `ONEAPP_K8S_CONTROL_PLANE_EP`     | `ep0.eth0.vr:6443`                | !vnf          | Control Plane endpoint                           | `192.168.1.105:6443`   |
+| `ONEAPP_K8S_EXTRA_SANS`           | `localhost,127.0.0.1,ep0.eth0.vr,${vnf.TEMPLATE.CONTEXT.ETH0_IP}` | master        | ApiServer extra certificate SANs                 | `localhost,127.0.0.1,cluster.local`   |
+| `ONEAPP_RKE2_CLOUD_CONTROLLER_ENABLED`| `YES`                         | !vnf          | Enables default RKE2 cloud controller (`YES`,`NO`) | |
+| `ONEAPP_K8S_HTTP_PROXY`           |                                   | !vnf          | Defines HTTP Proxy for cluster traffic           | `http://your-proxy.example.com:8888` |
+| `ONEAPP_K8S_HTTPS_PROXY`          |                                   | !vnf          | Defines HTTPS Proxy for cluster traffic          | `https://your-proxy.example.com:4443` |
+| `ONEAPP_K8S_NO_PROXY`             | `localhost,127.0.0.1/32,$ONEAPP_RKE2_SUPERVISOR_EP,$ONEAPP_K8S_CONTROL_PLANE_EP` | !vnf | Defines non-proxied exceptions for cluster traffic (only effective if HTTP proxy is enabled) | `localhost,127.0.0.0/8,10.0.0.0/8,cluster.local` |
+| `ONEAPP_K8S_MULTUS_ENABLED`       | `NO`                              | all           | Enable Multus (`YES`,`NO`)                                   | |
+| `ONEAPP_K8S_MULTUS_CONFIG`        |                                   | master        | Multus custom config (YAML Manifest encoded in base64) | [manifest](https://github.com/OpenNebula/one-apps/blob/1d70e8ca2a06131d0031fb06563cb18583903cb4/appliances/OneKE/multus.rb#L16-L26) (should be encoded in base64) |
+| `ONEAPP_K8S_CNI_PLUGIN`           | `cilium`                          | all           | CNI plugin (`canal`, `calico` or `cilium`)             | |
+| `ONEAPP_K8S_CNI_CONFIG`           |                                   | master        | CNI custom config (YAML Manifest encoded in base64)| [canal](https://github.com/OpenNebula/one-apps/blob/1d70e8ca2a06131d0031fb06563cb18583903cb4/appliances/OneKE/canal.rb#L16-L23), [cilium](https://github.com/OpenNebula/one-apps/blob/1d70e8ca2a06131d0031fb06563cb18583903cb4/appliances/OneKE/cilium.rb#L28-L42), [calico](https://github.com/OpenNebula/one-apps/blob/1d70e8ca2a06131d0031fb06563cb18583903cb4/appliances/OneKE/calico.rb#L16-L23) (should be encoded in base64)|
+| `ONEAPP_K8S_CILIUM_BGP_ENABLED`   | `NO`                              | master        | Enable BGP control plane for Cilium (`YES`,`NO`). It could conflict with other Service LB Controllers | |
+| `ONEAPP_K8S_CILIUM_RANGE`         |                                   | master        | Cilium LB IP/CIDR. Only effective if `ONEAPP_K8S_CILIUM_BGP_ENABLED` is set to `YES` or undefined | `192.168.200.0/24` |
+| `ONEAPP_K8S_METALLB_ENABLED`      | `NO`                              | master,worker | Enable MetalLB (`YES`,`NO`)                      | |
+| `ONEAPP_K8S_METALLB_CLASS`        | `metallb`                         | master        | MetalLB Load Balancer Class name                 | `my-metallb-service` |
+| `ONEAPP_K8S_METALLB_RANGE`        |                                   | master        | MetalLB IP range                                 | `192.168.150.50-192.168.150.80` |
+| `ONEAPP_K8S_METALLB_CONFIG`       |                                   | master        | MetalLB custom config (YAML Manifest encoded in base64) | [manifest](https://github.com/OpenNebula/one-apps/blob/1d70e8ca2a06131d0031fb06563cb18583903cb4/appliances/OneKE/metallb.rb#L22-L37) (should be encoded in base64)|
+| `ONEAPP_K8S_LONGHORN_ENABLED`     | `NO`                              | all           | Enable Longhorn (`YES`,`NO`)                     | |
+| `ONEAPP_STORAGE_DEVICE`           | `/dev/vdb`                        | storage       | Dedicated storage device for Longhorn            | |
+| `ONEAPP_STORAGE_FILESYSTEM`       | `xfs`                             | storage       | Filesystem type to init dedicated storage device | |
+| `ONEAPP_K8S_TRAEFIK_ENABLED`      | `NO`                              | master,worker | Enable Traefik (`YES`,`NO`)                      | |
+| `ONEAPP_VNF_HAPROXY_INTERFACES`   | `eth0`                            | vnf           | Interfaces to run HAProxy on                     | |
+| `ONEAPP_VNF_HAPROXY_REFRESH_RATE` | `30`                              | vnf           | HAProxy / OneGate refresh rate (in seconds)      | |
+| `ONEAPP_VNF_HAPROXY_LB0_PORT`     | `9345`                            | vnf,master    | HTTPS RKE2 Supervisor port                       | |
+| `ONEAPP_VNF_HAPROXY_LB1_PORT`     | `6443`                            | vnf,master    | HTTPS API Server port                            | |
+| `ONEAPP_VNF_HAPROXY_LB2_PORT`     | `443`                             | vnf,worker    | HTTPS ingress port                               | |
+| `ONEAPP_VNF_HAPROXY_LB3_PORT`     | `80`                              | vnf,worker    | HTTP ingress port                                | |
+| `ONEAPP_VNF_DNS_ENABLED`          | `YES`                             | all           | Enable DNS recursor (`YES`,`NO`)                 | |
+| `ONEAPP_VNF_DNS_INTERFACES`       | `eth1`                            | vnf           | DNS - Interfaces                                 | `'eth0 eth1 eth1 eth2 eth3/40.50.60.70'`|
+| `ONEAPP_VNF_DNS_NAMESERVERS`      | `1.1.1.1,8.8.8.8`                 | vnf           | DNS - Nameservers                                | |
+| `ONEAPP_VNF_NAT4_ENABLED`         | `YES`                             | vnf           | Enable NAT for the whole cluster (`YES`,`NO`)    | |
+| `ONEAPP_VNF_NAT4_INTERFACES_OUT`  | `eth0`                            | vnf           | NAT - Outgoing (public) interfaces               | `'eth0 eth1'` |
+| `ONEAPP_VNF_ROUTER4_ENABLED`      | `YES`                             | vnf           | Enable IPv4 forwarding for selected NICs (`YES`,`NO`) | |
+| `ONEAPP_VNF_ROUTER4_INTERFACES`   | `eth0,eth1`                       | vnf           | IPv4 Router - NICs selected for IPv4 forwarding  | `eth0,eth1,eth2`|
 
 
 > [!IMPORTANT]
