@@ -12,4 +12,4 @@ Details for each release are available on the [release page](https://github.com/
 |---------------------------------|------------------------------------------|
 | WordPress                       | 6.4.2                                    |
 
-Next: [WordPress Quick Start](wp_quick)
+Next: [WordPress features & usage](wp_feature)
