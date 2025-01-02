@@ -89,7 +89,7 @@ Now, we are prepared to deploy the OpenNebula cloud provider into our cluster. W
 In order to parameterize the kustomize templates we need to create a `./.env` file with the necessary content. We are going to use the one reference in the [cloud provider wiki](https://github.com/OpenNebula/cloud-provider-opennebula/wiki/cp_install#using-kustomize). Note that the `ROUTER_TEMPLATE_NAME` parameter should reference the VR template created in the previous step (in our example we named it `capone131-vr` too, so you can the sample `.env` file content than in the wiki, remember to update it accordingly), e.g.:
 ```
 CLUSTER_NAME=test
-CCM_IMG=ghcr.io/opennebula/cloud-provider-opennebula:v0.0.1
+CCM_IMG=ghcr.io/opennebula/cloud-provider-opennebula:latest
 ONE_XMLRPC=http://192.168.150.1:2633/RPC2
 ONE_AUTH=oneadmin:**REDACTED**
 ROUTER_TEMPLATE_NAME=capone131-vr
@@ -188,5 +188,20 @@ oneadmin@one-frontend$:~$ onevm list
 
 And finally we can test the load balancer making a request through the router public IP:
 ```
+oneadmin@one-frontend:~# kubectl get svc
+NAME            TYPE           CLUSTER-IP      EXTERNAL-IP       PORT(S)          AGE
+kubernetes      ClusterIP      10.43.0.1       <none>            443/TCP          41m
+nginx-service   LoadBalancer   10.43.125.110   192.168.150.101   8080:30312/TCP   7s
 
+oneadmin@one-frontend:~# curl http://192.168.150.101:8080
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+
+...
+
+<p><em>Thank you for using nginx.</em></p>
+</body>
+</html>
 ```
