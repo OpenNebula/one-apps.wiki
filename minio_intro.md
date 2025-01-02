@@ -28,4 +28,8 @@ Next: [MinIO Quick Start](minio_quick)
 
 # Release Notes
 
-Details for each release are available on the [release page](https://github.com/OpenNebula/one-apps/releases), which provides comprehensive information for every version. The Harbor appliance is based  on Ubuntu 22.04 (for x86-64).
+Details for each release are available on the [release page](https://github.com/OpenNebula/one-apps/releases), providing comprehensive information about every version. The MinIO appliances is based on Ubuntu 22.04 (for x86-64).
+
+| Component | Version                         |
+| --------- | ------------------------------- |
+| MinIO     | [RELEASE.2024-10-02T17-50-41Z](https://github.com/minio/minio/releases/tag/RELEASE.2024-10-02T17-50-41Z) |
