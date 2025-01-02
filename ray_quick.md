@@ -1,15 +1,17 @@
 # Quick Start
 
-The Ray appliance comes with a built-in chat application, that can be easily deployed using a pre-trained model. In this example we will deploy serve this simple application:
+The Ray appliance includes a built-in chat application that can be effortlessly deployed using a pre-trained model. This guide demonstrates how to deploy and serve this application:
 
-1. Download the appliance from the marketplace
-```bash
-$ onemarketapp export 'Service Ray' Ray --datastore default
-```
+1. **Download the Appliance**  
+   Retrieve the Ray appliance from the OpenNebula marketplace using the following command:
+   ```bash
+   $ onemarketapp export 'Service Ray' Ray --datastore default
+   ```
+2. **(Optional) Configure the Ray VM Template**
+   Depending on your specific application requirements, you may need to modify the VM template to adjust resources such as `vCPU` or `MEMORY`, or to add GPU cards for enhanced model serving capabilities.
 
-2. (Optional) Review and adjust the Ray VM template. For other applications you may need to adjust the VM capacity (`vCPU`, `MEMORY`...) or add GPU cards to serve the model.
-
-3. Instantiate the template, you'll be asked for the model to use and temperature. Also you may need to input your HugingFace token. In this example we are using a simple `Qwen2.5-1.5B-Instruct` model, the associated ``CONTEXT`` and capacity attributes for the resulting VM is:
+3. **Instantiate the Template**
+   Upon instantiation, you will be prompted to configure model-specific parameters, such as the model ID and temperature, as well as provide your Hugging Face token if required. For example, deploying the Qwen2.5-1.5B-Instruct model results in the following CONTEXT and capacity attributes:
 
 ```bash
 MEMORY="8192"
@@ -27,13 +29,13 @@ CONTEXT=[
   ...
   ]
 ```
+_Note_: The number of CPUs allocated to the application is automatically derived from the available virtual CPUs.
 
-_Note_: the allocated CPU's for the serve application is automatically derived from the available virtual CPUs
-
-4. Wait for the serve application to be deployed, this may take several minutes as it needs to download the model and the required Python dependencies (e.g. Pytorch or FastAPI). You can check the ray and serve status login into the VM:
-  * Login into the VM through SSH, for example:
-```bash
-$ onevm ssh 71
+4. **Deploy the Application**
+   The deployment process may take several minutes as it downloads the model and required dependencies (e.g., PyTorch and FastAPI). You can monitor the status by logging into the VM:
+   - **Access the VM** via SSH:
+     ```bash
+     $ onevm ssh 71
 Warning: Permanently added '172.20.0.3' (ED25519) to the list of known hosts.
 Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-127-generic x86_64)
 
@@ -63,8 +65,8 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 
  All set and ready to serve 8)
-```
-  * Check the status of the Ray _cluster_:
+
+- **Verify the Ray Cluster Status**:
 ```bash
 root@chatbot-71:~# ray status
 ======== Autoscaler status: 2025-01-02 12:01:36.792794 ========
@@ -87,9 +89,9 @@ Usage:
 Demands:
  (no resource demands)
 ```
-  * Finally, the application should be also running:
 
-```
+- **Confirm the Application Deployment:  
+```bash
 root@chatbot-71:~# serve status
 proxies:
   4980ccc4dd76317acd4a9bab9f72a2507387f3bb10902bebc91de186: HEALTHY
@@ -108,16 +110,19 @@ applications:
 target_capacity: null
 ```
 
-5. You can now test the inference endpoint. If one-gate is enabled in your OpenNebula installation it should have been added to the VM information (if not you can use the VM IP and 8000 port number):
+5. **Test the Inference Endpoint**
+
+If `one-gate` is enabled in your OpenNebula installation, the inference endpoint URL should be added to the VM information. Alternatively, you can use the VM's IP address and port `8000`:
+
 ```bash
 $ onevm show 71 | grep RAY.*URL
 ONEAPP_RAY_CHATBOT_URL="http://172.20.0.3:8000/chat"
 ```
 
-There is a [simple client.py](https://github.com/OpenNebula/one-apps/blob/master/appliances/Ray/client.py) for testing the default application included in the appliance.
+A [simple client.py](https://github.com/OpenNebula/one-apps/blob/master/appliances/Ray/client.py) script is available for testing the default application included in the appliance:
 
 ```bash
-$python3 ./client.py http://172.20.0.3:8000/chat
+$ python3 ./client.py http://172.20.0.3:8000/chat
 Chat interface started. Type 'exit' to quit.
 You: Hello
 Server: Hello! How can I assist you today?
