@@ -8,31 +8,35 @@ The Ray appliance includes a built-in chat application that can be effortlessly 
    $ onemarketapp export 'Service Ray' Ray --datastore default
    ```
 2. **(Optional) Configure the Ray VM Template**
+   
    Depending on your specific application requirements, you may need to modify the VM template to adjust resources such as `vCPU` or `MEMORY`, or to add GPU cards for enhanced model serving capabilities.
 
 3. **Instantiate the Template**
+   
    Upon instantiation, you will be prompted to configure model-specific parameters, such as the model ID and temperature, as well as provide your Hugging Face token if required. For example, deploying the Qwen2.5-1.5B-Instruct model results in the following CONTEXT and capacity attributes:
 
 ```bash
-MEMORY="8192"
-VCPU="4"
-...
-CONTEXT=[
-  DISK_ID="1",
-  ETH0_DNS="172.20.0.1",
-  ...
-  ONEAPP_RAY_API_PORT="8000",
-  ONEAPP_RAY_CHATBOT_CPUS="4",
-  ONEAPP_RAY_MODEL_ID="Qwen/Qwen2.5-1.5B-Instruct",
-  ONEAPP_RAY_MODEL_TEMPERATURE="0.1",
-  ONEAPP_RAY_MODEL_TOKEN="hf_rbmflxx*************",
-  ...
-  ]
-```
+    MEMORY="8192"
+    VCPU="4"
+    ...
+    CONTEXT=[
+      DISK_ID="1",
+      ETH0_DNS="172.20.0.1",
+      ...
+      ONEAPP_RAY_API_PORT="8000",
+      ONEAPP_RAY_CHATBOT_CPUS="4",
+      ONEAPP_RAY_MODEL_ID="Qwen/Qwen2.5-1.5B-Instruct",
+      ONEAPP_RAY_MODEL_TEMPERATURE="0.1",
+      ONEAPP_RAY_MODEL_TOKEN="hf_rbmflxx*************",
+      ...
+    ]
+    ```
 _Note_: The number of CPUs allocated to the application is automatically derived from the available virtual CPUs.
 
 4. **Deploy the Application**
-   The deployment process may take several minutes as it downloads the model and required dependencies (e.g., PyTorch and FastAPI). You can monitor the status by logging into the VM:
+
+The deployment process may take several minutes as it downloads the model and required dependencies (e.g., PyTorch and FastAPI). You can monitor the status by logging into the VM:
+
    - **Access the VM** via SSH:
      ```bash
      $ onevm ssh 71
@@ -65,8 +69,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 
  All set and ready to serve 8)
+```
 
 - **Verify the Ray Cluster Status**:
+
 ```bash
 root@chatbot-71:~# ray status
 ======== Autoscaler status: 2025-01-02 12:01:36.792794 ========
@@ -91,6 +97,7 @@ Demands:
 ```
 
 - **Confirm the Application Deployment:  
+
 ```bash
 root@chatbot-71:~# serve status
 proxies:
