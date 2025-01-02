@@ -12,10 +12,9 @@ The Ray appliance includes a built-in chat application that can be effortlessly 
    Depending on your specific application requirements, you may need to modify the VM template to adjust resources such as `vCPU` or `MEMORY`, or to add GPU cards for enhanced model serving capabilities.
 
 3. **Instantiate the Template**
-   
    Upon instantiation, you will be prompted to configure model-specific parameters, such as the model ID and temperature, as well as provide your Hugging Face token if required. For example, deploying the Qwen2.5-1.5B-Instruct model results in the following CONTEXT and capacity attributes:
 
-```bash
+    ```bash
     MEMORY="8192"
     VCPU="4"
     ...
@@ -31,14 +30,13 @@ The Ray appliance includes a built-in chat application that can be effortlessly 
       ...
     ]
     ```
-_Note_: The number of CPUs allocated to the application is automatically derived from the available virtual CPUs.
+    _Note_: The number of CPUs allocated to the application is automatically derived from the available virtual CPUs.
 
 4. **Deploy the Application**
+   The deployment process may take several minutes as it downloads the model and required dependencies (e.g., PyTorch and FastAPI). You can monitor the status by logging into the VM:
 
-The deployment process may take several minutes as it downloads the model and required dependencies (e.g., PyTorch and FastAPI). You can monitor the status by logging into the VM:
-
-   - **Access the VM** via SSH:
-     ```bash
+       - **Access the VM** via SSH:
+         ```bash
      $ onevm ssh 71
 Warning: Permanently added '172.20.0.3' (ED25519) to the list of known hosts.
 Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-127-generic x86_64)
@@ -69,11 +67,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 
  All set and ready to serve 8)
-```
+          ```
 
-- **Verify the Ray Cluster Status**:
-
-```bash
+        - **Verify the Ray Cluster Status**:
+          ```bash
 root@chatbot-71:~# ray status
 ======== Autoscaler status: 2025-01-02 12:01:36.792794 ========
 Node status
@@ -94,11 +91,10 @@ Usage:
 
 Demands:
  (no resource demands)
-```
+           ```
 
-- **Confirm the Application Deployment:  
-
-```bash
+      - **Confirm the Application Deployment:  
+      ```bash
 root@chatbot-71:~# serve status
 proxies:
   4980ccc4dd76317acd4a9bab9f72a2507387f3bb10902bebc91de186: HEALTHY
@@ -115,24 +111,23 @@ applications:
           RUNNING: 1
         message: ''
 target_capacity: null
-```
+       ```
 
 5. **Test the Inference Endpoint**
+   If `one-gate` is enabled in your OpenNebula installation, the inference endpoint URL should be added to the VM information. Alternatively, you can use the VM's IP address and port `8000`:
 
-If `one-gate` is enabled in your OpenNebula installation, the inference endpoint URL should be added to the VM information. Alternatively, you can use the VM's IP address and port `8000`:
-
-```bash
+    ```bash
 $ onevm show 71 | grep RAY.*URL
 ONEAPP_RAY_CHATBOT_URL="http://172.20.0.3:8000/chat"
-```
+     ```
 
-A [simple client.py](https://github.com/OpenNebula/one-apps/blob/master/appliances/Ray/client.py) script is available for testing the default application included in the appliance:
+   A [simple client.py](https://github.com/OpenNebula/one-apps/blob/master/appliances/Ray/client.py) script is available for testing the default application included in the appliance:
 
-```bash
+    ```bash
 $ python3 ./client.py http://172.20.0.3:8000/chat
 Chat interface started. Type 'exit' to quit.
 You: Hello
 Server: Hello! How can I assist you today?
 You: What is Cloud Computing?
 Server: Cloud computing refers to the delivery of computing services over the internet, such as storage, servers, databases
-```
+    ```
