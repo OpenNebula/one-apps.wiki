@@ -16,8 +16,6 @@ The latest version of MinIO appliance can be downloaded from the OpenNebula publ
 * [Recommended Memory](https://min.io/docs/minio/linux/operations/checklists/hardware.html#minio-hardware-checklist-memory): 32GB
 * Minimum disks for Single-Node Multi-Drive: 4 disks, 8 disks recommended
 
-Next: [MinIO Quick Start](minio_quick)
-
 # Release Notes
 
 Details for each release are available on the [release page](https://github.com/OpenNebula/one-apps/releases), providing comprehensive information about every version. The MinIO appliances is based on Ubuntu 22.04 (for x86-64).
@@ -25,3 +23,6 @@ Details for each release are available on the [release page](https://github.com/
 | Component | Version                         |
 | --------- | ------------------------------- |
 | MinIO     | [RELEASE.2024-10-02T17-50-41Z](https://github.com/minio/minio/releases/tag/RELEASE.2024-10-02T17-50-41Z) |
+
+
+Next: [MinIO Quick Start](minio_quick)
