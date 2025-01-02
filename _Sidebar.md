@@ -21,7 +21,7 @@
   * [Developer Information](win_dev)
   * [Troubleshooting and Logs](win_log)
 * OneKE (OpenNebula Kubernetes Edition)
-  * [Overview & Release Notes](oneke__intro)
+  * [Overview & Release Notes](oneke_intro)
   * [Quick Start](oneke_quick)
   * [Architecture](oneke_architecture)
   * [Kubernetes Components](oneke_components)
