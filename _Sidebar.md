@@ -46,19 +46,20 @@
     * [Wireguard VPN](vr_wg)
   * [Glossary](vr_glossary)
 * WordPress
-  * [Release Notes](wp_release)
-  * [Overview](wp_intro)
+  * [Overview & Release Notes](wp_intro)
   * [Features and usage](wp_feature)
 * Harbor Container Registry
-  * [Release Notes](harbor_release)
-  * [Overview](harbor_intro)
+  * [Overview & Release Notes](harbor_intro)
   * [Quick Start](harbor_quick)
   * [Features and usage](harbor_feature)
 * MinIO
-  * [Release Notes](minio_release)
-  * [Overview](minio_intro)
+  * [Overview & Release Notes](minio_intro)
   * [Quick Start](minio_quick)
   * [Features and usage](minio_feature)
   * [Multi-Node](minio_multinode)
+* Ray AI
+  * [Overview & Release Notes](ray_intro)
+  * [Quick Start](ray_quick)
+  * [Features and usage](ray_feature)
 * Development
   * [Virtual Router](vr_devel)
