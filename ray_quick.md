@@ -34,64 +34,60 @@ The Ray appliance includes a built-in chat application that can be effortlessly 
 
 4. **Deploy the Application**
    The deployment process may take several minutes as it downloads the model and required dependencies (e.g., PyTorch and FastAPI). You can monitor the status by logging into the VM:
-
-       - **Access the VM** via SSH:
-         ```bash
+     * **Access the VM** via SSH:
+     ```bash
      $ onevm ssh 71
-Warning: Permanently added '172.20.0.3' (ED25519) to the list of known hosts.
-Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-127-generic x86_64)
+     Warning: Permanently added '172.20.0.3' (ED25519) to the list of known hosts.
+     Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-127-generic x86_64)
 
- * Documentation:  https://help.ubuntu.com
- * Management:     https://landscape.canonical.com
- * Support:        https://ubuntu.com/pro
+     * Documentation:  https://help.ubuntu.com
+     * Management:     https://landscape.canonical.com
+     * Support:        https://ubuntu.com/pro
 
- System information as of Thu Jan  2 12:01:28 UTC 2025
+     System information as of Thu Jan  2 12:01:28 UTC 2025
 
-  System load:  0.16               Processes:             130
-  Usage of /:   10.5% of 96.73GB   Users logged in:       0
-  Memory usage: 89%                IPv4 address for eth0: 172.20.0.3
-  Swap usage:   0%
+     System load:  0.16               Processes:             130
+     Usage of /:   10.5% of 96.73GB   Users logged in:       0
+     Memory usage: 89%                IPv4 address for eth0: 172.20.0.3
+     Swap usage:   0%
 
+     Expanded Security Maintenance for Applications is not enabled.
 
-Expanded Security Maintenance for Applications is not enabled.
+     8 updates can be applied immediately.
+     To see these additional updates run: apt list --upgradable
 
-8 updates can be applied immediately.
-To see these additional updates run: apt list --upgradable
+     Enable ESM Apps to receive additional future security updates.
+     See https://ubuntu.com/esm or run: sudo pro status
+           ___   _ __    ___
+          / _ \ | '_ \  / _ \   OpenNebula Service Appliance
+         | (_) || | | ||  __/
+          \___/ |_| |_| \___|
 
-Enable ESM Apps to receive additional future security updates.
-See https://ubuntu.com/esm or run: sudo pro status
-   ___   _ __    ___
-  / _ \ | '_ \  / _ \   OpenNebula Service Appliance
- | (_) || | | ||  __/
-  \___/ |_| |_| \___|
+      All set and ready to serve 8)
+      ```
 
+      * **Verify the Ray Cluster Status**:
+      ```bash
+      root@chatbot-71:~# ray status
+      ======== Autoscaler status: 2025-01-02 12:01:36.792794 ========
+      Node status
+      ---------------------------------------------------------------
+      Active:
+       1 node_4980ccc4dd76317acd4a9bab9f72a2507387f3bb10902bebc91de186
+      Pending:
+       (no pending nodes)
+      Recent failures:
+       (no failures)
 
- All set and ready to serve 8)
-          ```
-
-        - **Verify the Ray Cluster Status**:
-          ```bash
-root@chatbot-71:~# ray status
-======== Autoscaler status: 2025-01-02 12:01:36.792794 ========
-Node status
----------------------------------------------------------------
-Active:
- 1 node_4980ccc4dd76317acd4a9bab9f72a2507387f3bb10902bebc91de186
-Pending:
- (no pending nodes)
-Recent failures:
- (no failures)
-
-Resources
----------------------------------------------------------------
-Usage:
- 4.0/4.0 CPU
- 0B/4.42GiB memory
- 0B/2.21GiB object_store_memory
-
-Demands:
- (no resource demands)
-           ```
+      Resources
+      ---------------------------------------------------------------
+      Usage:
+        4.0/4.0 CPU
+        0B/4.42GiB memory
+        0B/2.21GiB object_store_memory
+      Demands:
+        (no resource demands)
+      ```
 
       - **Confirm the Application Deployment:  
       ```bash
