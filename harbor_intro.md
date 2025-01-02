@@ -12,3 +12,5 @@ Details for each release are available on the [release page](https://github.com/
 | Component                       | Version                                  |
 |---------------------------------|------------------------------------------|
 | Harbor                          | latest   [ 2.9.4 ]                       |
+
+Next: [Harbor Quick Start](harbor_quick)
