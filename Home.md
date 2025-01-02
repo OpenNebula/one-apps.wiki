@@ -59,16 +59,13 @@ The OneApps project gives you the possibility of easily building your own custom
     * [Wireguard VPN](vr_wg)
   * [Glossary](vr_glossary)
 * WordPress
-  * [RR](wp_release)
   * [Overview & Release Notes](wp_intro)
   * [Features and usage](wp_feature)
 * Harbor Container Registry
-  * [RR](harbor_release)
   * [Overview & Release Notes](harbor_intro)
   * [Quick Start](harbor_quick)
   * [Features and usage](harbor_feature)
 * MinIO
-  * [RR](minio_release)
   * [Overview & Release Notes](minio_intro)
   * [Quick Start](minio_quick)
   * [Features and usage](minio_feature)
