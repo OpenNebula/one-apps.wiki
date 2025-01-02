@@ -6,7 +6,7 @@ Without any parameters provided, the appliance boots into the web setup wizard a
 
 # Release Notes
 
-Based on the latest AlmaLinux 8 Linux distribution (for x86-64).
+Details for each release are available on the [release page](https://github.com/OpenNebula/one-apps/releases), which provides comprehensive information for every version. The WordPress appliance is based on the latest AlmaLinux 8 Linux distribution (for x86-64).
 
 | Component                       | Version                                  |
 |---------------------------------|------------------------------------------|
