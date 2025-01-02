@@ -74,5 +74,9 @@ The OneApps project gives you the possibility of easily building your own custom
   * [Overview](minio_intro)
   * [Quick Start](minio_quick)
   * [Features and usage](minio_feature)
+* Ray AI framework
+  * [Release Notes](ray_release)
+  * [Quick Start](ray_quick)
+  * [Features and usage](ray_feature)
 * Development
   * [Virtual Router](vr_devel)
