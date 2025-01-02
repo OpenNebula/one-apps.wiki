@@ -41,8 +41,35 @@ You can provide the configuration file for the Serve application to have full co
 
 # Using GPUs
 
-### PCI-passthrough
+By default, the appliance will configure itself to use all CPU and GPU resources available in the VM. However it is not configured with any GPU drivers. These drivers need to be installed if you are planning to use GPU for the Ray applications. You can add GPU cards to the VM using:
 
+* PCI passthrough
 
-### SR-IOV vGPUs
+* SR-IOV vGPUs
+
+For some of this configurations you may need to download proprietary versions for the guest OS and configure the associated license. *Note*: when using NVIDIA cards make sure to select a profile that supports OpenCL and CUDA applications (e.g. Q-series vGPU types). When the application is deployed you should be able to see the serve application process using the vGPU:
+
+```bash
+root@ray-app-28245:~# nvidia-smi
+Tue Dec 31 15:28:25 2024
++---------------------------------------------------------------------------------------+
+| NVIDIA-SMI 535.216.01             Driver Version: 535.216.01   CUDA Version: 12.2     |
+|-----------------------------------------+----------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |         Memory-Usage | GPU-Util  Compute M. |
+|                                         |                      |               MIG M. |
+|=========================================+======================+======================|
+|   0  NVIDIA A10-24Q                 On  | 00000000:01:01.0 Off |                    0 |
+| N/A   N/A    P8              N/A /  N/A |   6259MiB / 24576MiB |      0%      Default |
+|                                         |                      |             Disabled |
++-----------------------------------------+----------------------+----------------------+
+
++---------------------------------------------------------------------------------------+
+| Processes:                                                                            |
+|  GPU   GI   CI        PID   Type   Process name                            GPU Memory |
+|        ID   ID                                                             Usage      |
+|=======================================================================================|
+|    0   N/A  N/A      2286      C   ray::ServeReplica:app1:ChatBot             6257MiB |
++---------------------------------------------------------------------------------------+
+```
 
