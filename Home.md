@@ -45,8 +45,7 @@ The OneApps project gives you the possibility of easily building your own custom
   * [Operating OneKE](oneke_ops)
   * [Troubleshooting](oneke_troubleshoot)
 * Virtual Router
-  * [Release Notes](vr_release)
-  * [Overview](vr_intro)
+  * [Overview & Release Notes](vr_intro)
   * [Quick Start](vr_quick)
   * [OpenRC Services](vr_services)
   * Virtual Router Modules
@@ -60,21 +59,21 @@ The OneApps project gives you the possibility of easily building your own custom
     * [Wireguard VPN](vr_wg)
   * [Glossary](vr_glossary)
 * WordPress
-  * [Release Notes](wp_release)
-  * [Overview](wp_intro)
+  * [RR](wp_release)
+  * [Overview & Release Notes](wp_intro)
   * [Features and usage](wp_feature)
 * Harbor Container Registry
-  * [Release Notes](harbor_release)
-  * [Overview](harbor_intro)
+  * [RR](harbor_release)
+  * [Overview & Release Notes](harbor_intro)
   * [Quick Start](harbor_quick)
   * [Features and usage](harbor_feature)
 * MinIO
-  * [Release Notes](minio_release)
-  * [Overview](minio_intro)
+  * [RR](minio_release)
+  * [Overview & Release Notes](minio_intro)
   * [Quick Start](minio_quick)
   * [Features and usage](minio_feature)
 * Ray AI framework
-  * [Release Notes](ray_release)
+  * [Overview & Release Notes](ray_intro)
   * [Quick Start](ray_quick)
   * [Features and usage](ray_feature)
 * Development
