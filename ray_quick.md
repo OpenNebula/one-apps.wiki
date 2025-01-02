@@ -2,13 +2,11 @@
 
 The Ray appliance includes a built-in chat application that can be effortlessly deployed using a pre-trained model. This guide demonstrates how to deploy and serve this application:
 
-1. **Download the Appliance**  
-   Retrieve the Ray appliance from the OpenNebula marketplace using the following command:
+1. **Download the Appliance** Retrieve the Ray appliance from the OpenNebula marketplace using the following command:
    ```bash
    $ onemarketapp export 'Service Ray' Ray --datastore default
    ```
 2. **(Optional) Configure the Ray VM Template**
-   
    Depending on your specific application requirements, you may need to modify the VM template to adjust resources such as `vCPU` or `MEMORY`, or to add GPU cards for enhanced model serving capabilities.
 
 3. **Instantiate the Template**
@@ -89,41 +87,42 @@ The Ray appliance includes a built-in chat application that can be effortlessly 
         (no resource demands)
       ```
 
-      - **Confirm the Application Deployment:  
+      * **Confirm the Application Deployment**:  
       ```bash
-root@chatbot-71:~# serve status
-proxies:
-  4980ccc4dd76317acd4a9bab9f72a2507387f3bb10902bebc91de186: HEALTHY
-applications:
-  app1:
-    status: RUNNING
-    message: ''
-    last_deployed_time_s: 1735817946.9661372
-    deployments:
-      ChatBot:
-        status: HEALTHY
-        status_trigger: CONFIG_UPDATE_COMPLETED
-        replica_states:
-          RUNNING: 1
-        message: ''
-target_capacity: null
-       ```
+      root@chatbot-71:~# serve status
+      proxies:
+        4980ccc4dd76317acd4a9bab9f72a2507387f3bb10902bebc91de186: HEALTHY
+      applications:
+        app1:
+          status: RUNNING
+          message: ''
+          last_deployed_time_s: 1735817946.9661372
+          deployments:
+            ChatBot:
+              status: HEALTHY
+              status_trigger: CONFIG_UPDATE_COMPLETED
+            replica_states:
+              RUNNING: 1
+            message: ''
+       target_capacity: null
+      ```
 
 5. **Test the Inference Endpoint**
-   If `one-gate` is enabled in your OpenNebula installation, the inference endpoint URL should be added to the VM information. Alternatively, you can use the VM's IP address and port `8000`:
+  If `one-gate` is enabled in your OpenNebula installation, the inference endpoint URL should be added to the VM information. Alternatively, you can use the VM's IP address and port `8000`:
 
-    ```bash
-$ onevm show 71 | grep RAY.*URL
-ONEAPP_RAY_CHATBOT_URL="http://172.20.0.3:8000/chat"
-     ```
+  ```bash
+  $ onevm show 71 | grep RAY.*URL
+  ONEAPP_RAY_CHATBOT_URL="http://172.20.0.3:8000/chat"
+  ```
 
-   A [simple client.py](https://github.com/OpenNebula/one-apps/blob/master/appliances/Ray/client.py) script is available for testing the default application included in the appliance:
+   A [simple client.py](https://github.com/OpenNebula/one-apps/blob/master/appliances/Ray/client.py) script is available for testing the 
+   default application included in the appliance:
 
-    ```bash
-$ python3 ./client.py http://172.20.0.3:8000/chat
-Chat interface started. Type 'exit' to quit.
-You: Hello
-Server: Hello! How can I assist you today?
-You: What is Cloud Computing?
-Server: Cloud computing refers to the delivery of computing services over the internet, such as storage, servers, databases
-    ```
+   ```bash
+   $ python3 ./client.py http://172.20.0.3:8000/chat
+   Chat interface started. Type 'exit' to quit.
+   You: Hello
+   Server: Hello! How can I assist you today?
+   You: What is Cloud Computing?
+   Server: Cloud computing refers to the delivery of computing services over the internet, such as storage, servers, databases
+   ```
