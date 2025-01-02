@@ -32,8 +32,7 @@
   * [Operating OneKE](oneke_ops)
   * [Troubleshooting](oneke_troubleshoot)
 * Virtual Router
-  * [Release Notes](vr_release)
-  * [Overview](vr_intro)
+  * [Overview & Release Notes](vr_intro)
   * [Quick Start](vr_quick)
   * [OpenRC Services](vr_services)
   * Virtual Router Modules
