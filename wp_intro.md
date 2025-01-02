@@ -11,3 +11,5 @@ Details for each release are available on the [release page](https://github.com/
 | Component                       | Version                                  |
 |---------------------------------|------------------------------------------|
 | WordPress                       | 6.4.2                                    |
+
+Next: [WordPress Quick Start](wp_quick)
