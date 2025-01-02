@@ -25,3 +25,7 @@ The latest version of MinIO appliance can be downloaded from the OpenNebula publ
 * Minimum disks for Single-Node Multi-Drive: 4 disks, 8 disks recommended
 
 Next: [MinIO Quick Start](minio_quick)
+
+# Release Notes
+
+Details for each release are available on the [release page](https://github.com/OpenNebula/one-apps/releases), which provides comprehensive information for every version. The Harbor appliance is based  on Ubuntu 22.04 (for x86-64).
