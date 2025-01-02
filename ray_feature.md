@@ -4,11 +4,11 @@ This appliance comes with the [Ray framework](https://docs.ray.io/) installed an
 
 ## Contextualization
 
-The contextualization parameters ([Context Section](https://docs.opennebula.io/stable/management_and_operations/references/template.html#template-context)) in the VM template controls the configuration of the service:
+The contextualization parameters ([Context Section](https://docs.opennebula.io/stable/management_and_operations/references/template.html#template-context)) in the VM template controls several aspects of the service configuration:
 
 ### Ray Application
 
-The Ray appliance includes a simple model serving application for testing purposes (see [ONEAPP_RAY_APPLICATION_DEFAULT variable here](https://github.com/OpenNebula/one-apps/blob/master/appliances/Ray/config.rb#L46). You can provide the application to deploy in Ray with the following parameters:
+The Ray appliance includes a simple model serving application for testing purposes (see [config.rb here](https://github.com/OpenNebula/one-apps/blob/master/appliances/Ray/config.rb#L46). You can provide the application to deploy in Ray with the following parameters:
 
 | Parameter                         | Default    | Description                                                                     |
 | --------------------------------- | ---------- | ------------------------------------------------------------------------------- |
@@ -32,7 +32,11 @@ The Ray appliance includes a simple model serving application for testing purpos
 
 ### Configuration Files
 
-
+You can provide the configuration file for the Serve application to have full control over the application configuration (check [Ray Serve documentation for a full description](https://docs.ray.io/en/latest/serve/production-guide/config.html)):
+ 
+| Parameter                         | Default    | Description                                                                     |
+| --------------------------------- | ---------- | ------------------------------------------------------------------------------- |
+| ``ONEAPP_RAY_CONFIG_FILE64``      | -          | Serve application configuration file, base64 encoded.                           |                                               
 
 
 # Using GPUs
