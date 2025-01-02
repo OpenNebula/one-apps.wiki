@@ -1,6 +1,6 @@
 # Quick Start
 
-The Ray appliance includes a built-in chat application that can be effortlessly deployed using a pre-trained model. This guide demonstrates how to deploy and serve this application:
+The Ray appliance includes a built-in chat application that can be easily deployed using a pre-trained model. This guide shows how to deploy and serve this application:
 
 1. **Download the Appliance** Retrieve the Ray appliance from the OpenNebula marketplace using the following command:
    ```bash
@@ -10,7 +10,7 @@ The Ray appliance includes a built-in chat application that can be effortlessly 
    Depending on your specific application requirements, you may need to modify the VM template to adjust resources such as `vCPU` or `MEMORY`, or to add GPU cards for enhanced model serving capabilities.
 
 3. **Instantiate the Template**
-   Upon instantiation, you will be prompted to configure model-specific parameters, such as the model ID and temperature, as well as provide your Hugging Face token if required. For example, deploying the Qwen2.5-1.5B-Instruct model results in the following CONTEXT and capacity attributes:
+   Upon instantiation, you will be prompted to configure model-specific parameters, such as the model ID and temperature, as well as provide your Hugging Face token if required. For example, deploying the `Qwen2.5-1.5B-Instruct` model results in the following `CONTEXT` and capacity attributes:
 
     ```bash
     MEMORY="8192"
