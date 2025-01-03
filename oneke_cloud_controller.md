@@ -33,48 +33,26 @@ In order to manage LoadBalancer services with the OpenNebula cloud provider, we 
 oneadmin@frontend:~$ onevnet addar "public" <<EOF
 AR = [
     TYPE="ETHER",
-    SIZE=1
+    SIZE=2
 ]
 EOF
 ```
 More details in the [ONE Cloud Provider documentation](https://github.com/OpenNebula/cloud-provider-opennebula/wiki/cp_install#opennebula-vnets).
 
-Also, we need to have a VRouter template defined, that will be used by the ONE Cloud Provider for instantiating the VRouter instance that will be backing our `Load Balancer` service (using the previously created `AddressRange` IP as client-facing endpoint). Define this template using the data provided in the [Cloud Provider wiki](https://github.com/OpenNebula/cloud-provider-opennebula/wiki/cp_install#vrvm-template), through the `onetemplate create` command, in the OpenNebula frontend machine:
+Also, we need to have the CAPONE VNF Router template defined, that will be used by the ONE Cloud Provider for instantiating the VRouter instance that will be backing our `Load Balancer` service (using the previously created `AddressRange` IP as client-facing endpoint).
+
+We can download and export the CAPONE Virtual Router appliance template through the [OpenNebula Community Marketplace](https://github.com/OpenNebula/marketplace-community/wiki/marketplace_start).
+
 ```
-oneadmin@one-frontend$ cat <<"EOF" >/tmp/capone131-vr_template
-NAME = "capone131-vr"
-CONTEXT = [
-  NETWORK = "YES",
-  ONEAPP_VNF_DNS_ENABLED = "YES",
-  ONEAPP_VNF_DNS_NAMESERVERS = "1.1.1.1 8.8.8.8",
-  ONEAPP_VNF_DNS_USE_ROOTSERVERS = "NO",
-  ONEAPP_VNF_NAT4_ENABLED = "YES",
-  ONEAPP_VNF_NAT4_INTERFACES_OUT = "eth0",
-  ONEAPP_VNF_ROUTER4_ENABLED = "YES",
-  SSH_PUBLIC_KEY = "$USER[SSH_PUBLIC_KEY]",
-  TOKEN = "YES" ]
-CPU = "1"
-DISK = [
-  IMAGE = "Service Virtual Router" ]
-GRAPHICS = [
-  LISTEN = "0.0.0.0",
-  TYPE = "VNC" ]
-HOT_RESIZE = [
-  CPU_HOT_ADD_ENABLED = "NO",
-  MEMORY_HOT_ADD_ENABLED = "NO" ]
-LXD_SECURITY_PRIVILEGED = "true"
-MEMORY = "512"
-MEMORY_RESIZE_MODE = "BALLOONING"
-MEMORY_UNIT_COST = "MB"
-NIC_DEFAULT = [
-  MODEL = "virtio" ]
-OS = [
-  ARCH = "x86_64",
-  FIRMWARE = "",
-  FIRMWARE_SECURE = "YES" ]
-VROUTER = "YES"
-EOF
-oneadmin@one-frontend$ onetemplate create --name "capone131-vr" /tmp/capone131-vr_template
+oneadmin@one-frontend:~# onemarketapp export 'CAPONE VNF' 'CAPONE VNF' -d 1
+IMAGE
+    ID: 0
+VMTEMPLATE
+    ID: 0
+
+oneadmin@one-frontend:~# onetemplate list
+  ID USER     GROUP    NAME                 REGTIME
+   0 oneadmin oneadmin CAPONE VNF           01/03 09:11:22
 ```
 
 Note that if we don't already have the "`Service Virtual Router`" disk image referenced in the VRouter template above, it should be downloaded from OpenNebula Marketplace through the following command:
@@ -92,7 +70,7 @@ CLUSTER_NAME=test
 CCM_IMG=ghcr.io/opennebula/cloud-provider-opennebula:latest
 ONE_XMLRPC=http://192.168.150.1:2633/RPC2
 ONE_AUTH=oneadmin:**REDACTED**
-ROUTER_TEMPLATE_NAME=capone131-vr
+ROUTER_TEMPLATE_NAME="CAPONE VNF"
 PUBLIC_NETWORK_NAME=public
 PRIVATE_NETWORK_NAME=private
 ```
