@@ -604,11 +604,11 @@ When instantiating OneKE's OneFlow Service Template, you can further customize t
 | `ONEAPP_VROUTER_ETH1_VIP0`        |                                   | all           | Default Gateway VIP (IPv4)                       | `192.168.1.1`          |
 | `ONEAPP_RKE2_SUPERVISOR_EP`       | `ep0.eth0.vr:9345`                | master        | RKE2 Supervisor endpoint                         | `192.168.1.101:9345`   |
 | `ONEAPP_K8S_CONTROL_PLANE_EP`     | `ep0.eth0.vr:6443`                | !vnf          | Control Plane endpoint                           | `192.168.1.105:6443`   |
-| `ONEAPP_K8S_EXTRA_SANS`           | `localhost,127.0.0.1,ep0.eth0.vr,${vnf.TEMPLATE.CONTEXT.ETH0_IP}` | master        | ApiServer extra certificate SANs                 | `localhost,127.0.0.1,cluster.local`   |
+| `ONEAPP_K8S_EXTRA_SANS`           | `localhost`,<br/>`127.0.0.1`,<br/>`ep0.eth0.vr`,<br/>`${vnf.TEMPLATE.CONTEXT.ETH0_IP}` | master        | ApiServer extra certificate SANs                 | `localhost,127.0.0.1,cluster.local`   |
 | `ONEAPP_RKE2_CLOUD_CONTROLLER_ENABLED`| `YES`                         | !vnf          | Enables default RKE2 cloud controller (`YES`,`NO`) | |
 | `ONEAPP_K8S_HTTP_PROXY`           |                                   | !vnf          | Defines HTTP Proxy for cluster traffic           | `http://your-proxy.example.com:8888` |
 | `ONEAPP_K8S_HTTPS_PROXY`          |                                   | !vnf          | Defines HTTPS Proxy for cluster traffic          | `https://your-proxy.example.com:4443` |
-| `ONEAPP_K8S_NO_PROXY`             | `localhost,127.0.0.1/32,$ONEAPP_RKE2_SUPERVISOR_EP,$ONEAPP_K8S_CONTROL_PLANE_EP` | !vnf | Defines non-proxied exceptions for cluster traffic (only effective if HTTP proxy is enabled) | `localhost,127.0.0.0/8,10.0.0.0/8,cluster.local` |
+| `ONEAPP_K8S_NO_PROXY`             | `localhost`,<br/>`127.0.0.1/32`,<br/>`$ONEAPP_RKE2_SUPERVISOR_EP`,<br/>`$ONEAPP_K8S_CONTROL_PLANE_EP` | !vnf | Defines non-proxied exceptions for cluster traffic (only effective if HTTP proxy is enabled) | `localhost,127.0.0.0/8,10.0.0.0/8,cluster.local` |
 | `ONEAPP_K8S_MULTUS_ENABLED`       | `NO`                              | all           | Enable Multus (`YES`,`NO`)                                   | |
 | `ONEAPP_K8S_MULTUS_CONFIG`        |                                   | master        | Multus custom config (YAML Manifest encoded in base64) | [manifest](https://github.com/OpenNebula/one-apps/blob/1d70e8ca2a06131d0031fb06563cb18583903cb4/appliances/OneKE/multus.rb#L16-L26) (should be encoded in base64) |
 | `ONEAPP_K8S_CNI_PLUGIN`           | `cilium`                          | all           | CNI plugin (`canal`, `calico` or `cilium`)             | |
