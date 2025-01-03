@@ -30,7 +30,7 @@ Once you have instantiated the service and deployed the OneKE cluster, you could
 
 In order to manage LoadBalancer services with the OpenNebula cloud provider, we must ensure that we have available an vnet Address Range of type "ETHER" in the AR index `1` of the `public` vnet, with at least 1 available address:
 ```
-oneadmin@frontend:~$ onevnet addar "public" <<EOF
+oneadmin@one-frontend:~$ onevnet addar "public" <<EOF
 AR = [
     TYPE="ETHER",
     SIZE=2
@@ -39,7 +39,7 @@ EOF
 ```
 More details in the [ONE Cloud Provider documentation](https://github.com/OpenNebula/cloud-provider-opennebula/wiki/cp_install#opennebula-vnets).
 
-Also, we need to have the CAPONE VNF Router template defined, that will be used by the ONE Cloud Provider for instantiating the VRouter instance that will be backing our `Load Balancer` service (using the previously created `AddressRange` IP as client-facing endpoint).
+Also, we need to have the CAPONE VNF Router image and template defined, that will be used by the ONE Cloud Provider for instantiating the VRouter instance that will be backing our `Load Balancer` service (using the previously created `AddressRange` IP as client-facing endpoint).
 
 We can download and export the CAPONE Virtual Router appliance template through the [OpenNebula Community Marketplace](https://github.com/OpenNebula/marketplace-community/wiki/marketplace_start).
 
@@ -53,11 +53,10 @@ VMTEMPLATE
 oneadmin@one-frontend:~# onetemplate list
   ID USER     GROUP    NAME                 REGTIME
    0 oneadmin oneadmin CAPONE VNF           01/03 09:11:22
-```
 
-Note that if we don't already have the "`Service Virtual Router`" disk image referenced in the VRouter template above, it should be downloaded from OpenNebula Marketplace through the following command:
-```
-oneadmin@one-frontend$ onemarketapp export "Service Virtual Router" "Service Virtual Router" -d 1
+oneadmin@one-frontend:~# oneimage list
+  ID USER     GROUP    NAME                 DATASTORE     SIZE TYPE PER STAT RVMS
+   0 oneadmin oneadmin CAPONE VNF           default         2G OS    No rdy     0
 ```
 
 ### Generating and applying the OpenNebula Cloud Controller manifests
