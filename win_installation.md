@@ -19,7 +19,7 @@ Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
 ```
 # Building Windows Images with Packer
 
-Creating Windows images using Packer enables consistent and automated VM deployments. This guide outlines the steps to prepare the environment and build the images locally.
+Creating Windows images using Packer enables consistent and automated image creation. This guide outlines the steps to prepare the environment and build the images locally.
 
 ## Environment Setup
 
