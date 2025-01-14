@@ -20,4 +20,5 @@ This table lists all the attributes supported by the Windows context packages.
 | `TIMEZONE`                    | Time zone to set. The name must match supported zone listed by `tzutil /l` (e.g. `Central Standard Time`). | 
 | `GROW_ROOTFS`                 | If set to `NO`, disables automatic growing of `C:`.                                             | 
 | `GROW_FS`                     | Drive letters (e.g. `X:`, `Y:`) of extra filesystems to extend. `C:` is implied if `GROW_ROOTFS` is empty or `YES`. | 
-| `EJECT_CDROM`                 | Value YES will signal to eject the CD with the `context.sh` file when (re)contextualization is finished. | 
+| `EJECT_CDROM`                 | Value YES will signal to eject the CD with the `context.sh` file when (re)contextualization is finished. |
+| `ENABLE_SSH`                  | Set to `NO` to disable the automatic startup of the sshd service (if installed). | 
