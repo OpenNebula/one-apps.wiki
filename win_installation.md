@@ -44,7 +44,7 @@ After downloading the ISO:
 ### 3. **Download VirtIO Drivers**
 Next, obtain the VirtIO drivers for creating Windows images:
 - Download the stable virtio-win ISO from the [VirtIO GitHub repository](https://github.com/virtio-win/virtio-win-pkg-scripts/blob/master/README.md).
-- Place the drivers in the `iso` directory (Ensure that the file is renamed to `virtio-win.iso`, as the Packer script expects this specific filename).
+- Place the drivers in the `iso` directory (ensure that the file is renamed to `virtio-win.iso`, as the Packer script expects this specific filename).
 
 ---
 
