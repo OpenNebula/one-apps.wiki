@@ -34,7 +34,7 @@ The latest version of OneKE can be downloaded from the OpenNebula public Marketp
 
 Details for each release are available on the [releases page](https://github.com/OpenNebula/one-apps/releases), which provides comprehensive information for every version.
 
-| | [OneKE 1.27](https://marketplace.opennebula.io/appliance/0b0d2ae3-c5ec-4949-bd2e-7f4f2da0cb96) | [OneKE 1.29](https://marketplace.opennebula.io/appliance/d6278d1b-66a4-4188-acd0-e2628296046e) | [OneKE 1.31](https://marketplace.opennebula.io/appliance/e73d2dda-1816-4f47-981f-72f1255f94ac)
+| | [OneKE 1.27](https://marketplace.opennebula.io/appliance/7c82d610-73f1-47d1-a85a-d799e00c631e) | [OneKE 1.29](https://marketplace.opennebula.io/appliance/591dd3f1-220f-46a5-83f4-31031c753b8a) | [OneKE 1.31](https://marketplace.opennebula.io/appliance/e73d2dda-1816-4f47-981f-72f1255f94ac)
 |-----------------------------------------|---------------------|---------------------|---------------------|
 | [Virtual Router](vr_intro)              | 6.8.1-1.20240131    | 6.10.0-1-20240515   | 6.10.0-2-20241203   |
 | [RK2](https://docs.rke2.io/)            | 1.27.2+rke2r1       | 1.29.4+rke2r1       | v1.31.3+rke2r1      |
