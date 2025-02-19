@@ -30,7 +30,7 @@ Alternatively, if you prefer to manually install the contextualization package p
 ### OpenSUSE 15
 ```bash
 # wget https://github.com/OpenNebula/one-apps/releases/download/v6.8.1/one-context-6.8.1-1.suse.noarch.rpm
-# zypper --no-gpg-check install -y one-context-[0-9]*suse*rpm
+# zypper --no-gpg-checks install -y one-context-[0-9]*suse*rpm
 ```
 
 ### ALT Linux p9, p10
