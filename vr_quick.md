@@ -42,7 +42,7 @@ Here's a procedure to get you started:
        ID: 0
    ```
 
-2. Adjust the VM template to meet your needs (e.g. ``CPU``, ``MEMORY``) and enable NAT'ing on the *public* interface:
+2. Adjust the VM template to meet your needs (e.g. ``CPU``, ``MEMORY``):
 
    ```shell
    $ onetemplate update vr1
@@ -50,7 +50,7 @@ Here's a procedure to get you started:
 
    ```
 
-3. Create the VR:
+3. Create the VR with enabled NAT'ing on the public interface:
 
    ```shell
    $ onevrouter create <<'EOF'
