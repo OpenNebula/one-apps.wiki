@@ -72,7 +72,7 @@ Here's a procedure to get you started:
    ID: 0
    ```
 
-4. Create VR instances:
+4. Create VR instances (we are using 2 instances in the command below for the sake of failover):
 
    ```shell
    $ onevrouter instantiate vr1 vr1 --multiple 2
