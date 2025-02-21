@@ -32,47 +32,57 @@ Private Network    │          │          │
 
 Here's a procedure to get you started:
 
-1. Download the `Service Virtual Router`:
+1. Download the latest VR image:
 
    ```shell
-   $ onemarketapp export 'Service Virtual Router' vr1 --datastore default
-   IMAGE
-       ID: 0
-   VMTEMPLATE
-       ID: 0
+   $ oneimage create -d default --name vr1 --prefix vd --path https://marketplace.opennebula.io//appliance/cc96d537-f6c7-499f-83f1-15ac4058750e/download/0
    ```
 
-2. Adjust the VM template to meet your needs (e.g. ``CPU``, ``MEMORY``):
+2. Create the VR template (and customize it here, for example `CPU`, `MEMORY` or `CONTEXT` variables..):
 
    ```shell
-   $ onetemplate update vr1
-   ...
-
+   $ onetemplate create <<'EOF'
+   NAME = "vr1"
+   CONTEXT = [
+     NETWORK = "YES",
+     ONEAPP_VNF_NAT4_ENABLED = "YES",
+     ONEAPP_VNF_NAT4_INTERFACES_OUT = "eth0",
+     SSH_PUBLIC_KEY = "$USER[SSH_PUBLIC_KEY]",
+     TOKEN = "YES" ]
+   CPU = "1"
+   DISK = [
+     IMAGE = "vr1" ]
+   GRAPHICS = [
+     LISTEN = "0.0.0.0",
+     TYPE = "vnc" ]
+   MEMORY = "512"
+   NIC_DEFAULT = [
+     MODEL = "virtio" ]
+   OS = [
+     ARCH = "x86_64" ]
+   VROUTER = "YES"
+   EOF
    ```
+> [!NOTE]
+> NAT is enabled in the template above!
 
-3. Create the VR with enabled NAT'ing on the public interface:
+3. Create the VR:
 
    ```shell
    $ onevrouter create <<'EOF'
    NAME = "vr1"
    NIC = [
-     NETWORK = "public",
+     NETWORK = "service",
      FLOATING_IP = "YES",
      FLOATING_ONLY = "YES" ]
    NIC = [
      NETWORK = "private",
      FLOATING_IP = "YES",
      FLOATING_ONLY = "NO" ]
-   CONTEXT = [
-     NETWORK = "YES",
-     SSH_PUBLIC_KEY = "$USER[SSH_PUBLIC_KEY]",
-     ONEAPP_VNF_NAT4_ENABLED = "YES",
-     ONEAPP_VNF_NAT4_INTERFACES_OUT = "eth0" ]
    EOF
-   ID: 0
    ```
 
-4. Create VR instances (we are using 2 instances in the command below for the sake of failover):
+4. Create VR instances (we are using 2 VMs in the command below for the sake of failover):
 
    ```shell
    $ onevrouter instantiate vr1 vr1 --multiple 2
