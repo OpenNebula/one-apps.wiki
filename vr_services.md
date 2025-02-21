@@ -30,10 +30,9 @@ Dynamic Runlevel: manual
  iptables                                         [  started  ]
  one-lvs                                          [  started  ]
  one-sdnat4                                       [  started  ]
- one-dhcp4                                        [  started  ]
+ one-dhcp4v2                                      [  started  ]
  one-dns                                          [  started  ]
  one-haproxy                                      [  started  ]
- kea-dhcp4                            [  started 00:12:34 (0) ]
  one-nat4                                         [  started  ]
  unbound                                          [  started  ]
  one-context-reconfigure                          [  started  ]
@@ -69,8 +68,7 @@ The table below lists the OpenRC services and the VR features they implement:
 | `unbound`      | `daemon`  | `manual`  | `/etc/unbound/` (dir)      |                                   | `/var/log/unbound/` (dir)                 |
 | `one-dns`      | `daemon`  | `manual`  | `/run/one-context/one_env` | `/etc/unbound/` (dir)             | `/var/log/one-appliance/one-dns.log`      |
 |                |           |           |                            |                                   |                                           |
-| `kea-dhcp4`    | `daemon`  | `manual`  | `/etc/kea/` (dir)          |                                   | `/var/log/kea/` (dir)                     |
-| `one-dhcp4`    | `daemon`  | `manual`  | `/run/one-context/one_env` | `/etc/kea/` (dir)                 | `/var/log/one-appliance/one-dhcp4.log`    |
+| `one-dhcp4v2`  | `daemon`  | `manual`  | `/run/one-context/one_env` | `/etc/one-appliance/service.d/VRouter/DHCP4v2/coredhcp-onelease/onelease-config.yml` | `/var/log/one-appliance/one-dhcp4.log`    |
 
 > [!NOTE]
 > Services prefixed with `one-` have been designed to automatically manage their counterparts (if present), so for example stopping `one-haproxy` automatically stops the `haproxy` service as well, etc.
