@@ -4,6 +4,10 @@
 
 This page provides details on common problems encountered after deploying the OneKE Service.
 
+> [!TIP]
+> It is always a good idea to start the troubleshooting process by checking the [appliance logs](apps_intro#reports-and-logs).
+
+
 ## Broken OneGate Access
 
 > [!TIP]

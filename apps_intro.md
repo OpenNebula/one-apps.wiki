@@ -64,3 +64,5 @@ After the successful run of Configure and Bootstrap stages, you can find service
 - ``/var/log/one-appliance/ONE_install.log``
 - ``/var/log/one-appliance/ONE_configure.log``
 - ``/var/log/one-appliance/ONE_bootstrap.log``
+
+The one-apps framework builds on top the [contextualization](linux_feature) service. It relies on it to provide foundational features such as network configuration and communication with [onegate](https://docs.opennebula.io/stable/management_and_operations/multivm_service_management/overview.html). It could be the case that the appliance is not working due to an issue when running the contextualization. In general you'll want to check the `one-context` systemd unit inside the appliance or `/var/log/messages` for [OpenRC](https://en.wikipedia.org/wiki/OpenRC) based appliances. Refer to the [context troubleshooting section](linux_log) for details.
