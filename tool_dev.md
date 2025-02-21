@@ -154,3 +154,7 @@ These parameters define the information for connecting to the database.
 When you instantiate this template, you should obtain a VM with a MariaDB server running a database that you can connect to. The logic for this process is defined at `./appliances/example/example.sh`, within the function `service_configure`.
 
 You can also modify this VM Template and use OpenNebula's [User Inputs](https://docs.opennebula.io/stable/management_and_operations/vm_management/vm_templates.html#vm-guide-user-inputs) feature to create a Wizard where the end user can provide values for the VM parameters, making it possible to instantiate the VM through both the CLI and the web UI.
+
+### Troubleshooting
+
+You can check if your appliance performed the operations you expected by [inspecting the logs](apps_intro#reports-and-logs) corresponding to each of stages you used in your development.
