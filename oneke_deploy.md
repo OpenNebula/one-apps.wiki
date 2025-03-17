@@ -101,11 +101,11 @@ Private Network    │         │              │           │             �
            "ONEAPP_K8S_CLUSTER_CIDR": "",
            "ONEAPP_K8S_SERVICE_CIDR": "",
 
-           "ONEAPP_RKE2_CLOUD_CONTROLLER_ENABLED": "YES",
-
            "ONEAPP_K8S_HTTP_PROXY": "",
            "ONEAPP_K8S_HTTPS_PROXY": "",
            "ONEAPP_K8S_NO_PROXY": "",
+
+           "ONEAPP_RKE2_CLOUD_CONTROLLER_ENABLED": "YES",
 
            "ONEAPP_K8S_MULTUS_ENABLED": "NO",
            "ONEAPP_K8S_MULTUS_CONFIG": "",
@@ -211,8 +211,8 @@ oneke-ip-172-20-0-105   Ready    control-plane,etcd,master   10m     v1.31.3+rke
 In case we want to deploy the OneKE cluster behind an egress traffic HTTP/S proxy (e.g. connections made when downloading container images or bootstrapping the cluster nodes), we can set the following service template custom variables:
 
 * `ONEAPP_K8S_HTTP_PROXY`: Proxy address to use when initiating cluster HTTP connection(s).
-* `ONEAPP_K8S_HTTP_PROXY`: Proxy address to use when initiating cluster HTTPS connection(s).
-* `ONEAPP_K8S_NO_PROXY`: Network address(es), network address range(s) and domains to exclude from using the proxy when initiating cluster connection(s). If not specified, the following addresses are set: `localhost,127.0.0.0/8` and the `ONEAPP_RKE2_SUPERVISOR_EP` and `ONEAPP_K8S_CONTROL_PLANE_EP` values. If your workloads also need to access clusterIP Services from your cluster, remember to include the Service Cluster IP CIDR block. By default, in RKE, the Service Cluster IP CIDR is `10.43.0.0/16`, although it could have been changed if you set a custom service CIDR using the `ONEAPP_K8S_SERVICE_CIDR` parameter.
+* `ONEAPP_K8S_HTTPS_PROXY`: Proxy address to use when initiating cluster HTTPS connection(s).
+* `ONEAPP_K8S_NO_PROXY`: Network address(es), network address range(s) and domains to exclude from using the proxy when initiating cluster connection(s). If not specified, the following addresses are set: `localhost,127.0.0.0/8` and the `ONEAPP_RKE2_SUPERVISOR_EP/ONEAPP_K8S_CONTROL_PLANE_EP` values and then also `ONEAPP_K8S_CLUSTER_CIDR/ONEAPP_K8S_SERVICE_CIDR`.
 
 More information in the [rke2 documentation](https://docs.rke2.io/advanced#configuring-an-http-proxy).
 
@@ -293,7 +293,7 @@ The above command adds the template contents for the VMs in the OneKE service. T
       ],
       "cardinality": 1,
       "min_vms": 1,
-      "vm_template_contents": "VMGROUP=[VMGROUP_NAME=\"Service OneKE 1.31\",ROLE=\"master\"]\nNIC = [\n  NAME = \"NIC0\",\n  NETWORK_ID = \"$Private\" ]\nFALLBACK_GW = \"${vnf.TEMPLATE.CONTEXT.ETH1_IP}\"\nFALLBACK_DNS = \"${vnf.TEMPLATE.CONTEXT.ETH1_IP}\"\nONEAPP_VROUTER_ETH0_VIP0 = \"$ONEAPP_VROUTER_ETH0_VIP0\"\nONEAPP_VROUTER_ETH1_VIP0 = \"$ONEAPP_VROUTER_ETH1_VIP0\"\nONEAPP_RKE2_SUPERVISOR_EP = \"$ONEAPP_RKE2_SUPERVISOR_EP\"\nONEAPP_K8S_CONTROL_PLANE_EP = \"$ONEAPP_K8S_CONTROL_PLANE_EP\"\nONEAPP_K8S_EXTRA_SANS = \"$ONEAPP_K8S_EXTRA_SANS\"\nONEAPP_RKE2_CLOUD_CONTROLLER_ENABLED = \"$ONEAPP_RKE2_CLOUD_CONTROLLER_ENABLED\"\nONEAPP_K8S_HTTP_PROXY = \"$ONEAPP_K8S_HTTP_PROXY\"\nONEAPP_K8S_HTTPS_PROXY = \"$ONEAPP_K8S_HTTPS_PROXY\"\nONEAPP_K8S_NO_PROXY = \"$ONEAPP_K8S_NO_PROXY\"\nONEAPP_K8S_MULTUS_ENABLED = \"$ONEAPP_K8S_MULTUS_ENABLED\"\nONEAPP_K8S_MULTUS_CONFIG = \"$ONEAPP_K8S_MULTUS_CONFIG\"\nONEAPP_K8S_CNI_PLUGIN = \"$ONEAPP_K8S_CNI_PLUGIN\"\nONEAPP_K8S_CNI_CONFIG = \"$ONEAPP_K8S_CNI_CONFIG\"\nONEAPP_K8S_CILIUM_BGP_ENABLED = \"$ONEAPP_K8S_CILIUM_BGP_ENABLED\"\nONEAPP_K8S_CILIUM_RANGE = \"$ONEAPP_K8S_CILIUM_RANGE\"\nONEAPP_K8S_LONGHORN_ENABLED = \"$ONEAPP_K8S_LONGHORN_ENABLED\"\nONEAPP_K8S_METALLB_ENABLED = \"$ONEAPP_K8S_METALLB_ENABLED\"\nONEAPP_K8S_METALLB_CLASS = \"$ONEAPP_K8S_METALLB_CLASS\"\nONEAPP_K8S_METALLB_CONFIG = \"$ONEAPP_K8S_METALLB_CONFIG\"\nONEAPP_K8S_METALLB_RANGE = \"$ONEAPP_K8S_METALLB_RANGE\"\nONEAPP_K8S_TRAEFIK_ENABLED = \"$ONEAPP_K8S_TRAEFIK_ENABLED\"\nONEAPP_VNF_HAPROXY_LB0_IP = \"<ETH0_EP0>\"\nONEAPP_VNF_HAPROXY_LB0_PORT = \"$ONEAPP_VNF_HAPROXY_LB0_PORT\"\nONEAPP_VNF_HAPROXY_LB1_IP = \"<ETH0_EP0>\"\nONEAPP_VNF_HAPROXY_LB1_PORT = \"$ONEAPP_VNF_HAPROXY_LB1_PORT\"\nONEAPP_VNF_DNS_ENABLED = \"$ONEAPP_VNF_DNS_ENABLED\"\n",
+      "vm_template_contents": "VMGROUP=[VMGROUP_NAME=\"Service OneKE 1.31\",ROLE=\"master\"]\nNIC = [\n  NAME = \"NIC0\",\n  NETWORK_ID = \"$Private\" ]\nFALLBACK_GW = \"${vnf.TEMPLATE.CONTEXT.ETH1_IP}\"\nFALLBACK_DNS = \"${vnf.TEMPLATE.CONTEXT.ETH1_IP}\"\nONEAPP_VROUTER_ETH0_VIP0 = \"$ONEAPP_VROUTER_ETH0_VIP0\"\nONEAPP_VROUTER_ETH1_VIP0 = \"$ONEAPP_VROUTER_ETH1_VIP0\"\nONEAPP_RKE2_SUPERVISOR_EP = \"$ONEAPP_RKE2_SUPERVISOR_EP\"\nONEAPP_K8S_CONTROL_PLANE_EP = \"$ONEAPP_K8S_CONTROL_PLANE_EP\"\nONEAPP_K8S_EXTRA_SANS = \"$ONEAPP_K8S_EXTRA_SANS\"\nONEAPP_K8S_CLUSTER_CIDR = \"$ONEAPP_K8S_CLUSTER_CIDR\"\nONEAPP_K8S_SERVICE_CIDR = \"$ONEAPP_K8S_SERVICE_CIDR\"\nONEAPP_K8S_HTTP_PROXY = \"$ONEAPP_K8S_HTTP_PROXY\"\nONEAPP_K8S_HTTPS_PROXY = \"$ONEAPP_K8S_HTTPS_PROXY\"\nONEAPP_K8S_NO_PROXY = \"$ONEAPP_K8S_NO_PROXY\"\nONEAPP_RKE2_CLOUD_CONTROLLER_ENABLED = \"$ONEAPP_RKE2_CLOUD_CONTROLLER_ENABLED\"\nONEAPP_K8S_MULTUS_ENABLED = \"$ONEAPP_K8S_MULTUS_ENABLED\"\nONEAPP_K8S_MULTUS_CONFIG = \"$ONEAPP_K8S_MULTUS_CONFIG\"\nONEAPP_K8S_CNI_PLUGIN = \"$ONEAPP_K8S_CNI_PLUGIN\"\nONEAPP_K8S_CNI_CONFIG = \"$ONEAPP_K8S_CNI_CONFIG\"\nONEAPP_K8S_CILIUM_BGP_ENABLED = \"$ONEAPP_K8S_CILIUM_BGP_ENABLED\"\nONEAPP_K8S_CILIUM_RANGE = \"$ONEAPP_K8S_CILIUM_RANGE\"\nONEAPP_K8S_LONGHORN_ENABLED = \"$ONEAPP_K8S_LONGHORN_ENABLED\"\nONEAPP_K8S_METALLB_ENABLED = \"$ONEAPP_K8S_METALLB_ENABLED\"\nONEAPP_K8S_METALLB_CLASS = \"$ONEAPP_K8S_METALLB_CLASS\"\nONEAPP_K8S_METALLB_CONFIG = \"$ONEAPP_K8S_METALLB_CONFIG\"\nONEAPP_K8S_METALLB_RANGE = \"$ONEAPP_K8S_METALLB_RANGE\"\nONEAPP_K8S_TRAEFIK_ENABLED = \"$ONEAPP_K8S_TRAEFIK_ENABLED\"\nONEAPP_VNF_HAPROXY_LB0_IP = \"<ETH0_EP0>\"\nONEAPP_VNF_HAPROXY_LB0_PORT = \"$ONEAPP_VNF_HAPROXY_LB0_PORT\"\nONEAPP_VNF_HAPROXY_LB1_IP = \"<ETH0_EP0>\"\nONEAPP_VNF_HAPROXY_LB1_PORT = \"$ONEAPP_VNF_HAPROXY_LB1_PORT\"\nONEAPP_VNF_DNS_ENABLED = \"$ONEAPP_VNF_DNS_ENABLED\"\n",
       "cooldown": 120,
       "elasticity_policies": [],
       "scheduled_policies": [],
@@ -305,7 +305,7 @@ The above command adds the template contents for the VMs in the OneKE service. T
         "vnf"
       ],
       "cardinality": 1,
-      "vm_template_contents": "VMGROUP=[VMGROUP_NAME=\"Service OneKE 1.31\",ROLE=\"worker\"]\nNIC = [\n  NAME = \"NIC0\",\n  NETWORK_ID = \"$Private\" ]\nFALLBACK_GW = \"${vnf.TEMPLATE.CONTEXT.ETH1_IP}\"\nFALLBACK_DNS = \"${vnf.TEMPLATE.CONTEXT.ETH1_IP}\"\nONEAPP_VROUTER_ETH0_VIP0 = \"$ONEAPP_VROUTER_ETH0_VIP0\"\nONEAPP_VROUTER_ETH1_VIP0 = \"$ONEAPP_VROUTER_ETH1_VIP0\"\nONEAPP_RKE2_SUPERVISOR_EP = \"$ONEAPP_RKE2_SUPERVISOR_EP\"\nONEAPP_K8S_CONTROL_PLANE_EP = \"$ONEAPP_K8S_CONTROL_PLANE_EP\"\nONEAPP_RKE2_CLOUD_CONTROLLER_ENABLED = \"$ONEAPP_RKE2_CLOUD_CONTROLLER_ENABLED\"\nONEAPP_K8S_HTTP_PROXY = \"$ONEAPP_K8S_HTTP_PROXY\"\nONEAPP_K8S_HTTPS_PROXY = \"$ONEAPP_K8S_HTTPS_PROXY\"\nONEAPP_K8S_NO_PROXY = \"$ONEAPP_K8S_NO_PROXY\"\nONEAPP_K8S_MULTUS_ENABLED = \"$ONEAPP_K8S_MULTUS_ENABLED\"\nONEAPP_K8S_CNI_PLUGIN = \"$ONEAPP_K8S_CNI_PLUGIN\"\nONEAPP_K8S_LONGHORN_ENABLED = \"$ONEAPP_K8S_LONGHORN_ENABLED\"\nONEAPP_K8S_METALLB_ENABLED = \"$ONEAPP_K8S_METALLB_ENABLED\"\nONEAPP_K8S_TRAEFIK_ENABLED = \"$ONEAPP_K8S_TRAEFIK_ENABLED\"\nONEAPP_VNF_HAPROXY_LB0_PORT = \"$ONEAPP_VNF_HAPROXY_LB0_PORT\"\nONEAPP_VNF_HAPROXY_LB1_PORT = \"$ONEAPP_VNF_HAPROXY_LB1_PORT\"\nONEAPP_VNF_HAPROXY_LB2_IP = \"<ETH0_EP0>\"\nONEAPP_VNF_HAPROXY_LB2_PORT = \"$ONEAPP_VNF_HAPROXY_LB2_PORT\"\nONEAPP_VNF_HAPROXY_LB3_IP = \"<ETH0_EP0>\"\nONEAPP_VNF_HAPROXY_LB3_PORT = \"$ONEAPP_VNF_HAPROXY_LB3_PORT\"\nONEAPP_VNF_DNS_ENABLED = \"$ONEAPP_VNF_DNS_ENABLED\"\n",
+      "vm_template_contents": "VMGROUP=[VMGROUP_NAME=\"Service OneKE 1.31\",ROLE=\"worker\"]\nNIC = [\n  NAME = \"NIC0\",\n  NETWORK_ID = \"$Private\" ]\nFALLBACK_GW = \"${vnf.TEMPLATE.CONTEXT.ETH1_IP}\"\nFALLBACK_DNS = \"${vnf.TEMPLATE.CONTEXT.ETH1_IP}\"\nONEAPP_VROUTER_ETH0_VIP0 = \"$ONEAPP_VROUTER_ETH0_VIP0\"\nONEAPP_VROUTER_ETH1_VIP0 = \"$ONEAPP_VROUTER_ETH1_VIP0\"\nONEAPP_RKE2_SUPERVISOR_EP = \"$ONEAPP_RKE2_SUPERVISOR_EP\"\nONEAPP_K8S_CONTROL_PLANE_EP = \"$ONEAPP_K8S_CONTROL_PLANE_EP\"\nONEAPP_K8S_CLUSTER_CIDR = \"$ONEAPP_K8S_CLUSTER_CIDR\"\nONEAPP_K8S_SERVICE_CIDR = \"$ONEAPP_K8S_SERVICE_CIDR\"\nONEAPP_K8S_HTTP_PROXY = \"$ONEAPP_K8S_HTTP_PROXY\"\nONEAPP_K8S_HTTPS_PROXY = \"$ONEAPP_K8S_HTTPS_PROXY\"\nONEAPP_K8S_NO_PROXY = \"$ONEAPP_K8S_NO_PROXY\"\nONEAPP_RKE2_CLOUD_CONTROLLER_ENABLED = \"$ONEAPP_RKE2_CLOUD_CONTROLLER_ENABLED\"\nONEAPP_K8S_MULTUS_ENABLED = \"$ONEAPP_K8S_MULTUS_ENABLED\"\nONEAPP_K8S_CNI_PLUGIN = \"$ONEAPP_K8S_CNI_PLUGIN\"\nONEAPP_K8S_LONGHORN_ENABLED = \"$ONEAPP_K8S_LONGHORN_ENABLED\"\nONEAPP_K8S_METALLB_ENABLED = \"$ONEAPP_K8S_METALLB_ENABLED\"\nONEAPP_K8S_TRAEFIK_ENABLED = \"$ONEAPP_K8S_TRAEFIK_ENABLED\"\nONEAPP_VNF_HAPROXY_LB0_PORT = \"$ONEAPP_VNF_HAPROXY_LB0_PORT\"\nONEAPP_VNF_HAPROXY_LB1_PORT = \"$ONEAPP_VNF_HAPROXY_LB1_PORT\"\nONEAPP_VNF_HAPROXY_LB2_IP = \"<ETH0_EP0>\"\nONEAPP_VNF_HAPROXY_LB2_PORT = \"$ONEAPP_VNF_HAPROXY_LB2_PORT\"\nONEAPP_VNF_HAPROXY_LB3_IP = \"<ETH0_EP0>\"\nONEAPP_VNF_HAPROXY_LB3_PORT = \"$ONEAPP_VNF_HAPROXY_LB3_PORT\"\nONEAPP_VNF_DNS_ENABLED = \"$ONEAPP_VNF_DNS_ENABLED\"\n",
       "cooldown": 120,
       "elasticity_policies": [],
       "scheduled_policies": [],
@@ -317,7 +317,7 @@ The above command adds the template contents for the VMs in the OneKE service. T
         "vnf"
       ],
       "cardinality": 0,
-      "vm_template_contents": "VMGROUP=[VMGROUP_NAME=\"Service OneKE 1.31\",ROLE=\"storage\"]\nNIC = [\n  NAME = \"NIC0\",\n  NETWORK_ID = \"$Private\" ]\nFALLBACK_GW = \"${vnf.TEMPLATE.CONTEXT.ETH1_IP}\"\nFALLBACK_DNS = \"${vnf.TEMPLATE.CONTEXT.ETH1_IP}\"\nONEAPP_VROUTER_ETH0_VIP0 = \"$ONEAPP_VROUTER_ETH0_VIP0\"\nONEAPP_VROUTER_ETH1_VIP0 = \"$ONEAPP_VROUTER_ETH1_VIP0\"\nONEAPP_RKE2_SUPERVISOR_EP = \"$ONEAPP_RKE2_SUPERVISOR_EP\"\nONEAPP_K8S_CONTROL_PLANE_EP = \"$ONEAPP_K8S_CONTROL_PLANE_EP\"\nONEAPP_K8S_HTTP_PROXY = \"$ONEAPP_K8S_HTTP_PROXY\"\nONEAPP_K8S_HTTPS_PROXY = \"$ONEAPP_K8S_HTTPS_PROXY\"\nONEAPP_K8S_NO_PROXY = \"$ONEAPP_K8S_NO_PROXY\"\nONEAPP_K8S_MULTUS_ENABLED = \"$ONEAPP_K8S_MULTUS_ENABLED\"\nONEAPP_K8S_CNI_PLUGIN = \"$ONEAPP_K8S_CNI_PLUGIN\"\nONEAPP_K8S_LONGHORN_ENABLED = \"$ONEAPP_K8S_LONGHORN_ENABLED\"\nONEAPP_STORAGE_DEVICE = \"$ONEAPP_STORAGE_DEVICE\"\nONEAPP_STORAGE_FILESYSTEM = \"$ONEAPP_STORAGE_FILESYSTEM\"\nONEAPP_VNF_HAPROXY_LB0_PORT = \"$ONEAPP_VNF_HAPROXY_LB0_PORT\"\nONEAPP_VNF_HAPROXY_LB1_PORT = \"$ONEAPP_VNF_HAPROXY_LB1_PORT\"\nONEAPP_VNF_DNS_ENABLED = \"$ONEAPP_VNF_DNS_ENABLED\"\n",
+      "vm_template_contents": "VMGROUP=[VMGROUP_NAME=\"Service OneKE 1.31\",ROLE=\"storage\"]\nNIC = [\n  NAME = \"NIC0\",\n  NETWORK_ID = \"$Private\" ]\nFALLBACK_GW = \"${vnf.TEMPLATE.CONTEXT.ETH1_IP}\"\nFALLBACK_DNS = \"${vnf.TEMPLATE.CONTEXT.ETH1_IP}\"\nONEAPP_VROUTER_ETH0_VIP0 = \"$ONEAPP_VROUTER_ETH0_VIP0\"\nONEAPP_VROUTER_ETH1_VIP0 = \"$ONEAPP_VROUTER_ETH1_VIP0\"\nONEAPP_RKE2_SUPERVISOR_EP = \"$ONEAPP_RKE2_SUPERVISOR_EP\"\nONEAPP_K8S_CONTROL_PLANE_EP = \"$ONEAPP_K8S_CONTROL_PLANE_EP\"\nONEAPP_K8S_CLUSTER_CIDR = \"$ONEAPP_K8S_CLUSTER_CIDR\"\nONEAPP_K8S_SERVICE_CIDR = \"$ONEAPP_K8S_SERVICE_CIDR\"\nONEAPP_K8S_HTTP_PROXY = \"$ONEAPP_K8S_HTTP_PROXY\"\nONEAPP_K8S_HTTPS_PROXY = \"$ONEAPP_K8S_HTTPS_PROXY\"\nONEAPP_K8S_NO_PROXY = \"$ONEAPP_K8S_NO_PROXY\"\nONEAPP_RKE2_CLOUD_CONTROLLER_ENABLED = \"$ONEAPP_RKE2_CLOUD_CONTROLLER_ENABLED\"\nONEAPP_K8S_MULTUS_ENABLED = \"$ONEAPP_K8S_MULTUS_ENABLED\"\nONEAPP_K8S_CNI_PLUGIN = \"$ONEAPP_K8S_CNI_PLUGIN\"\nONEAPP_K8S_LONGHORN_ENABLED = \"$ONEAPP_K8S_LONGHORN_ENABLED\"\nONEAPP_STORAGE_DEVICE = \"$ONEAPP_STORAGE_DEVICE\"\nONEAPP_STORAGE_FILESYSTEM = \"$ONEAPP_STORAGE_FILESYSTEM\"\nONEAPP_VNF_HAPROXY_LB0_PORT = \"$ONEAPP_VNF_HAPROXY_LB0_PORT\"\nONEAPP_VNF_HAPROXY_LB1_PORT = \"$ONEAPP_VNF_HAPROXY_LB1_PORT\"\nONEAPP_VNF_DNS_ENABLED = \"$ONEAPP_VNF_DNS_ENABLED\"\n",
       "cooldown": 120,
       "elasticity_policies": [],
       "scheduled_policies": [],
@@ -336,10 +336,10 @@ The above command adds the template contents for the VMs in the OneKE service. T
     "ONEAPP_K8S_EXTRA_SANS": "O|text|ApiServer extra certificate SANs||localhost,127.0.0.1,ep0.eth0.vr,${vnf.TEMPLATE.CONTEXT.ETH0_IP}",
     "ONEAPP_K8S_CLUSTER_CIDR": "O|text|Cluster subnet CIDR||10.42.0.0/16",
     "ONEAPP_K8S_SERVICE_CIDR": "O|text|Service subnet CIDR||10.43.0.0/16",
-    "ONEAPP_RKE2_CLOUD_CONTROLLER_ENABLED": "O|boolean|Enables default RKE2 cloud controller||YES",
     "ONEAPP_K8S_HTTP_PROXY": "O|text|Defines HTTP Proxy for cluster traffic (default none)||",
     "ONEAPP_K8S_HTTPS_PROXY": "O|text|Defines HTTPS Proxy for cluster traffic (default none)||",
     "ONEAPP_K8S_NO_PROXY": "O|text|Defines non-proxied exceptions for cluster traffic (only effective if http proxy is enabled)||",
+    "ONEAPP_RKE2_CLOUD_CONTROLLER_ENABLED": "O|boolean|Enables default RKE2 cloud controller||YES",
     "ONEAPP_K8S_MULTUS_ENABLED": "O|boolean|Enable Multus||NO",
     "ONEAPP_K8S_MULTUS_CONFIG": "O|text64|Multus custom config (default none)||",
     "ONEAPP_K8S_CNI_PLUGIN": "O|list|CNI plugin supported by RKE2|canal,calico,cilium|cilium",
@@ -546,22 +546,22 @@ resource "opennebula_service" "oneke" {
       ONEAPP_K8S_CONTROL_PLANE_EP = "ep0.eth0.vr:6443"
       ONEAPP_K8S_EXTRA_SANS       = "localhost,127.0.0.1,ep0.eth0.vr,$${vnf.TEMPLATE.CONTEXT.ETH0_IP}"
 
-      ONEAPP_K8S_CLUSTER_CIDR     = ""
-      ONEAPP_K8S_SERVICE_CIDR     = ""
-
-      ONEAPP_RKE2_CLOUD_CONTROLLER_ENABLED = "YES"
+      ONEAPP_K8S_CLUSTER_CIDR = ""
+      ONEAPP_K8S_SERVICE_CIDR = ""
 
       ONEAPP_K8S_HTTP_PROXY  = ""
       ONEAPP_K8S_HTTPS_PROXY = ""
       ONEAPP_K8S_NO_PROXY    = ""
 
+      ONEAPP_RKE2_CLOUD_CONTROLLER_ENABLED = "YES"
+
       ONEAPP_K8S_MULTUS_ENABLED = "NO"
       ONEAPP_K8S_MULTUS_CONFIG  = ""
 
-      ONEAPP_K8S_CNI_PLUGIN        = "cilium"
-      ONEAPP_K8S_CNI_CONFIG        = ""
+      ONEAPP_K8S_CNI_PLUGIN         = "cilium"
+      ONEAPP_K8S_CNI_CONFIG         = ""
       ONEAPP_K8S_CILIUM_BGP_ENABLED = "YES"
-      ONEAPP_K8S_CILIUM_RANGE      = ""
+      ONEAPP_K8S_CILIUM_RANGE       = ""
 
       ONEAPP_K8S_METALLB_ENABLED = "NO"
       ONEAPP_K8S_METALLB_CLASS   = ""
@@ -615,10 +615,10 @@ When instantiating OneKE's OneFlow Service Template, you can further customize t
 | `ONEAPP_K8S_EXTRA_SANS`           | `localhost`,<br/>`127.0.0.1`,<br/>`ep0.eth0.vr`,<br/>`${vnf.TEMPLATE.CONTEXT.ETH0_IP}` | master        | ApiServer extra certificate SANs                 | `localhost,127.0.0.1,cluster.local`   |
 | `ONEAPP_K8S_CLUSTER_CIDR`         | `10.42.0.0/16`                    | !vnf          | Cluster subnet CIDR                              | `10.51.0.0/16`         |
 | `ONEAPP_K8S_SERVICE_CIDR`         | `10.43.0.0/16`                    | !vnf          | Service subnet CIDR                              | `10.61.0.0/16`         |
+| `ONEAPP_K8S_HTTP_PROXY`           |                                   | !vnf          | HTTP Proxy for cluster traffic                   | `http://your-proxy.example.com:8888` |
+| `ONEAPP_K8S_HTTPS_PROXY`          |                                   | !vnf          | HTTPS Proxy for cluster traffic                  | `https://your-proxy.example.com:4443` |
+| `ONEAPP_K8S_NO_PROXY`             |                                   | !vnf          | Non-proxied exceptions for cluster traffic (only effective if HTTP proxy is enabled).<br/> Remember to add the [cluster IP services CIDR block](https://docs.rke2.io/reference/server_config#networking) in case of accesing them from your workloads. | `localhost,127.0.0.0/8,10.43.0.0/16`|
 | `ONEAPP_RKE2_CLOUD_CONTROLLER_ENABLED`| `YES`                         | !vnf          | Enables default RKE2 cloud controller (`YES`,`NO`) | |
-| `ONEAPP_K8S_HTTP_PROXY`           |                                   | !vnf          | Defines HTTP Proxy for cluster traffic           | `http://your-proxy.example.com:8888` |
-| `ONEAPP_K8S_HTTPS_PROXY`          |                                   | !vnf          | Defines HTTPS Proxy for cluster traffic          | `https://your-proxy.example.com:4443` |
-| `ONEAPP_K8S_NO_PROXY`             | `localhost`,<br/>`127.0.0.0/8`,<br/> the RKE2 Supervisor endpoint and<br/> the Control Plane endpoint| !vnf | Defines non-proxied exceptions for cluster traffic (only effective if HTTP proxy is enabled).<br/> Remember to add the [cluster IP services CIDR block](https://docs.rke2.io/reference/server_config#networking) in case of accesing them from your workloads. | `localhost,127.0.0.0/8,10.0.0.0/8,cluster.local,10.43.0.0/16` |
 | `ONEAPP_K8S_MULTUS_ENABLED`       | `NO`                              | all           | Enable Multus (`YES`,`NO`)                                   | |
 | `ONEAPP_K8S_MULTUS_CONFIG`        |                                   | master        | Multus custom config (YAML Manifest encoded in base64) | [manifest](https://github.com/OpenNebula/one-apps/blob/1d70e8ca2a06131d0031fb06563cb18583903cb4/appliances/OneKE/multus.rb#L16-L26) (should be encoded in base64) |
 | `ONEAPP_K8S_CNI_PLUGIN`           | `cilium`                          | all           | CNI plugin (`canal`, `calico` or `cilium`)             | |
