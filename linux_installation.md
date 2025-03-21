@@ -28,10 +28,24 @@ dpkg -i one-context_*deb || apt-get install -fy
 ```
 
 ### OpenSUSE 15
+
+```bash
+zypper addrepo https://download.opensuse.org/repositories/Cloud:Tools/openSUSE_Leap_15.6/Cloud:Tools.repo
+zypper refresh
+```
+
+#### SUSE Enterprise Linux 15
+
+The contextualization package requires some dependencies that might not be available on the default repositories. We have confirmed this to be the case with the [SUSE Enterprise](https://www.suse.com/products/server/) image `SLES15-SP6-Minimal-VM.x86_64-kvm-and-xen-QU3.qcow2`. The `growpart` package is missing, which is a dependency of the `one-context` package.
+
+To solve this we have to enable a new repository
+
 ```bash
 wget https://github.com/OpenNebula/one-apps/releases/download/v6.10.0-3/one-context-6.10.0-3.suse.noarch.rpm
 zypper --no-gpg-checks install -y one-context-[0-9]*suse*rpm
 ```
+
+Then [install normally](linux_installation#opensuse-15). If other dependencies are missing, you might need to enable other repositories as well.
 
 ### ALT Linux p9, p10
 ```bash
