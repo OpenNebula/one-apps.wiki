@@ -1,6 +1,8 @@
 # Overview
 
-[Ray](https://www.ray.io/) is an open-source framework for distributed computing and machine learning workloads. This appliance is tailored to leverage Ray’s **Serve** library, enabling efficient deployment of inference APIs. It provides a streamlined solution for building and serving end-to-end AI applications, utilizing pre-trained models from the [Hugging Face Transformers](https://huggingface.co/docs/transformers/index) library.
+[Ray](https://www.ray.io/) is an open-source framework for distributed computing and machine learning workloads. This appliance is tailored to leverage Ray’s **Serve** library, enabling efficient deployment of inference APIs. Additionally the appliance includes the [vLLM](https://docs.vllm.ai/en/latest/) library for fast inference and serving.
+
+The appliance provides a streamlined solution for building and serving end-to-end AI applications, utilizing pre-trained models from the [Hugging Face Transformers](https://huggingface.co/docs/transformers/index) library.
 
 ## Download
 
@@ -14,11 +16,12 @@ To ensure optimal performance, it is recommended to provision a virtual machine 
 
 # Release Notes
 
-Detailed release notes for each version are available on the [OpenNebula release page](https://github.com/OpenNebula/one-apps/releases), providing comprehensive insights into version-specific updates. The Ray appliance is based on **Ubuntu 22.04 LTS (x86-64)**.
+Detailed release notes for each version are available on the [OpenNebula release page](https://github.com/OpenNebula/one-apps/releases), providing comprehensive insights into version-specific updates. The Ray appliance is based on **Ubuntu 24.04 LTS (x86-64)**.
 
 | **Component** | **Version**                  |
 |---------------|------------------------------|
-| **Ray**       | 2.40.0                       |
+| **Ray**       | 2.44.1                       |
+| **vllm**      | 0.8.5                        |
 
 ---
 
