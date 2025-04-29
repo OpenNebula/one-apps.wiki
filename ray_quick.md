@@ -20,11 +20,17 @@ The Ray appliance includes a built-in chat application that can be easily deploy
       DISK_ID="1",
       ETH0_DNS="172.20.0.1",
       ...
+      ONEAPP_RAY_AI_FRAMEWORK="RAY",
+      ONEAPP_RAY_API_OPENAI="NO",
       ONEAPP_RAY_API_PORT="8000",
+      ONEAPP_RAY_API_WEB="YES",
       ONEAPP_RAY_CHATBOT_CPUS="4",
-      ONEAPP_RAY_MODEL_ID="Qwen/Qwen2.5-1.5B-Instruct",
+      ONEAPP_RAY_MAX_NEW_TOKENS="1024",
+      ONEAPP_RAY_MODEL_ID="meta-llama/Llama-3.2-3B-Instruct",
+      ONEAPP_RAY_MODEL_PROMPT="You are a helpful assisstant. Answer the question.",
+      ONEAPP_RAY_MODEL_QUANTIZATION="0",
       ONEAPP_RAY_MODEL_TEMPERATURE="0.1",
-      ONEAPP_RAY_MODEL_TOKEN="hf_rbmflxx*************",
+      ONEAPP_RAY_MODEL_TOKEN="hf_eDJEEeq*****************",
       ...
     ]
     ```
