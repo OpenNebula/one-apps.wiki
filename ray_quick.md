@@ -41,7 +41,7 @@ The Ray appliance includes a built-in chat application that can be easily deploy
      * **Access the VM** via SSH:
      ```bash
      $ onevm ssh 71
-     Warning: Permanently added '172.20.0.3' (ED25519) to the list of known hosts.
+     Warning: Permanently added '172.20.0.5' (ED25519) to the list of known hosts.
      Welcome to Ubuntu 22.04.5 LTS (GNU/Linux 5.15.0-127-generic x86_64)
 
      * Documentation:  https://help.ubuntu.com
@@ -52,7 +52,7 @@ The Ray appliance includes a built-in chat application that can be easily deploy
 
      System load:  0.16               Processes:             130
      Usage of /:   10.5% of 96.73GB   Users logged in:       0
-     Memory usage: 89%                IPv4 address for eth0: 172.20.0.3
+     Memory usage: 89%                IPv4 address for eth0: 172.20.0.5
      Swap usage:   0%
 
      Expanded Security Maintenance for Applications is not enabled.
@@ -72,7 +72,8 @@ The Ray appliance includes a built-in chat application that can be easily deploy
 
       * **Verify the Ray Cluster Status**:
       ```bash
-      root@chatbot-71:~# ray status
+      root@chatbot-71:~#. ./ray_env/bin/activate
+      (ray_env) root@chatbot-71:~# ray status
       ======== Autoscaler status: 2025-01-02 12:01:36.792794 ========
       Node status
       ---------------------------------------------------------------
@@ -95,7 +96,7 @@ The Ray appliance includes a built-in chat application that can be easily deploy
 
       * **Confirm the Application Deployment**:  
       ```bash
-      root@chatbot-71:~# serve status
+      (ray_env) root@chatbot-71:~# serve status
       proxies:
         4980ccc4dd76317acd4a9bab9f72a2507387f3bb10902bebc91de186: HEALTHY
       applications:
@@ -117,12 +118,12 @@ The Ray appliance includes a built-in chat application that can be easily deploy
   If `one-gate` is enabled in your OpenNebula installation, the inference endpoint URL should be added to the VM information. Alternatively, you can use the VM's IP address and port `8000`:
 
   ```bash
-  $ onevm show 71 | grep RAY.*URL
-  ONEAPP_RAY_CHATBOT_URL="http://172.20.0.3:8000/chat"
+  $ onevm show 71 | grep RAY.*CHATBOT
+  ONEAPP_RAY_CHATBOT_API="http://172.20.0.5:8000/chat"
+  ONEAPP_RAY_CHATBOT_WEB="http://172.20.0.5:5000"
   ```
 
-   A [simple client.py](https://github.com/OpenNebula/one-apps/blob/master/appliances/Ray/client.py) script is available for testing the 
-   default application included in the appliance:
+   A [simple client.py](https://github.com/OpenNebula/one-apps/blob/master/appliances/Ray/client/client.py) script is available for testing the default application included in the appliance:
 
    ```bash
    $ python3 ./client.py http://172.20.0.3:8000/chat
@@ -132,3 +133,9 @@ The Ray appliance includes a built-in chat application that can be easily deploy
    You: What is Cloud Computing?
    Server: Cloud computing refers to the delivery of computing services over the internet, such as storage, servers, databases
    ```
+
+  Alternatively you can use a web browser to use the built-in web interface, just point it to the ``ONEAPP_RAY_CHATBOT_WEB`` URL, in this example ``http://172.20.0.5:5000``
+
+[[/images/ray_web.png | Web inference interface]]
+
+
