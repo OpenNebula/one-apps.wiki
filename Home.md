@@ -74,5 +74,9 @@ The OneApps project gives you the possibility of easily building your own custom
   * [Overview & Release Notes](ray_intro)
   * [Quick Start](ray_quick)
   * [Features and usage](ray_feature)
+* NVIDIA Dynamo
+  * [Overview & Release Notes](dyn_intro)
+  * [Quick Start](dyn_quick)
+  * [Features and usage](dyn_feature)
 * Development
   * [Virtual Router](vr_devel)
