@@ -76,7 +76,7 @@ Some configurations may require downloading proprietary drivers and configuring 
 
 After deployment, the application should utilize the GPU resources, as verified using `nvidia-smi`:
 
-```bash
+```
 root@ray-app-28245:~# nvidia-smi
 Tue Dec 31 15:28:25 2024
 +---------------------------------------------------------------------------------------+
