@@ -62,5 +62,9 @@
   * [Overview & Release Notes](ray_intro)
   * [Quick Start](ray_quick)
   * [Features and usage](ray_feature)
+* NVIDIA Dynamo AI
+  * [Overview & Release Notes](dyn_intro)
+  * [Quick Start](dyn_quick)
+  * [Features and usage](dyn_feature)
 * Development
   * [Virtual Router](vr_devel)
