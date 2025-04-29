@@ -31,7 +31,7 @@ This page presents a brief high-level outline. For complete information on insta
 Install the requisites (as root):
 
 ```
-apt install ruby rpm make cloud-utils qemu-utils guestfs-tools
+apt install ruby rpm make cloud-utils qemu-utils guestfs-tools wixl
 gem install fpm
 ```
 
