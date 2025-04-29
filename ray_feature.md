@@ -1,34 +1,45 @@
 # Features and Usage
 
-The Ray appliance comes pre-installed with the [Ray framework](https://docs.ray.io/) and its [Ray Serve](https://docs.ray.io/en/latest/serve/index.html) library, enabling the deployment inference APIs. This appliance simplifies the deployment of model-serving applications and integrates seamlessly with models available on Hugging Face (a Hugging Face account and token may be required for certain models).
+The appliance includes two model serving tools:
+
+* [Ray](https://docs.ray.io/) and its [Ray Serve](https://docs.ray.io/en/latest/serve/index.html) library, which enable scalable deployment of inference APIs across distributed systems.
+
+* [vLLM](https://github.com/vllm-project/vllm), a high-performance, open-source inference engine optimized for serving large language models with low latency and high throughput.
+
+This appliance streamlines the deployment of model-serving applications and integrates seamlessly with models available on Hugging Face (note: a Hugging Face account and token may be required for access to some models). It includes a default application to serve the selected model, along with a web-based client for interactive inference.
 
 ## Contextualization
 
 The appliance's behavior and configuration are controlled by contextualization parameters specified in the VM template's [Context Section](https://docs.opennebula.io/stable/management_and_operations/references/template.html#template-context). Below are the primary configurable aspects:
 
-### Ray Application
+### Inference Deployment Framework
 
-A simple model-serving application is included with the Ray appliance for testing purposes. See the [config.rb file](https://github.com/OpenNebula/one-apps/blob/master/appliances/Ray/config.rb#L46) for details. The application deployment can be controlled using the following parameters:
+You can select Ray or VLLM to deploy the inference application and model.
 
-| Parameter                         | Default    | Description                                                                     |
-| --------------------------------- | ---------- | ------------------------------------------------------------------------------- |
-| `ONEAPP_RAY_APPLICATION_URL`      | -          | URL to download the Python application.                                         |
-| `ONEAPP_RAY_APPLICATION_FILE64`   | -          | Python application to be deployed in the Ray framework (base64 encoded).        |
+| Parameter                          | Default                                         | Description                                                                                   |
+|------------------------------------|-------------------------------------------------|-----------------------------------------------------------------------------------------------|
+| `ONEAPP_RAY_AI_FRAMEWORK`          | `RAY`                                           | Select the framework to serve the LLM model (`RAY` or `VLLM`).                               |
 
-### API Endpoint
+### Inference API
 
-| Parameter                         | Default    | Description                                                                     |
-| --------------------------------- | ---------- | ------------------------------------------------------------------------------- |
-| `ONEAPP_RAY_API_PORT`             | 8000       | Port number for the API endpoint.                                               |
-| `ONEAPP_RAY_API_ROUTE`            | "/chat"    | Route path for the REST API exposed by the Ray application.                     |
+The model will be exposed through an API that can be consumed by your application, you can control it with the following parameters. You can also deploy a web application to interact with the model.
 
-### Application Model
+| Parameter                          | Default                                         | Description                                                                                   |
+|------------------------------------|-------------------------------------------------|-----------------------------------------------------------------------------------------------|
+| `ONEAPP_RAY_API_OPENAI`            | `NO`                                            | Expose the LLM model through an OpenAI-compatible API.                                       |
+| `ONEAPP_RAY_API_PORT`              | `8000`                                          | Port number for the API endpoint.                                                            |
+| `ONEAPP_RAY_API_WEB`               | `YES`                                           | Deploy a web application to interact with the model.                                         
 
-| Parameter                         | Default                           | Description                                                                     |
-| --------------------------------- | --------------------------------- | ------------------------------------------------------------------------------- |
-| `ONEAPP_RAY_MODEL_ID`             | meta-llama/Llama-3.2-1B-Instruct | Specifies the AI model(s) used for inference.                                   |
-| `ONEAPP_RAY_MODEL_TEMPERATURE`    | 0.1                               | Controls the randomness of generated text by adjusting the temperature setting. |
-| `ONEAPP_RAY_MODEL_TOKEN`          | -                                 | Provides the authentication token required to access the specified AI model.    |
+### Inference Model
+
+| Parameter                          | Default                                         | Description                                                                                   |
+|------------------------------------|-------------------------------------------------|-----------------------------------------------------------------------------------------------|
+| `ONEAPP_RAY_MAX_NEW_TOKENS`        | `1024`                                          | Maximum number of tokens (input + output) allowed per inference request.                     |
+| `ONEAPP_RAY_MODEL_ID`              | `meta-llama/Llama-3.2-3B-Instruct`              | Determines the LLM model to use for inference.                                               |
+| `ONEAPP_RAY_MODEL_PROMPT`          | `You are a helpful assistant. Answer the question.` | Starting directive for model responses (ignored when using OpenAI API).                  |
+| `ONEAPP_RAY_MODEL_QUANTIZATION`    | `0`                                             | Reduce memory usage and improve inference speed by compressing LLM weights (`0`, `4`, `8`).  |
+| `ONEAPP_RAY_MODEL_TEMPERATURE`     | `0.1`                                           | Temperature for model outputs, controlling randomness (ignored when using OpenAI API).       |
+| `ONEAPP_RAY_MODEL_TOKEN`           | `-`         | Hugging Face token to access the specified LLM model.                                        |
 
 ### Configuration Files
 
@@ -37,6 +48,22 @@ To achieve full control over the application setup, you can provide a configurat
 | Parameter                         | Default    | Description                                                                     |
 | --------------------------------- | ---------- | ------------------------------------------------------------------------------- |
 | `ONEAPP_RAY_CONFIG_FILE64`        | -          | Base64-encoded configuration file for the Serve application.                    |
+
+## Using the Appliance from the CLI
+
+Ray and vLLM are installed in a virtual environment, you will need to activate it before using the ``ray`` or ``vllm`` applications:
+
+```
+root@RayLLM:~# . ./ray_env/bin/activate
+
+(ray_env) root@RayLLM:~# serve status
+proxies:
+  bc4415f9642389391dc17ef2364a8a4b4c3dee46bde15b3bc9f0cc35: HEALTHY
+applications:
+  app1:
+    status: RUNNING
+...
+```
 
 ## Using GPUs
 
