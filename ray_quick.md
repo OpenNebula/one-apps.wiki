@@ -134,7 +134,7 @@ The Ray appliance includes a built-in chat application that can be easily deploy
    Server: Cloud computing refers to the delivery of computing services over the internet, such as storage, servers, databases
    ```
 
-  Alternatively you can use a web browser to use the built-in web interface, just point it to the ``ONEAPP_RAY_CHATBOT_WEB`` URL, in this example ``http://172.20.0.5:5000``
+  Alternatively you can use a web browser to access the built-in web interface, just point it to the ``ONEAPP_RAY_CHATBOT_WEB`` URL, in this example ``http://172.20.0.5:5000``
 
 [[/images/ray_web.png | Web inference interface]]
 
