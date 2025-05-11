@@ -1,10 +1,8 @@
 # Features and Usage
 
-The appliance includes two model serving tools:
+The appliance deploys the selected LLM using Ray for distributing and optimizing computing but it includes two different frameworks to run the LLMs:
 
-* [Ray](https://docs.ray.io/) and its [Ray Serve](https://docs.ray.io/en/latest/serve/index.html) library, which enable scalable deployment of inference APIs across distributed systems.
-
-* [vLLM](https://github.com/vllm-project/vllm), a high-performance, open-source inference engine optimized for serving large language models with low latency and high throughput.
+* [Hugging Face - Transformers](https://huggingface.co/docs/transformers/index) Hugging Face’s Transformers library is one of the most widely adopted frameworks for deploying large language models, offering extensive compatibility and customization options for downloaded models.
 
 This appliance streamlines the deployment of model-serving applications and integrates seamlessly with models available on Hugging Face (note: a Hugging Face account and token may be required for access to some models). It includes a default application to serve the selected model, along with a web-based client for interactive inference.
 
