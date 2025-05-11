@@ -12,7 +12,7 @@ The latest version of the Ray appliance is available for download from the OpenN
 
 ## Requirements
 
-To ensure optimal performance, it is recommended to provision a virtual machine with at least **8 GB of main memory**.
+The minimum requirements depends on the selected LLM and its size. We are working on a hardware recommendation for each available model but to ensure optimal performance of at least the smallest model, it is recommended to provision a virtual machine with **8 GB of main RAM memory** and having a GPU with at least **14 GB of vRAM**.
 
 # Release Notes
 
