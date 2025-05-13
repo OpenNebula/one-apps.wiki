@@ -66,7 +66,12 @@ applications:
 
 ## Using GPUs
 
-The appliance is designed to utilize all available CPU and GPU resources in the VM by default. However, GPU drivers are not pre-installed. To use GPUs, the appropriate drivers must be installed. GPUs can be added to the VM using:
+The appliance is designed to utilize all available CPU and GPU resources in the VM by default. However, GPU drivers are not pre-installed. To use GPUs, the appropriate drivers must be installed. You can install them during the appliance build process using the `NVIDIA_DRIVER_PATH` environment variable when executing the Ray appliance build Makefile recipe. This variable could contain an URL or a local path with the drivers package, e.g.:
+```
+sudo NVIDIA_DRIVER_PATH=/path/to/drivers make packer-service_Ray
+```
+
+GPUs can be added to the VM using:
 
 - **PCI Passthrough**
 - **SR-IOV vGPUs**
