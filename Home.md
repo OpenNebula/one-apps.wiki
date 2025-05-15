@@ -78,5 +78,9 @@ The OneApps project gives you the possibility of easily building your own custom
   * [Overview & Release Notes](dyn_intro)
   * [Quick Start](dyn_quick)
   * [Features and usage](dyn_feature)
+* Rancher CAPI
+  * [Overview & Release Notes](capi_intro)
+  * [Quick Start](capi_quick)
+  * [Features and usage](capi_feature)
 * Development
   * [Virtual Router](vr_devel)
