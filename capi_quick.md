@@ -87,11 +87,66 @@ Once the kubeconfig has been obtained, the Rancher import command can be execute
 ```shell
 $ curl --insecure -sfL https://<import-yaml>  | kubectl apply --kubeconfig one-kubeconfig -f -
 ```
-
-## Operate the workload cluster
-
 Once the cluster has been imported, it becomes fully accessible from the Rancher UI, where it is displayed alongside the K3s cluster. From the interface, it is possible to perform tasks such as installing Helm charts, executing kubectl commands, and even upgrading the Kubernetes version of the cluster.
 
 ![Screenshot from 2025-05-15 13-45-13](https://github.com/user-attachments/assets/ba27b43a-62fa-4a6b-af51-80438a6d96b0)
+
+## Operate the workload cluster
+
+The following sections provide guidance on managing the workload cluster through the Rancher UI. Topics covered include installing Longhorn, creating a Persistent Volume Claim (PVC) with Longhorn, deploying an NGINX instance that utilizes the previously created volume, and adding a worker node to the cluster. These procedures demonstrate essential operations for day-to-day Kubernetes cluster management within Rancher.
+
+Longhorn can be installed from the Apps section of the workload cluster, which provides access to a marketplace of available Helm charts. Once the installation is complete, a new Longhorn tab will appear in the cluster’s side menu. This tab allows direct access to the Longhorn UI, enabling full management of the storage system from within Rancher.
+
+1. **Create a PVC:** The Persistent Volume Claim (PVC) is created using the Rancher UI. Navigate to the Storage section of the target cluster, then go to Persistent Volume Claims and click Create.
+
+![Screenshot from 2025-05-15 14-03-07](https://github.com/user-attachments/assets/9ee97e17-8293-452a-a7d7-d7e8649c4da0)
+
+2. **Create a Nginx Deployment:** To demonstrate that resources can also be defined directly using YAML, this step uses the Import YAML option (accessible via the arrow icon in the upper-right corner of the Rancher UI). The following YAML definition is imported directly to create a simple NGINX deployment that mounts the previously created PVC.
+
+```shell
+---
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: nginx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: http
+        image: nginx:alpine
+        imagePullPolicy: IfNotPresent
+        ports:
+        - name: http
+          containerPort: 80
+        volumeMounts:
+        - mountPath: "/persistent/"
+          name: nginx
+      volumes:
+      - name: nginx
+        persistentVolumeClaim:
+          claimName: nginx
+```
+
+3. **Create a LoadBalancer Service:** A LoadBalancer-type Service can also be defined in the same way to expose the recently deployed NGINX application externally. Once created, the external IP assigned to the service can be viewed directly from the Rancher UI.
+
+![Screenshot from 2025-05-15 15-07-16](https://github.com/user-attachments/assets/9995143d-3b48-4339-b5f3-d09103259e2a)
+
+
+Regarding the addition of worker nodes to the cluster, this can be done by updating the CAPI Machine deployments in the Cluster Management section under the CAPI tab, setting the desired replica count. Once specified, the cluster will be updated accordingly. It is worth noting that, in addition to defining and updating the cluster, it can also be deleted from the CAPI Clusters tab.
+
+## Upgrade the workload cluster
+
+Finally, the cluster is upgraded to the latest available version, v1.32.4, by navigating to the Cluster Management section. From the three-dot menu of the workload cluster, select Edit Config. In the Basics section, choose the desired version for the update.
+
+![Screenshot from 2025-05-15 15-22-04](https://github.com/user-attachments/assets/d95ac3ae-4ddd-4ab9-b12e-ba3cccddd906)
+
 
 
