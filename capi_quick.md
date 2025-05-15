@@ -28,7 +28,7 @@ Once logged in, the interface will reflect the successful deployment by displayi
 If you prefer to monitor the process manually, you can access the VM using `onevm ssh <vmid>` and run `kubectl get pods -A` to observe the bootstrapping progress.
 
 > [!NOTE]
-> Please note that the complete configuration process can take between 6 to 8 minutes with the default resources.
+> Please note that the complete configuration process can take between 6 and 8 minutes with the default resources.
 
 ## Deploy an OpenNebula RKE2 cluster
 To deploy an OpenNebula RKE2 cluster, several approaches are available. One option is to manually declare the workload cluster using the Import YAML functionality within the Cluster Management interface.
