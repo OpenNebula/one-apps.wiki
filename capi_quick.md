@@ -25,7 +25,7 @@ After instantiating the CAPI appliance with the default configuration—without 
 
 Once logged in, the interface will reflect the successful deployment by displaying the K3s management cluster as active and OpenNebula listed as a recognized infrastructure provider. This last point can be verified in the Cluster Management section under CAPI and Providers, where a list of installed providers is shown. 
 
-If you prefer to monitor the process manually, you can access the VM using `onevm ssh <vmid>` and run `kubectl get pods -A` to observe the bootstrapping progress.
+If you prefer to monitor the process manually, you can access the VM using `onevm ssh <vmid>` and run `kubectl get pods -A` to observe the bootstrapping progress. Occasionally, a bug related to the installation of Turtles — specifically with the helm-install-rancher-turtles pod — may cause the installation to hang. In such cases, it is recommended to restart the process.
 
 > [!NOTE]
 > Please note that the complete configuration process can take between 6 and 8 minutes with the default resources.
