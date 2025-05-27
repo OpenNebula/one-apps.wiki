@@ -32,7 +32,7 @@ The model will be exposed through an API that can be consumed by your applicatio
 | Parameter                          | Default                                   | Description                                                                                  |
 |------------------------------------|-------------------------------------------|----------------------------------------------------------------------------------------------|
 | `ONEAPP_DYNAMO_MODEL_ID`           | `Qwen/Qwen2.5-1.5B-Instruct`              | Determines the LLM model to use for inference.                                               |
-| `ONEAPP_RAY_MODEL_TOKEN`           | `-`                                       | Hugging Face token to access the specified LLM model.                                        |
+| `ONEAPP_DYNAMO_MODEL_TOKEN`           | `-`                                       | Hugging Face token to access the specified LLM model.                                        |
 
 
 ## Using the Appliance from the CLI
