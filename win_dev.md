@@ -1,12 +1,17 @@
 ## Build Your Own Package
 
+The build process is performed on a Linux host.
+
 ### Requirements
 
-* **Linux host**
-* latest [msitools](https://wiki.gnome.org/msitools)
-* binary [nssm.exe](https://nssm.cc/) (provided in the distribution)
-* binary [rhsrvany.exe](https://github.com/rwmjones/rhsrvany) (optional)
+Packages
+* `msitools`
 * `mkisofs`
+* `wixl`
+
+Binaries
+* [nssm.exe](https://nssm.cc/) (provided in the distribution)
+* [rhsrvany.exe](https://github.com/rwmjones/rhsrvany) (optional)
 
 The NSSM service manager is the preferred tool for managing services on Windows. It handles long-running services better and more cleanly (for example, SrvAny/RHSrvAny fail to terminate their child processes on stop). NSSM is in the public domain and the binary is provided in this repo. There are 32-bit and 64-bit versions available; currently the 32-bit version is used, since it covers a broader range of systems.
 
@@ -16,7 +21,7 @@ On RHEL (CentOS) and Fedora systems, the required binary [rhsrvany.exe](https://
 
 ### Steps
 
-The script `generate.sh` builds the MSI package. It's a wrapper around the `wixl` command from `msitools`. It reads `package.wxs`, a package
+The script `generate.sh` builds the MSI package. It's a wrapper around the `wixl` command. It reads `package.wxs`, a package
 definition in the WiX XML format. Package name or version can be overridden by the environment variables `NAME` and `VERSION`. For example:
 
 ```

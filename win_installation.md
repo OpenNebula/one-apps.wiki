@@ -3,13 +3,13 @@
 Download the MSI package into `C:\`:
 
 ```
-https://github.com/OpenNebula/one-apps/releases/download/v6.8.1/one-context-6.8.1.msi
+https://github.com/OpenNebula/one-apps/releases/download/v7.0.0/one-context-6.8.1.msi
 ```
 
 Or execute this command in PowerShell:
 
 ```
-(New-Object Net.WebClient).DownloadFile("https://github.com/OpenNebula/one-apps/releases/download/v6.8.1/one-context-6.8.1.msi", "C:\one-context-6.8.1.msi")
+(New-Object Net.WebClient).DownloadFile("https://github.com/OpenNebula/one-apps/releases/download/v7.0.0/one-context-7.0.0.msi", "C:\one-context-7.0.0.msi")
 ```
 
 The Windows Guest VMs require the OpenSSH server to run. To install the server:
@@ -61,7 +61,7 @@ Windows images can be created using the `make` command. For example, to create a
 ```shell
 sudo make windows10Home
 ```
-By default, the administrator account used throughout the build process remains active after the setup is complete. If you wish to disable the administrator account, you can use the `disable_administrator` variable, which is defined in the `variables.pkr.hcl` file.
+By default, the **Administrator** account used throughout the build process is disabled after the setup is complete. If you wish to enable the **Administrator** account, you can use the `disable_administrator` variable, which is defined in the `variables.pkr.hcl` file. If you can't log into your VM after the setup completes, you can define a new user, password and SSH access with the [context features](win_feature#user-credentials).
 
 You can monitor the entire build process in real time by connecting to a VNC session. During the build, Packer will provide an IP:PORT address in the logs. Use this address to connect to the VNC server and observe the Windows installation progress as it happens.
 
