@@ -3,13 +3,13 @@
 Download the MSI package into `C:\`:
 
 ```
-https://github.com/OpenNebula/one-apps/releases/download/v7.0.0/one-context-6.8.1.msi
+https://github.com/OpenNebula/one-apps/releases/download/v7.0.0/one-context-7.0.0-0.msi
 ```
 
 Or execute this command in PowerShell:
 
 ```
-(New-Object Net.WebClient).DownloadFile("https://github.com/OpenNebula/one-apps/releases/download/v7.0.0/one-context-7.0.0.msi", "C:\one-context-7.0.0.msi")
+(New-Object Net.WebClient).DownloadFile("https://github.com/OpenNebula/one-apps/releases/download/v7.0.0/one-context-7.0.0-0.msi", "C:\one-context-7.0.0.msi")
 ```
 
 The Windows Guest VMs require the OpenSSH server to run. To install the server:
