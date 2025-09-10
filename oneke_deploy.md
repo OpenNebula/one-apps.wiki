@@ -51,14 +51,14 @@ Private Network    │         │              │           │             �
 
 ### Downloading and Deploying
 
-1. Download the `Service OneKE 1.31` (or the *airgapped* version, `Service OneKE 1.31 Airgapped`) from the OpenNebula Marketplace:
+1. Download the `Service OneKE 1.33` (or the *airgapped* version, `Service OneKE 1.33 Airgapped`) from the OpenNebula Marketplace:
 
    ```
-   onemarketapp export 'Service OneKE 1.31' 'Service OneKE 1.31' --datastore 1
+   onemarketapp export 'Service OneKE 1.33' 'Service OneKE 1.33' --datastore 1
    ```
    Output should be similar to the following:
    ```shell
-   $ onemarketapp export 'Service OneKE 1.31' 'Service OneKE 1.31' --datastore 1
+   $ onemarketapp export 'Service OneKE 1.33' 'Service OneKE 1.33' --datastore 1
    IMAGE
        ID: 202
        ID: 203
@@ -90,7 +90,7 @@ Private Network    │         │              │           │             �
            {"Public": {"id": "0"}},
            {"Private": {"id": "1"}}
        ],
-       "custom_attrs_values": {
+       "user_inputs_values": {
            "ONEAPP_VROUTER_ETH0_VIP0": "3.27.6.5",
            "ONEAPP_VROUTER_ETH1_VIP0": "10.0.0.1",
 
@@ -120,8 +120,8 @@ Private Network    │         │              │           │             �
            "ONEAPP_K8S_METALLB_RANGE": "",
 
            "ONEAPP_K8S_LONGHORN_ENABLED": "YES",
-           "ONEAPP_STORAGE_DEVICE": "/dev/vdb",
-           "ONEAPP_STORAGE_FILESYSTEM": "xfs",
+           "ONEAPP_K8S_STORAGE_DEVICE": "/dev/vdb",
+           "ONEAPP_K8S_STORAGE_FILESYSTEM": "xfs",
 
            "ONEAPP_K8S_TRAEFIK_ENABLED": "YES",
            "ONEAPP_VNF_HAPROXY_INTERFACES": "eth0",
@@ -141,7 +141,7 @@ Private Network    │         │              │           │             �
        }
    }
    EOF
-   $ oneflow-template instantiate 'Service OneKE 1.31' /tmp/OneKE-instantiate
+   $ oneflow-template instantiate 'Service OneKE 1.33' /tmp/OneKE-instantiate
    ID: 105
    ```
 
@@ -150,7 +150,7 @@ Private Network    │         │              │           │             �
    ```shell
    $ oneflow list
      ID USER     GROUP    NAME                           STARTTIME STAT
-    105 oneadmin oneadmin Service OneKE 1.31        02/15 09:46:56 RUNNING
+    105 oneadmin oneadmin Service OneKE 1.33        02/15 09:46:56 RUNNING
    ```
 
 4. Scale Flow roles (if required):
@@ -394,7 +394,7 @@ terraform {
   required_providers {
     opennebula = {
       source = "OpenNebula/opennebula"
-      version = ">= 1.4.0"
+      version = ">= 1.5.0"
     }
   }
 }
@@ -419,7 +419,7 @@ variable "one_host" {
 data "http" "appliances" {
   url = "https://marketplace.opennebula.io/appliance"
   request_headers = {
-    User-Agent = "OpenNebula 6.8.0"
+    User-Agent = "OpenNebula 7.0.0"
     Accept     = "application/json"
   }
 }
@@ -429,7 +429,7 @@ locals {
     for a in jsondecode(data.http.appliances.response_body).appliances : a.name => a
   }
 
-  name = "Service OneKE 1.31"
+  name = "Service OneKE 1.33"
 
   service = local.appliances[local.name]
 
@@ -538,7 +538,7 @@ resource "opennebula_service" "oneke" {
       { Public = { id = "0" } },
       { Private = { id = "1" } },
     ]
-    custom_attrs_values = {
+    user_inputs_values = {
       ONEAPP_VROUTER_ETH0_VIP0 = ""
       ONEAPP_VROUTER_ETH1_VIP0 = ""
 
@@ -568,9 +568,9 @@ resource "opennebula_service" "oneke" {
       ONEAPP_K8S_METALLB_CONFIG  = ""
       ONEAPP_K8S_METALLB_RANGE   = ""
 
-      ONEAPP_K8S_LONGHORN_ENABLED = "YES"
-      ONEAPP_STORAGE_DEVICE       = "/dev/vdb"
-      ONEAPP_STORAGE_FILESYSTEM   = "xfs"
+      ONEAPP_K8S_LONGHORN_ENABLED   = "YES"
+      ONEAPP_K8S_STORAGE_DEVICE     = "/dev/vdb"
+      ONEAPP_K8S_STORAGE_FILESYSTEM = "xfs"
 
       ONEAPP_K8S_TRAEFIK_ENABLED      = "YES"
       ONEAPP_VNF_HAPROXY_INTERFACES   = "eth0"
@@ -630,8 +630,8 @@ When instantiating OneKE's OneFlow Service Template, you can further customize t
 | `ONEAPP_K8S_METALLB_RANGE`        |                                   | master        | MetalLB IP range                                 | `192.168.150.50-192.168.150.80` |
 | `ONEAPP_K8S_METALLB_CONFIG`       |                                   | master        | MetalLB custom config (YAML Manifest encoded in base64) | [manifest](https://github.com/OpenNebula/one-apps/blob/1d70e8ca2a06131d0031fb06563cb18583903cb4/appliances/OneKE/metallb.rb#L22-L37) (should be encoded in base64)|
 | `ONEAPP_K8S_LONGHORN_ENABLED`     | `NO`                              | all           | Enable Longhorn (`YES`,`NO`)                     | |
-| `ONEAPP_STORAGE_DEVICE`           | `/dev/vdb`                        | storage       | Dedicated storage device for Longhorn            | |
-| `ONEAPP_STORAGE_FILESYSTEM`       | `xfs`                             | storage       | Filesystem type to init dedicated storage device | |
+| `ONEAPP_K8S_STORAGE_DEVICE`       | `/dev/vdb`                        | storage       | Dedicated storage device for Longhorn            | |
+| `ONEAPP_K8S_STORAGE_FILESYSTEM`   | `xfs`                             | storage       | Filesystem type to init dedicated storage device | |
 | `ONEAPP_K8S_TRAEFIK_ENABLED`      | `NO`                              | master,worker | Enable Traefik (`YES`,`NO`)                      | |
 | `ONEAPP_VNF_HAPROXY_INTERFACES`   | `eth0`                            | vnf           | Interfaces to run HAProxy on                     | |
 | `ONEAPP_VNF_HAPROXY_REFRESH_RATE` | `30`                              | vnf           | HAProxy / OneGate refresh rate (in seconds)      | |

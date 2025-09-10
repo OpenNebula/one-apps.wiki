@@ -4,6 +4,9 @@
 
 In this section we will focus on quickly deploying OneKE using CLI commands. If you wish to install OneKE using the Sunstone web UI, please refer to the [Running Kubernetes Clusters](https://docs.opennebula.io/stable/quick_start/usage_basics/running_kubernetes_clusters.html) guide, which provides step-by-step instructions including screenshots.
 
+> [!WARNING]
+> Please use OpenNebula 7 with OneKE 1.33.
+
 ## OneKE Network Diagram
 
 > [!NOTE]
@@ -45,10 +48,10 @@ Private Network              │                   │
 
 ## Downloading and Deploying OneKE
 
-1. Download the `Service OneKE 1.31` from the OpenNebula Marketplace:
+1. Download the `Service OneKE 1.33` from the OpenNebula Marketplace:
 
    ```shell
-   $ onemarketapp export 'Service OneKE 1.31' 'Service OneKE 1.31' --datastore 1
+   $ onemarketapp export 'Service OneKE 1.33' 'Service OneKE 1.33' --datastore 1
    IMAGE
        ID: 202
        ID: 203
@@ -65,7 +68,7 @@ Private Network              │                   │
 > IDs are automatically assigned and their actual values will depend on the state of the OpenNebula cluster at hand.
 
 > [!IMPORTANT]
-> You can also use **Service OneKE 1.31 Airgapped**, the airgapped version that includes all the Docker images required for initial deployment, without the Internet connection.
+> You can also use **Service OneKE 1.33 Airgapped**, the airgapped version that includes all the Docker images required for initial deployment, without the Internet connection.
 
 2. (*Optional*.) Adjust Flow and VM templates to your needs. (You may want to increase `CPU` and `MEMORY` for workers, add `HOT_RESIZE=[...]` or set up anti-affined VM groups, etc...)
 
@@ -89,7 +92,7 @@ Private Network              │                   │
            {"Public": {"id": "0"}},
            {"Private": {"id": "1"}}
        ],
-       "custom_attrs_values": {
+       "user_inputs_values": {
            "ONEAPP_VROUTER_ETH0_VIP0": "",
            "ONEAPP_VROUTER_ETH1_VIP0": "",
 
@@ -119,8 +122,8 @@ Private Network              │                   │
            "ONEAPP_K8S_METALLB_RANGE": "",
 
            "ONEAPP_K8S_LONGHORN_ENABLED": "YES",
-           "ONEAPP_STORAGE_DEVICE": "/dev/vdb",
-           "ONEAPP_STORAGE_FILESYSTEM": "xfs",
+           "ONEAPP_K8S_STORAGE_DEVICE": "/dev/vdb",
+           "ONEAPP_K8S_STORAGE_FILESYSTEM": "xfs",
 
            "ONEAPP_K8S_TRAEFIK_ENABLED": "YES",
            "ONEAPP_VNF_HAPROXY_INTERFACES": "eth0",
@@ -145,7 +148,7 @@ Private Network              │                   │
 4. Instantiate the Flow service.
 
    ```shell
-   $ oneflow-template instantiate 'Service OneKE 1.31' /tmp/OneKE-instantiate
+   $ oneflow-template instantiate 'Service OneKE 1.33' /tmp/OneKE-instantiate
    ID: 1
    ```
 
@@ -154,7 +157,7 @@ Private Network              │                   │
    ```shell
    $ oneflow list
      ID USER     GROUP    NAME                           STARTTIME STAT
-      1 oneadmin oneadmin Service OneKE 1.31        12/30 16:15:23 RUNNING
+      1 oneadmin oneadmin Service OneKE 1.33        12/30 16:15:23 RUNNING
    ```
    All VMs also display the `RUNNING` state:
 
