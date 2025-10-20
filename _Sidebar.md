@@ -66,6 +66,10 @@
   * [Overview & Release Notes](dyn_intro)
   * [Quick Start](dyn_quick)
   * [Features and usage](dyn_feature)
+* vLLM AI
+  * [Overview & Release Notes](vllm_intro)
+  * [Quick Start](vllm_quick)
+  * [Features and usage](vllm_feature)
 * NVIDIA Fabric Manager
   * [Overview & Release Notes](fabric_intro)
   * [Quick Start](fabric_quick)
