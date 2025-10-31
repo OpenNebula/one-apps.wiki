@@ -78,6 +78,10 @@ The OneApps project gives you the possibility of easily building your own custom
   * [Overview & Release Notes](dyn_intro)
   * [Quick Start](dyn_quick)
   * [Features and usage](dyn_feature)
+* NVIDIA Fabric Manager
+  * [Overview & Release Notes](fabric_intro)
+  * [Quick Start](fabric_quick)
+  * [Features and usage](fabric_feature)
 * Rancher CAPI
   * [Overview & Release Notes](capi_intro)
   * [Quick Start](capi_quick)
