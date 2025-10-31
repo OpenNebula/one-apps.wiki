@@ -5,7 +5,7 @@ This guide outlines the essential steps for deploying the **Fabric Manager Servi
 1.  **Download the Template**
     Retrieve the appliance template from the OpenNebula marketplace:
     ```bash
-    $ onemarketapp export 'Service Fabric Manager' NVSwitch_FM --datastore default
+    $ onemarketapp export 'Service Fabric Manager' service_FabricManager_ --datastore default
     ```
     > ⚠️ **VM/Template Name requirement:** Ensure that the VMs instantiated for this service begin with the name "service_FabricManager_*". Otherwise, the monitoring probes may fail and not correctly report the status of the NVSwitch partitions.
 
