@@ -50,11 +50,11 @@ This guide outlines the essential steps for deploying the **Fabric Manager Servi
     
     # 2. The Fabric Manager service is running
     $ systemctl status nvidia-fabricmanager
-    ```
+
     # 3. List NVSwitch available partitions
     $ nv-partitioner -o 0 
     ```
-    If both checks are successful, the appliance is ready for partitioning management.
+    If checks are successful, the appliance is ready for partitioning management.
 
 
 ---
