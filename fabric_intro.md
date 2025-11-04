@@ -51,4 +51,4 @@ The appliance is based on a stable Linux distribution.
 
 ---
 
-Next: [Quick Start](fm_quick_start)
+Next: [Quick Start](fabric_quick)
