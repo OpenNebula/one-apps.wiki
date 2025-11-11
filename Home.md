@@ -70,14 +70,6 @@ The OneApps project gives you the possibility of easily building your own custom
   * [Overview & Release Notes](minio_intro)
   * [Quick Start](minio_quick)
   * [Features and usage](minio_feature)
-* Ray AI framework
-  * [Overview & Release Notes](ray_intro)
-  * [Quick Start](ray_quick)
-  * [Features and usage](ray_feature)
-* NVIDIA Dynamo AI
-  * [Overview & Release Notes](dyn_intro)
-  * [Quick Start](dyn_quick)
-  * [Features and usage](dyn_feature)
 * vLLM AI
   * [Overview & Release Notes](vllm_intro)
   * [Quick Start](vllm_quick)

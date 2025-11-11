@@ -58,14 +58,6 @@
   * [Quick Start](minio_quick)
   * [Features and usage](minio_feature)
   * [Multi-Node](minio_multinode)
-* Ray AI
-  * [Overview & Release Notes](ray_intro)
-  * [Quick Start](ray_quick)
-  * [Features and usage](ray_feature)
-* NVIDIA Dynamo AI
-  * [Overview & Release Notes](dyn_intro)
-  * [Quick Start](dyn_quick)
-  * [Features and usage](dyn_feature)
 * vLLM AI
   * [Overview & Release Notes](vllm_intro)
   * [Quick Start](vllm_quick)
