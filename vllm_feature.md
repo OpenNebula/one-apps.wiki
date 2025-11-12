@@ -23,7 +23,7 @@ The model will be exposed through an API that can be consumed by your applicatio
 |------------------------------------|-------------------------------------------------|-----------------------------------------------------------------------------------------------|
 | `ONEAPP_VLLM_MODEL_ID`              | `Qwen/Qwen2.5-1.5B-Instruct`              | Determines the LLM model to use for inference.                                                |
 | `ONEAPP_VLLM_MODEL_MAX_LENGTH`        | `1024`                                          | Maximum number of tokens (input + output) allowed per inference request.                      |
-| `ONEAPP_RAY_MODEL_QUANTIZATION`    | `0`                                             | Reduce memory usage and improve inference speed by compressing LLM weights (`0`, `4`).  |
+| `ONEAPP_VLLM_MODEL_QUANTIZATION`    | `0`                                             | Reduce memory usage and improve inference speed by compressing LLM weights (`0`, `4`).  |
 | `ONEAPP_VLLM_ENFORCE_EAGER`     | `NO`                                           | Whether to always use eager-mode PyTorch in vllm.       |
 | `ONEAPP_VLLM_SLEEP_MODE`     | `NO`                                           | Whether to enable sleep mode when GPU is used.       |
 | `ONEAPP_VLLM_GPU_MEMORY_UTILIZATION`     | `0.9`                                           | Fraction of GPU memory to use (from 0.1 to 1.0).       |
@@ -76,5 +76,5 @@ Tue Dec 31 15:28:25 2024
 |  GPU   GI   CI        PID   Type   Process name                            GPU Memory |
 |        ID   ID                                                             Usage      |
 |=======================================================================================|
-|    0   N/A  N/A      2286      C   ray::ServeReplica:app1:ChatBot             6257MiB |
+|    0   N/A  N/A      2286      C   vllm::ServeReplica:app1:ChatBot             6257MiB |
 +---------------------------------------------------------------------------------------+
