@@ -2,11 +2,11 @@
 
 The vLLM appliance includes a built-in chat application that can be easily deployed using a pre-trained model. This guide shows how to deploy and serve this application:
 
-1. **Download the Appliance** Retrieve the Ray appliance from the OpenNebula marketplace using the following command:
+1. **Download the Appliance** Retrieve the vLLM appliance from the OpenNebula marketplace using the following command:
    ```bash
    $ onemarketapp export 'vLLM' vLLM --datastore default
    ```
-2. **(Optional) Configure the Ray VM Template**
+2. **(Optional) Configure the vLLM VM Template**
    Depending on your specific application requirements, you may need to modify the VM template to adjust resources such as `vCPU` or `MEMORY`, or to add GPU cards for enhanced model serving capabilities.
 
 3. **Instantiate the Template**
@@ -95,7 +95,7 @@ The vLLM appliance includes a built-in chat application that can be easily deplo
   If `one-gate` is enabled in your OpenNebula installation, the inference endpoint URL should be added to the VM information. Alternatively, you can use the VM's IP address and port `8000`:
 
   ```bash
-  $ onevm show 71 | grep RAY.*CHATBOT
+  $ onevm show 71 | grep VLLM.*CHATBOT
   ONEAPP_VLLM_CHATBOT_API="http://172.20.0.5:8000/chat"
   ONEAPP_VLLM_CHATBOT_WEB="http://172.20.0.5:5000"
   ```
