@@ -4,7 +4,7 @@ The vLLM appliance includes a built-in chat application that can be easily deplo
 
 1. **Download the Appliance** Retrieve the vLLM appliance from the OpenNebula marketplace using the following command:
    ```bash
-   $ onemarketapp export 'vLLM' vLLM --datastore default
+   $ onemarketapp export 'service_Vllm' service_Vllm --datastore default
    ```
 2. **(Optional) Configure the vLLM VM Template**
    Depending on your specific application requirements, you may need to modify the VM template to adjust resources such as `vCPU` or `MEMORY`, or to add GPU cards for enhanced model serving capabilities.
