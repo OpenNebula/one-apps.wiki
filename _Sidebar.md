@@ -62,6 +62,10 @@
   * [Overview & Release Notes](vllm_intro)
   * [Quick Start](vllm_quick)
   * [Features and usage](vllm_feature)
+* Slurm
+  * [Overview & Release Notes](slurm_intro)
+  * [Quick Start](slurm_quick)
+  * [Features and usage](slurm_feature)
 * NVIDIA Fabric Manager
   * [Overview & Release Notes](fabric_intro)
   * [Quick Start](fabric_quick)
