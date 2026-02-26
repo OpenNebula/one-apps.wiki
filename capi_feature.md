@@ -11,11 +11,11 @@ The contextualization parameters ([CONTEXT section](https://docs.opennebula.io/7
 
 | Parameter                            |  Default         | Description                                                |
 |--------------------------------------|------------------|------------------------------------------------------------|
-| ``ONEAPP_CAPI_K3S_VERSION``          | ``v1.31.7+k3s1`` | Kubernetes version for the K3s cluster where Rancher is deployed. |
-| ``ONEAPP_CAPI_CERT_MANAGER_VERSION`` | ``v1.17.2``      | Cert Manager Chart Version.                                |
-| ``ONEAPP_CAPI_RANCHER_VERSION``      | ``2.11.1``       | Rancher Chart Version.                                     |
-| ``ONEAPP_CAPI_TURTLES_VERSION``      | ``0.19.0``       | Turtles Chart Version.                                     |
-| ``ONEAPP_CAPI_CAPONE_VERSION``       | ``v0.1.5``       | Capone Version.                                            |
+| ``ONEAPP_CAPI_K3S_VERSION``          | ``v1.31.4+k3s1`` | Kubernetes version for the K3s cluster where Rancher is deployed. |
+| ``ONEAPP_CAPI_CERT_MANAGER_VERSION`` | ``v1.16.3``      | Cert Manager Chart Version.                                |
+| ``ONEAPP_CAPI_RANCHER_VERSION``      | ``2.12.1``       | Rancher Chart Version.                                     |
+| ``ONEAPP_CAPI_TURTLES_VERSION``      | ``0.24.2``       | Turtles Chart Version.                                     |
+| ``ONEAPP_CAPI_CAPONE_VERSION``       | ``v0.1.7``       | Capone Version.                                            |
 | ``ONEAPP_CAPI_RANCHER_HOSTNAME``     |                  | Rancher Hostname.                                          |
 | ``ONEAPP_CAPI_RANCHER_PASSWORD``     | ``capi1234``     | Rancher admin Password.                                    |
 
