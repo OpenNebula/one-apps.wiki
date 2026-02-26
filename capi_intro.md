@@ -24,11 +24,11 @@ Details for each release are available on the [release page](https://github.com/
 
 | **Component**     | **Version**     |
 | ----------------- | --------------- |
-| **K3s**           | v1.31.7+k3s1    |
-| **Rancher**       | 2.11.1          |
-| **Turtles**       | 0.19.0          |
-| **CAPONE**        | v0.1.5          |
-| **Cert-manager**  | v1.17.2         |
+| **K3s**           | v1.31.4+k3s1    |
+| **Rancher**       | 2.12.1          |
+| **Turtles**       | 0.24.2          |
+| **CAPONE**        | v0.1.7          |
+| **Cert-manager**  | v1.16.3         |
 
 
 
