@@ -70,6 +70,10 @@
   * [Overview & Release Notes](fabric_intro)
   * [Quick Start](fabric_quick)
   * [Features and usage](fabric_feature)
+* NVIDIA NIM Service
+  * [Overview & Release Notes](nim_intro)
+  * [Quick Start](nim_quick)
+  * [Features and usage](nim_feature)
 * Rancher CAPI
   * [Overview & Release Notes](capi_intro)
   * [Quick Start](capi_quick)
