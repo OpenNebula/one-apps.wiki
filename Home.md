@@ -82,7 +82,7 @@ The OneApps project gives you the possibility of easily building your own custom
   * [Overview & Release Notes](fabric_intro)
   * [Quick Start](fabric_quick)
   * [Features and usage](fabric_feature)
-* NVIDIA Service NIM
+* NVIDIA NIM Service
   * [Overview & Release Notes](nim_intro)
   * [Quick Start](nim_quick)
   * [Features and usage](nim_feature)
