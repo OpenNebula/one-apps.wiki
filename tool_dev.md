@@ -158,3 +158,16 @@ You can also modify this VM Template and use OpenNebula's [User Inputs](https://
 ### Troubleshooting
 
 You can check if your appliance performed the operations you expected by [inspecting the logs](apps_intro#reports-and-logs) corresponding to each of stages you used in your development.
+
+## Creating a New Docker based Appliance
+
+If your appliance simply runs an existing Docker image, you can generate a complete OneApps appliance from a short `.env` description of the container instead of writing the service scripts by hand. The generator emits the `appliance.sh` (with the `service_install`/`service_configure`/`service_bootstrap` lifecycle), the Packer scripts, the marketplace metadata and the tests; the built guest installs Docker, pulls the image, and runs it as a container on first boot.
+
+The tooling and the full walkthrough live in the [Community Marketplace](https://github.com/OpenNebula/marketplace-community) repository:
+
+- [Docker appliance tutorial (README)](https://github.com/OpenNebula/marketplace-community/blob/master/docs/README.md): start here.
+- [Automatic guide](https://github.com/OpenNebula/marketplace-community/blob/master/docs/AUTOMATIC_APPLIANCE_GUIDE.md): generate an appliance from a Docker image with `generate-docker-appliance.sh` (or the interactive `appliance-wizard.sh`).
+- [Manual guide](https://github.com/OpenNebula/marketplace-community/blob/master/docs/MANUAL_APPLIANCE_GUIDE.md): build the same Docker based appliance step by step.
+- Example specs: [`docs/automatic-appliance-tutorial/examples`](https://github.com/OpenNebula/marketplace-community/tree/master/docs/automatic-appliance-tutorial/examples) (nginx, nodered, postgres, redis).
+
+Currently the single-container case is covered; multi-container (docker-compose) is not yet supported.
