@@ -1,81 +1,126 @@
 # Features and Usage
 
-The main purpose of the Slurm Appliance set (Controller and Worker) is to provide a rapidly deployable, self-configuring cluster environment. The Slurm Controller acts as the central orchestrator, managing resources and job queues, while Slurm Workers are compute nodes that dynamically join the cluster to execute workloads.
+The Slurm appliance set provides a rapidly deployable, self-configuring cluster environment. The Slurm Controller manages resources and job queues, while Slurm Workers dynamically join the cluster to execute workloads.
 
 ## Automatic Cluster Configuration
 
-A standout feature of this appliance is its Configless Slurm architecture.
+The appliances use Slurm configless mode:
 
-- **Centralized Config**: The slurm.conf configuration file resides only on the Controller node.
+- **Centralized configuration**: The Controller owns the Slurm configuration.
+- **Automatic worker configuration**: Workers start `slurmd` with `--conf-server slurm-one-controller:6817` and retrieve configuration from the Controller.
+- **Dynamic nodes**: Workers register with `-Z` and report their current CPU and memory resources automatically.
+- **GPU resources**: Workers detect available NVIDIA GPUs with `nvidia-smi` and advertise them as Slurm GRES resources.
 
-- **Auto-Propagation**: When Worker nodes boot up, they pull the configuration directly from the Controller.
+The default controller configuration includes:
 
-- **Zero-Copy**: Users do not need to manually copy configuration files to worker nodes or rebuild images when configuration changes.
+- `ClusterName=one`
+- `SlurmctldHost=slurm-one-controller`
+- `AuthType=auth/munge`
+- `SlurmctldParameters=enable_configless`
+- `SelectType=select/cons_tres`
+- `GresTypes=gpu`
+- `PartitionName=all Nodes=ALL Default=yes`
 
-**OneGate Integration & Munge Key Exchange**
+Workers resolve `slurm-one-controller` through a local `/etc/hosts` entry that maps the Controller IP discovered from OneGate.
 
-To ensure secure communication, the cluster relies on a shared Munge Key.
+## OneGate Integration and Munge Key Exchange
 
-- **Exposure**: The Controller generates this key and exposes it via OneGate.
+The cluster uses Munge for Slurm authentication. The Controller generates the Munge key, verifies the local Munge service, and publishes the base64-encoded key to OneGate as `SLURM_MUNGE_KEY`.
 
-- **Manual Transfer**: While the key is exposed automatically, it must be manually provided to the Workers during instantiation.
+Workers receive the Munge key through OneGate. They discover the Controller role, wait for `READY=YES`, read the Controller network address and `SLURM_MUNGE_KEY`, install the key locally, and verify Munge before starting `slurmd`.
 
-- **Encryption**: Currently, Munge is the only supported method for authentication and encryption within the cluster.
+The Marketplace OneFlow service uses `ready_status_gate`. OneFlow does not deploy Worker VMs until the Controller has published `READY=YES`. The Controller appliance publishes that attribute when configuration succeeds, and the imported Controller and Worker templates include `REPORT_READY=YES` so one-context can also report readiness after bootstrap.
 
-**Cluster Management Commands**
+## Worker Lifecycle Handling
 
-The primary tool for monitoring the status of the cluster and verifying that workers have successfully joined is `scontrol`.
+Each Worker publishes its Slurm node name to OneGate as `SLURM_NODENAME`. This gives the Controller a reliable mapping between OneFlow Worker VMs and Slurm dynamic nodes.
 
-Access the management tool by SSHing into the Slurm Controller VM:
+Workers also install a best-effort shutdown hook. During graceful shutdown, the hook marks the node down and attempts to delete it from the Controller.
 
-```bash
-$ onevm ssh <SlurmController_ID>
+The Controller runs a periodic reconciler through `oneslurm-reconcile.timer`. It compares live Worker VMs from OneGate with registered Slurm nodes and only treats a node as stale when all of the following are true:
+
+- The node is registered in Slurm.
+- No matching live Worker publishes that `SLURM_NODENAME` through OneGate.
+- The Slurm node state matches `DOWN` or `NOT_RESPONDING`.
+
+For those stale nodes:
+
+- Nodes with no running jobs are deleted.
+- Nodes with running jobs are drained with reason `removed from OneFlow service`.
+
+If OneGate service data is unavailable or no live `SLURM_NODENAME` values can be resolved, the reconciler exits without changing Slurm state.
+
+## Service Inputs and User Identity
+
+The OneFlow service template exposes a mandatory `Service` network input and Slurm-specific user inputs for LDAP identity. Select the `Service` network when instantiating the service; OneFlow attaches it to the Controller and Worker roles. CPU, memory, disk size, and GPU PCI devices are VM template settings and should be reviewed on the imported Controller and Worker VM templates before instantiating the service when you need non-default sizing or GPUs. 
+
+The Controller is the authority for LDAP-related cluster metadata. Workers consume the LDAP settings published by the Controller through OneGate (`LDAP_URL`, `LDAP_DOMAIN`, `LDAP_ADMIN_USER`, `LDAP_BIND_USER`, and `LDAP_BIND_PASSWORD` when set).
+
+The Controller supports three identity modes:
+
+- **Disabled**: `LDAP_URL` is cleared from OneGate and `sssd` is stopped.
+- **Local LDAP**: Set `ONEAPP_LDAP_ENABLE=YES` to configure local OpenLDAP on the Controller and SSSD clients on the Controller and Workers.
+- **External LDAP**: Set `ONEAPP_LDAP_URL` and `ONEAPP_LDAP_DOMAIN` to configure the Controller and Workers as SSSD clients of an external LDAP service.
+
+Service input parameters include:
+
+| Parameter | Service default | Description |
+| --------- | ------- | ----------- |
+| `ONEAPP_LDAP_ENABLE` | `NO` | Enables local OpenLDAP on the Controller when set to `YES`. |
+| `ONEAPP_LDAP_DOMAIN` | `slurm.local` | LDAP domain or base DN. |
+| `ONEAPP_LDAP_ADMIN_USER` | empty (`admin` in the appliance if unset) | LDAP admin user name or DN. When the service input is left empty, the Controller appliance defaults to `admin`. |
+| `ONEAPP_LDAP_ADMIN_PASSWORD` |  | Enables simple bind for the LDAP admin account when set. |
+| `ONEAPP_LDAP_URL` |  | External LDAP URL used when local LDAP is disabled. |
+| `ONEAPP_LDAP_BIND_USER` |  | Optional LDAP bind user name or DN. |
+| `ONEAPP_LDAP_BIND_PASSWORD` |  | Optional LDAP bind password. |
+
+## GPU Support
+
+The Slurm Worker image ships with NVIDIA driver packages. The Marketplace Worker VM template does not automatically select a GPU. To run GPU jobs, attach a GPU PCI device or GPU PCI profile to the Worker VM template before instantiating or scaling the service. For an NVIDIA H100 PCIe device, a generic PCI request can look like:
+
+```text
+PCI = [
+  VENDOR = "10de",
+  DEVICE = "2331",
+  CLASS  = "0302" ]
 ```
 
-Once connected to the Controller, use the following command to list all registered worker nodes and their states:
+For other NVIDIA GPUs, use the device ID or PCI profile exposed by the OpenNebula host. The Worker detects the GPU with `nvidia-smi` and starts `slurmd` with `Gres=gpu:<count>`.
+
+Validate GPU scheduling from the Controller with:
 
 ```bash
-$ scontrol show nodes
+srun -N1 -n1 --gres=gpu:1 nvidia-smi -L
 ```
 
-## Key Management Usage
+## Cluster Management Commands
 
-Because the Munge key is critical for cluster security, it requires a manual transfer step during deployment.
+Access the Slurm Controller VM.
 
-## Limitations & Operating Mode
+```bash
+onevm ssh <controller_id>
+```
 
-Please be aware of the current operational constraints of this appliance:
+Then  use standard Slurm commands to inspect the cluster. For example:
 
-1. **Stateless Mode (No SlurmDB)**: The appliance does not currently include the Slurm Database Daemon (slurmdbd). It operates in stateless mode, meaning job accounting, history, and usage statistics are not persisted.
+```bash
+scontrol show nodes
+```
 
-2. **Encryption Support**: The cluster supports Munge exclusively. Other authentication or encryption mechanisms are not currently configured.
+```bash
+sinfo
+```
 
-## OpenNebula Deployment Flow
+For OneGate discovery, a Controller or Worker VM should also be able to return the service document:
 
-The Slurm cluster deployment follows a specific three-step flow:
+```bash
+onegate service show
+```
 
-1. **Controller Initialization (Service Setup)**
+If `onegate service show` returns `Service <id> not found`, verify that OneGate can reach the active OneFlow endpoint. The `:oneflow_server:` setting in `/etc/one/onegate-server.conf` must match the running OneFlow server.
 
-    - Deploy the **Slurm Controller** appliance.
+## Limitations and Operating Mode
 
-    - Wait for the "All set and ready to serve" confirmation via SSH.
-
-    - The Controller automatically generates the credentials and pushes them to OneGate.
-
-2. **Worker Instantiation (Compute Scaling)**
-
-    - Retrieve the Munge Key from the Controller using the OpenNebula CLI.
-
-    - Instantiate **Slurm Worker** appliances.
-
-    - **Crucial Step**: Manually input the **Controller IP** and paste the **Munge Key** into the context variables.
-
-    - There is no limit to the number of workers; you can instantiate as many as required by your workload.
-
-3. **Cluster Convergence (Auto-Join)**
-
-    - As Worker VMs boot, they automatically fetch the configuration from the Controller (**Configless mode**).
-
-    - After a few minutes, the Workers will automatically register themselves with the Controller.
-
-    - The cluster is now ready to accept job submissions.
+- The appliance does not include `slurmdbd`; job accounting, history, and usage statistics are not persisted through SlurmDB.
+- Munge is the only configured Slurm authentication mechanism.
+- Workers depend on OneGate service discovery, a working OneGate-to-OneFlow configuration, the selected `Service` network, and network access to the Controller on TCP port `6817`.

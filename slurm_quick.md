@@ -1,49 +1,130 @@
 # Quick Start
 
-This guide provides the minimum steps to have a running Slurm cluster (Controller and Workers) with an arbitrary number of workers. 
+This guide provides the minimum CLI steps to deploy a Slurm cluster with one Controller and an arbitrary number of Workers.
 
-First, we need to make sure that the OpenNebula cloud has a running [OneGate](https://docs.opennebula.io/7.0/product/operation_references/opennebula_services_configuration/onegate/) server. This is a hard requirements for the Slurm Controller node to be able to share the cluster Munge key. This server must be reachable by the Slurm Controller VM, either via IP visibility or using [OpenNebula transparent proxies](https://docs.opennebula.io/7.0/product/virtual_machines_operation/virtual_machines_networking/tproxy/).
+Before deploying the service, make sure that [OneGate](https://docs.opennebula.io/7.2/product/operation_references/opennebula_services_configuration/onegate/) and OneFlow are running in the OpenNebula cloud. OneGate is required because the Controller publishes the cluster coordination data used by Workers, including controller readiness, the Munge key, and optional LDAP metadata. The OneGate endpoint must be reachable by both Controller and Worker VMs, either directly or through [OpenNebula transparent proxies](https://docs.opennebula.io/7.2/product/virtual_machines_operation/virtual_machines_networking/tproxy/).
 
-Steps to deploy the Slurm Controller:
+OneGate must also be configured to reach the active OneFlow API endpoint. From a running service VM, `onegate service show` must return the OneFlow service document. If it returns `Service <id> not found`, check the `:oneflow_server:` setting in `/etc/one/onegate-server.conf`.
 
-1. Download the Slurm Controller appliance from the OpenNebula Marketplace. This will download the VM template and VM disk image.
+The Marketplace service enables `ready_status_gate`. OneFlow keeps the Worker role pending until the Controller publishes `READY=YES` through OneGate. The Controller appliance sets that attribute when configuration succeeds, and the imported Controller and Worker templates include `REPORT_READY=YES` so one-context can also report readiness after a successful appliance bootstrap.
+
+Workers must also be able to reach the Controller on TCP port `6817`, which is used by `slurmctld` and configless Slurm.
+
+## Deploy the Slurm Service
+
+1. Download the `Service OneSlurm` appliance from the OpenNebula Marketplace. This imports the service definition, VM templates, and disk images needed for the Controller and Worker roles:
+
+   ```shell
+   $ onemarketapp export 'Service OneSlurm' 'Service OneSlurm' --datastore default
+   IMAGE
+       ID: 34
+       ID: 35
+   VMTEMPLATE
+       ID: 62
+       ID: 63
+   SERVICE_TEMPLATE
+       ID: 64
    ```
-   $ onemarketapp export 'Service SlurmController' SlurmController --datastore default
-   ```
-2. Adjust the new SlurmController VM template as desired (i.e. CPU, memory, disk size, vNet attachment). The ammount of CPU and memory required will depend on the load of the Slurm cluster (ammount of worker nodes and ammount of jobs received).
 
-3. Instantiate the SlurmController VM template via the FireEdge web interface or through the CLI:
-   ```
-   $ onetemplate instantiate SlurmController
-   ```
+2. (*Optional*.) Adjust the Flow and VM templates. Common changes are Worker CPU and memory, NUMA pinning on pinned hosts, and GPU PCI devices.
 
-4. Access your new SlurmController instance via SSH. After accessing it, its configuration state will be shown in the terminal. Once all configurations finished, you should see the following message "All set and ready to serve 8)".
-
-5. Get the controller Munge key with:
-   ```
-   onevm show <VM-ID> | grep MUNGE
+   ```shell
+   $ oneflow-template update 64
+   $ onetemplate update 62
+   $ onetemplate update 63
    ```
 
-This key is critical as it must be shared between all cluster nodes and is used to sign and verify communications.
+   To run GPU jobs, attach a GPU PCI device or GPU PCI profile to the Worker VM template. For example, an NVIDIA H100 PCIe request:
 
-The user can proceed now to deploy an arbitrary number of Slurm Workers:
-1. Download the Slurm Worker appliance from the OpenNebula Marketplace. This will download the VM template and VM disk image.
+   ```text
+   PCI = [
+     VENDOR = "10de",
+     DEVICE = "2331",
+     CLASS  = "0302" ]
    ```
-   $ onemarketapp export 'Service SlurmWorker' SlurmWorker --datastore default
+
+   The exact GPU device ID and available PCI profile names are deployment-specific.
+
+3. Instantiate the Flow service:
+
+   ```shell
+   $ oneflow-template instantiate 'Service OneSlurm'
+   There are some networks that require user input. Use the string <<EDITOR>> to launch an editor (e.g. for multi-line inputs)
+     * (Service) Service
+       TYPE Existing(1), Create(2), Reserve(3). 
+   1
+       VN ID. 
+   0
+     * (ONEAPP_LDAP_ENABLE) Enable controller local LDAP server
+       Press enter for default (NO). 
+     * (ONEAPP_LDAP_DOMAIN) LDAP domain (base DN derived from it)
+       Press enter for default (slurm.local). 
+     * (ONEAPP_LDAP_ADMIN_USER) LDAP admin user
+       
+     * (ONEAPP_LDAP_ADMIN_PASSWORD) LDAP admin password
+       Password: 
+     * (ONEAPP_LDAP_URL) External LDAP URL (used only when local LDAP is disabled)
+       
+     * (ONEAPP_LDAP_BIND_USER) LDAP bind user (optional)
+       
+     * (ONEAPP_LDAP_BIND_PASSWORD) LDAP bind password (optional)
+       Password: 
+   ID: 71
    ```
-2. Adjust the new SlurmWorker VM template as desired (i.e. CPU, memory, disk size, vNet attachment).
-3. Instantiate the SlurmWorker VM template via the OpenNebula FireEdge web interface:
-  - Set the number of instances to the ammount of worker nodes that will be instantiated
-  - Click "Next"
-  - The user will be prompted for 2 appliance parameters:
-    - **Slurm Controller IP address**. Make sure the new worker node has IP visibility towards the Slurm Controller.
-    - **Slurm Controller Munge key** (base64). This is the key thet the Slurm Controller exposes via OneGate, obtained on the last step of the deployment of the Slurm Controller.
 
+   Answer the prompts to select the OpenNebula virtual network for `Service` (existing VNet ID in the example) and to configure LDAP if needed. Accept the defaults to leave local LDAP disabled. OneFlow attaches the selected network to the Controller and Worker roles. With `ready_status_gate` enabled, OneFlow deploys the Worker only after the Controller reports ready.
 
-Once the Slurm workers have been instantiated and after a few minutes, those will be automatically added to the Slurm cluster. This addition can be checked by running the following command on the Slurm Controller node:
+4. Wait until the service reaches `RUNNING`:
+
+   ```shell
+   $ oneflow list
+     ID USER     GROUP    NAME                  STARTTIME STAT
+     71 oneadmin oneadmin Service OneSlurm  08/03 09:18:32 RUNNING
+   ```
+
+   ```shell
+   $ onevm list -f NAME~'service_71' -l NAME,STAT
+   NAME                         STAT
+   controller_0_(service_71)    runn
+   worker_0_(service_71)        runn
+   ```
+
+During Controller configuration, the appliance:
+
+- Sets its hostname to `slurm-one-controller`.
+- Generates and verifies the Munge key.
+- Starts `slurmctld`.
+- Publishes `READY=YES` and `SLURM_MUNGE_KEY` through OneGate.
+- Publishes LDAP metadata when LDAP is enabled.
+
+Worker VMs then discover the Controller through OneGate. Each Worker:
+
+- Waits until the Controller has published `READY=YES`.
+- Reads the Controller network address and `SLURM_MUNGE_KEY` from OneGate.
+- Maps the Controller IP to `slurm-one-controller` in `/etc/hosts`.
+- Verifies connectivity to the Controller on TCP port `6817`.
+- Installs the Munge key and starts `slurmd` in configless mode.
+- Publishes its `SLURM_NODENAME` through OneGate for lifecycle reconciliation.
+
+Once the Workers are configured, check the registered nodes from the Slurm Controller:
+
+```shell
+$ scontrol show nodes
 ```
-scontrol show nodes
+
+To add more capacity later, scale the Worker role:
+
+```shell
+$ oneflow scale <service_id> worker <cardinality>
 ```
 
+New Workers follow the same automatic discovery and registration flow.
+
+For GPU clusters, check that Slurm sees the GPU resource from the Controller:
+
+```shell
+$ scontrol show nodes
+$ srun -N1 -n1 --gres=gpu:1 nvidia-smi -L
+```
 
 Next: [Slurm Features and usage](slurm_feature)
