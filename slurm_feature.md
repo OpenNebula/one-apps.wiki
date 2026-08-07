@@ -93,6 +93,50 @@ Validate GPU scheduling from the Controller with:
 srun -N1 -n1 --gres=gpu:1 nvidia-smi -L
 ```
 
+## InfiniBand and MPI Support
+
+The Slurm Worker image includes the RDMA userspace stack, NVIDIA UCX from the Canonical DOCA PPA, Open MPI runtime packages, and the Slurm PMIx plugins needed for MPI jobs. The Controller image includes Open MPI development packages so users can compile MPI programs on the login/controller node and run them on Workers.
+
+InfiniBand configuration is disabled by default at deployment time. Enable it only for clusters whose Worker VMs have a passthrough InfiniBand HCA and whose fabric already has a subnet manager.
+
+Service inputs:
+
+| Parameter | Default | Description |
+| --------- | ------- | ----------- |
+| `ONEAPP_SLURM_INFINIBAND_ENABLE` | `NO` | Enables IPoIB configuration on Workers and adds `MpiDefault=pmix` plus `PropagateResourceLimitsExcept=MEMLOCK` to the Controller `slurm.conf`. |
+| `ONEAPP_SLURM_IPOIB_SUBNET` | empty | IPv4 IPoIB subnet used when InfiniBand is enabled, for example `10.20.0.0/24`. |
+
+When enabled, each Worker derives its IPoIB address from the supplied subnet and its Ethernet address. The subnet prefix determines how many octets are copied from Ethernet:
+
+| IPoIB subnet | Worker Ethernet IP | Worker IPoIB address |
+| ------------ | ------------------ | -------------------- |
+| `10.20.0.0/24` | `172.16.0.11` | `10.20.0.11/24` |
+| `10.20.0.0/16` | `172.16.5.42` | `10.20.5.42/16` |
+| `10.0.0.0/8` | `172.16.5.42` | `10.16.5.42/8` |
+
+Only `/8`, `/16`, and `/24` prefixes are supported. Make sure the copied Ethernet octets are unique across Workers, otherwise two Workers can derive the same IPoIB address.
+
+The Slurm control path remains on the regular Ethernet network: Controller discovery, Munge, LDAP, and `slurmd` registration do not use IPoIB. MPI and RDMA traffic can use the IPoIB/verbs path when jobs request it.
+
+For Slurm-launched MPI jobs, the Controller sets `MpiDefault=pmix` when InfiniBand is enabled, so `srun` and `sbatch` can use PMIx without adding `--mpi=pmix` to every job.
+
+Basic validation from a Worker:
+
+```bash
+ibstat
+ibv_devinfo
+ip addr show ib0
+ucx_info -d | grep mlx5
+```
+
+Basic validation from the Controller:
+
+```bash
+mpicc --version
+srun -N2 hostname
+scontrol show config | grep -E 'MpiDefault|PropagateResourceLimitsExcept'
+```
+
 ## Cluster Management Commands
 
 Access the Slurm Controller VM.

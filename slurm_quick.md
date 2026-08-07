@@ -26,7 +26,7 @@ Workers must also be able to reach the Controller on TCP port `6817`, which is u
        ID: 64
    ```
 
-2. (*Optional*.) Adjust the Flow and VM templates. Common changes are Worker CPU and memory, NUMA pinning on pinned hosts, and GPU PCI devices.
+2. (*Optional*.) Adjust the Flow and VM templates. Common changes are Worker CPU and memory, NUMA pinning on pinned hosts, GPU PCI devices, and InfiniBand PCI devices.
 
    ```shell
    $ oneflow-template update 64
@@ -44,6 +44,8 @@ Workers must also be able to reach the Controller on TCP port `6817`, which is u
    ```
 
    The exact GPU device ID and available PCI profile names are deployment-specific.
+
+   To run MPI/RDMA jobs over InfiniBand, attach an InfiniBand HCA or PCI profile to the Worker VM template. The InfiniBand fabric and subnet manager must already be configured outside the appliance.
 
 3. Instantiate the Flow service:
 
@@ -69,10 +71,14 @@ Workers must also be able to reach the Controller on TCP port `6817`, which is u
        
      * (ONEAPP_LDAP_BIND_PASSWORD) LDAP bind password (optional)
        Password: 
+     * (ONEAPP_SLURM_INFINIBAND_ENABLE) Enable InfiniBand on workers
+       Press enter for default (NO). 
+     * (ONEAPP_SLURM_IPOIB_SUBNET) IPoIB subnet (required when InfiniBand is enabled)
+       
    ID: 71
    ```
 
-   Answer the prompts to select the OpenNebula virtual network for `Service` (existing VNet ID in the example) and to configure LDAP if needed. Accept the defaults to leave local LDAP disabled. OneFlow attaches the selected network to the Controller and Worker roles. With `ready_status_gate` enabled, OneFlow deploys the Worker only after the Controller reports ready.
+   Answer the prompts to select the OpenNebula virtual network for `Service` (existing VNet ID in the example) and to configure LDAP if needed. Accept the defaults to leave local LDAP and InfiniBand disabled. To enable InfiniBand, set `ONEAPP_SLURM_INFINIBAND_ENABLE=YES` and provide an IPoIB subnet such as `10.20.0.0/24`. OneFlow attaches the selected network to the Controller and Worker roles. With `ready_status_gate` enabled, OneFlow deploys the Worker only after the Controller reports ready.
 
 4. Wait until the service reaches `RUNNING`:
 
@@ -125,6 +131,24 @@ For GPU clusters, check that Slurm sees the GPU resource from the Controller:
 ```shell
 $ scontrol show nodes
 $ srun -N1 -n1 --gres=gpu:1 nvidia-smi -L
+```
+
+For InfiniBand clusters, verify the IPoIB interface on each Worker and MPI configuration from the Controller:
+
+```shell
+$ ip addr show ib0
+$ ibstat
+```
+
+```shell
+$ scontrol show config | grep -E 'MpiDefault|PropagateResourceLimitsExcept'
+```
+
+Compile MPI programs on the Controller with `mpicc` and launch them with `srun`. When InfiniBand is enabled, the Controller already sets `MpiDefault=pmix`, so Slurm-launched jobs use PMIx (and can take the InfiniBand path) without extra MPI flags:
+
+```shell
+$ mpicc mpi_program.c -o mpi_program
+$ srun -N2 ./mpi_program
 ```
 
 Next: [Slurm Features and usage](slurm_feature)
