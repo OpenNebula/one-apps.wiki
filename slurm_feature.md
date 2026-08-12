@@ -74,6 +74,48 @@ Service input parameters include:
 | `ONEAPP_LDAP_BIND_USER` |  | Optional LDAP bind user name or DN. |
 | `ONEAPP_LDAP_BIND_PASSWORD` |  | Optional LDAP bind password. |
 
+When local LDAP is enabled, the Controller creates the LDAP base DN plus `ou=People` and `ou=Groups`. Add POSIX users and groups under those organizational units, then verify identity resolution through SSSD:
+
+```bash
+getent passwd <user>
+getent group <group>
+srun -N1 -n1 getent passwd <user>
+```
+
+For NFS-backed home directories, create the user's home directory on `/home` after the LDAP user exists and set ownership to the LDAP UID/GID. For scratch workloads, create a user-owned directory under `/scratch`, for example `/scratch/<user>`.
+
+## NFS Shared Storage
+
+The Controller and Worker images include the NFS client packages needed to mount shared home and scratch exports. During network contextualization, the `net-12-mount-nfs` script reads the NFS service inputs and mounts:
+
+- `ONEAPP_SLURM_NFS_HOME` at `/home`
+- `ONEAPP_SLURM_NFS_SCRATCH` at `/scratch`
+
+The values must use `host:/export` format. Empty values skip the mount. The default mount options are `sec=sys,_netdev`, and the filesystem type is `nfs4`. The script adds an idempotent `/etc/fstab` entry after a successful mount.
+
+Service inputs:
+
+| Parameter | Default | Description |
+| --------- | ------- | ----------- |
+| `ONEAPP_SLURM_NFS_HOME` | empty | Optional NFS export mounted at `/home`, for example `10.125.0.1:/srv/nfs/slurm/home`. |
+| `ONEAPP_SLURM_NFS_SCRATCH` | empty | Optional NFS export mounted at `/scratch`, for example `10.125.0.1:/srv/nfs/slurm/scratch`. |
+
+The NFS server and exports must be prepared outside the appliance and reachable from both Controller and Worker VMs. Do not attach another filesystem at `/home` or `/scratch` when the corresponding NFS input is set.
+
+Validate NFS mounts from the Controller:
+
+```bash
+findmnt /home
+findmnt /scratch
+```
+
+Validate from a Worker through Slurm:
+
+```bash
+srun -N1 -n1 findmnt /home
+srun -N1 -n1 findmnt /scratch
+```
+
 ## GPU Support
 
 The Slurm Worker image ships with NVIDIA driver packages. The Marketplace Worker VM template does not automatically select a GPU. To run GPU jobs, attach a GPU PCI device or GPU PCI profile to the Worker VM template before instantiating or scaling the service. For an NVIDIA H100 PCIe device, a generic PCI request can look like:

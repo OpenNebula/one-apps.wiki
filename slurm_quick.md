@@ -26,7 +26,7 @@ Workers must also be able to reach the Controller on TCP port `6817`, which is u
        ID: 64
    ```
 
-2. (*Optional*.) Adjust the Flow and VM templates. Common changes are Worker CPU and memory, NUMA pinning on pinned hosts, GPU PCI devices, and InfiniBand PCI devices.
+2. (*Optional*.) Adjust the Flow and VM templates. Common changes are Worker CPU and memory, NUMA pinning on pinned hosts, GPU PCI devices, InfiniBand PCI devices, and shared NFS home or scratch exports.
 
    ```shell
    $ oneflow-template update 64
@@ -46,6 +46,8 @@ Workers must also be able to reach the Controller on TCP port `6817`, which is u
    The exact GPU device ID and available PCI profile names are deployment-specific.
 
    To run MPI/RDMA jobs over InfiniBand, attach an InfiniBand HCA or PCI profile to the Worker VM template. The InfiniBand fabric and subnet manager must already be configured outside the appliance.
+
+   To use shared in-guest storage, prepare NFS exports that are reachable from the Controller and Worker VMs. The service can mount one export at `/home` and one export at `/scratch`.
 
 3. Instantiate the Flow service:
 
@@ -75,10 +77,14 @@ Workers must also be able to reach the Controller on TCP port `6817`, which is u
        Press enter for default (NO). 
      * (ONEAPP_SLURM_IPOIB_SUBNET) IPoIB subnet (required when InfiniBand is enabled)
        
+     * (ONEAPP_SLURM_NFS_HOME) NFS export for /home (host:/export)
+
+     * (ONEAPP_SLURM_NFS_SCRATCH) NFS export for /scratch (host:/export)
+
    ID: 71
    ```
 
-   Answer the prompts to select the OpenNebula virtual network for `Service` (existing VNet ID in the example) and to configure LDAP if needed. Accept the defaults to leave local LDAP and InfiniBand disabled. To enable InfiniBand, set `ONEAPP_SLURM_INFINIBAND_ENABLE=YES` and provide an IPoIB subnet such as `10.20.0.0/24`. OneFlow attaches the selected network to the Controller and Worker roles. With `ready_status_gate` enabled, OneFlow deploys the Worker only after the Controller reports ready.
+   Answer the prompts to select the OpenNebula virtual network for `Service` (existing VNet ID in the example) and to configure LDAP if needed. Accept the defaults to leave local LDAP, InfiniBand, and NFS mounts disabled. To enable InfiniBand, set `ONEAPP_SLURM_INFINIBAND_ENABLE=YES` and provide an IPoIB subnet such as `10.20.0.0/24`. To mount shared storage, set `ONEAPP_SLURM_NFS_HOME` and/or `ONEAPP_SLURM_NFS_SCRATCH` to NFS exports such as `10.125.0.1:/srv/nfs/slurm/home` and `10.125.0.1:/srv/nfs/slurm/scratch`. OneFlow attaches the selected network to the Controller and Worker roles. With `ready_status_gate` enabled, OneFlow deploys the Worker only after the Controller reports ready.
 
 4. Wait until the service reaches `RUNNING`:
 
@@ -100,6 +106,7 @@ During Controller configuration, the appliance:
 - Sets its hostname to `slurm-one-controller`.
 - Generates and verifies the Munge key.
 - Starts `slurmctld`.
+- Mounts configured NFS exports at `/home` and/or `/scratch`.
 - Publishes `READY=YES` and `SLURM_MUNGE_KEY` through OneGate.
 - Publishes LDAP metadata when LDAP is enabled.
 
@@ -109,6 +116,7 @@ Worker VMs then discover the Controller through OneGate. Each Worker:
 - Reads the Controller network address and `SLURM_MUNGE_KEY` from OneGate.
 - Maps the Controller IP to `slurm-one-controller` in `/etc/hosts`.
 - Verifies connectivity to the Controller on TCP port `6817`.
+- Mounts configured NFS exports at `/home` and/or `/scratch`.
 - Installs the Munge key and starts `slurmd` in configless mode.
 - Publishes its `SLURM_NODENAME` through OneGate for lifecycle reconciliation.
 
@@ -142,6 +150,15 @@ $ ibstat
 
 ```shell
 $ scontrol show config | grep -E 'MpiDefault|PropagateResourceLimitsExcept'
+```
+
+For NFS-backed home or scratch storage, verify the mounts from the Controller and from at least one Worker:
+
+```shell
+$ findmnt /home
+$ findmnt /scratch
+$ srun -N1 -n1 findmnt /home
+$ srun -N1 -n1 findmnt /scratch
 ```
 
 Compile MPI programs on the Controller with `mpicc` and launch them with `srun`. When InfiniBand is enabled, the Controller already sets `MpiDefault=pmix`, so Slurm-launched jobs use PMIx (and can take the InfiniBand path) without extra MPI flags:

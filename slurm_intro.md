@@ -13,6 +13,8 @@ The following are required to instantiate a Slurm cluster with the OneSlurm appl
 * OneGate enabled and reachable from the Slurm Controller and Slurm Worker VMs
 * A virtual network available to select as the `Service` network at instantiation
 
+Optional shared home and scratch storage can be mounted from NFS exports. When used, the NFS server must be reachable from the Controller and Worker VMs, and the exports must use the `host:/export` format accepted by the `ONEAPP_SLURM_NFS_HOME` and `ONEAPP_SLURM_NFS_SCRATCH` service inputs.
+
 Marketplace Controller and Worker templates ship with the following defaults, which cover the Slurm processes (`slurmctld` and `slurmd`). Size the VM templates according to your workloads.
 
 * Slurm Controller
