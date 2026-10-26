@@ -15,6 +15,7 @@ The VR brings a comprehensive set of features:
 - [DNS](vr_dns), a DNS recursor to provide DNS to isolated virtual networks.
 - [DHCP4](vr_dhcp4), a DHCP server implementation in case the usual contextualization doesn't work for your scenario.
 - [WireGuard](vr_wg), a simple and lightweight VPN server to securely connect to OpenNebula virtual networks.
+- [GRE Tunnels](vr_gre), to route traffic from selected source networks through a remote IPv4 router.
 
 # Release Notes
 

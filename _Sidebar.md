@@ -45,6 +45,7 @@
     * [DHCP4](vr_dhcp4)
     * [Keepalived: Failover](vr_keepalive)
     * [Wireguard VPN](vr_wg)
+    * [GRE Tunnels](vr_gre)
   * [Glossary](vr_glossary)
 * WordPress
   * [Overview & Release Notes](wp_intro)

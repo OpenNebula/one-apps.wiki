@@ -69,6 +69,7 @@ The table below lists the OpenRC services and the VR features they implement:
 | `one-dns`      | `daemon`  | `manual`  | `/run/one-context/one_env` | `/etc/unbound/` (dir)             | `/var/log/one-appliance/one-dns.log`      |
 |                |           |           |                            |                                   |                                           |
 | `one-dhcp4v2`  | `daemon`  | `manual`  | `/run/one-context/one_env` | `/etc/one-appliance/service.d/VRouter/DHCP4v2/coredhcp-onelease/onelease-config.yml` | `/var/log/one-appliance/one-dhcp4v2.log`    |
+| `one-gre` | `oneshot` | `manual` | `/run/one-context/one_env` | Tunnel interface and routing table `10000` | `/var/log/one-appliance/one-gre.log` |
 
 > [!NOTE]
 > Services prefixed with `one-` have been designed to automatically manage their counterparts (if present), so for example stopping `one-haproxy` automatically stops the `haproxy` service as well, etc.
