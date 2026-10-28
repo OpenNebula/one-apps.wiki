@@ -57,6 +57,7 @@ The table below lists the OpenRC services and the VR features they implement:
 | `one-lvs`      | `daemon`  | `manual`  | `/run/one-context/one_env` | `/etc/keepalived/conf.d/lvs.conf` | `/var/log/one-appliance/one-lvs.log`      |
 |                |           |           |                            |                                   |                                           |
 | `one-router4`  | `oneshot` | `manual`  | `/run/one-context/one_env` | `/etc/sysctl.d/98-Router4.conf`   | `/var/log/one-appliance/one-router4.log`  |
+| `one-mgmt-vrf` | `oneshot` | `default` | `/run/one-context/one_env` | `/etc/sysctl.d/97-MgmtVRF.conf`, VRF `mgmt` and routing table `1000` | `/var/log/one-appliance/one-mgmt-vrf.log` |
 |                |           |           |                            |                                   |                                           |
 | `iptables`     | `oneshot` | `manual`  | `/etc/iptables/` (dir)     | `/etc/iptables/` (dir)            | `/var/log/messages`                       |
 | `one-nat4`     | `oneshot` | `manual`  | `/run/one-context/one_env` | (iptables -t nat)                 | `/var/log/one-appliance/one-nat4.log`     |
