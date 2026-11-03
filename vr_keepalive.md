@@ -58,6 +58,7 @@ When the Virtual Router instances are created, OpenNebula will automatically set
 | `VROUTER_KEEPALIVED_ID`       | ID used as **virtual_router_id** (`1-255`)     |
 | `VROUTER_KEEPALIVED_PASSWORD` | Global VR password (`max 8 characters`)        |
 | `ETHx_VROUTER_IP`             | "floating IP" attached (if requested) for ethX |
+| `ETHx_VROUTER_IP6`            | IPv6 floating address attached (if requested) for ethX |
 | `ETHx_VROUTER_MANAGEMENT`     | Set ethX a management interface (`YES/NO`)     |
 
 
@@ -84,3 +85,18 @@ All module configuration attributes are set from the virtual router definition, 
 | `ONEAPP_VNF_KEEPALIVED_ETHx_VRID`     | ONEAPP_VNF_KEEPALIVED_VRID     | ID used as **virtual_router_id** for ethX (`1-255`) |
 | `ONEAPP_VNF_KEEPALIVED_ETHx_SKIP`     | `NO`                           | Exclude `ETHx` from VRRP traffic                    |
 | `ONEAPP_VNF_KEEPALIVED_ETHx_INTERVAL` | ONEAPP_VNF_KEEPALIVED_INTERVAL | Advertising interval for ethX (`seconds`)           |
+
+## IPv6 Floating Addresses
+
+When a Virtual Router NIC has an IPv6 floating address, OpenNebula passes it to the VM as `ETHx_VROUTER_IP6`. Keepalived configures IPv6 VRRP for that address alongside IPv4 VRRP. Both instances use the same VRID and belong to the same sync group, so the IPv4 and IPv6 floating addresses move together during failover. The existing per-interface Keepalived settings, including priority and advertising interval, apply to both address families.
+
+The IPv6 floating address is configured with `preferred_lft 0`. It remains assigned and usable as the gateway address, but Linux does not select it as the source address for connections initiated by the Virtual Router itself. This does not prevent VMs from using it as their IPv6 default gateway.
+
+Check the active and backup instances with:
+
+```shell
+ip -6 addr show dev eth1
+grep -E 'ETH[0-9]+_6|virtual_router_id|preferred_lft' /etc/keepalived/conf.d/vrrp.conf
+```
+
+On the active instance the floating IPv6 address should be present; on the backup it should be absent. For IPv6 forwarding between networks, also enable [Router6](vr_router6).

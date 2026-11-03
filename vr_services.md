@@ -58,6 +58,8 @@ The table below lists the OpenRC services and the VR features they implement:
 |                |           |           |                            |                                   |                                           |
 | `one-router4`  | `oneshot` | `manual`  | `/run/one-context/one_env` | `/etc/sysctl.d/98-Router4.conf`   | `/var/log/one-appliance/one-router4.log`  |
 |                |           |           |                            |                                   |                                           |
+| `one-router6`  | `oneshot` | `manual`  | `/run/one-context/one_env` | `/etc/sysctl.d/98-Router6.conf`   | `/var/log/one-appliance/one-router6.log`  |
+|                |           |           |                            |                                   |                                           |
 | `iptables`     | `oneshot` | `manual`  | `/etc/iptables/` (dir)     | `/etc/iptables/` (dir)            | `/var/log/messages`                       |
 | `one-nat4`     | `oneshot` | `manual`  | `/run/one-context/one_env` | (iptables -t nat)                 | `/var/log/one-appliance/one-nat4.log`     |
 | `one-sdnat4`   | `daemon`  | `manual`  | `/run/one-context/one_env` | (iptables -t nat)                 | `/var/log/one-appliance/one-sdnat4.log`   |
