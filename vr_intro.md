@@ -8,6 +8,8 @@ The VR brings a comprehensive set of features:
 
 - [Keepalive Failover](vr_keepalive), High-Availability for the Service Virtual Router itself.
 - [Router4](vr_router4), to fine-control routing between your virtual networks.
+- [Router6](vr_router6), to enable IPv6 forwarding between your virtual networks.
+- [Management VRF](vr_mgmt_vrf), to separate management routing from the interfaces used for VM traffic.
 - [NAT4](vr_nat4), which allows your private virtual networks to reach the Internet.
 - [HAProxy Load Balancer](vr_balancing), a robust layer4 (TCP) reverse-proxy/load-balancing solution.
 - [Keepalive LVS Load Balancer](vr_balancing), so-called layer4 switching, a high-performance load-balancing solution.
@@ -15,6 +17,7 @@ The VR brings a comprehensive set of features:
 - [DNS](vr_dns), a DNS recursor to provide DNS to isolated virtual networks.
 - [DHCP4](vr_dhcp4), a DHCP server implementation in case the usual contextualization doesn't work for your scenario.
 - [WireGuard](vr_wg), a simple and lightweight VPN server to securely connect to OpenNebula virtual networks.
+- [GRE Tunnels](vr_gre), to route traffic from selected source networks through a remote IPv4 router.
 
 # Release Notes
 

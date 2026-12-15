@@ -53,6 +53,15 @@ $ onevnet show private -j | jq -r .VNET.TEMPLATE.DNS
 | `ONEAPP_VNF_DNS_TCP_DISABLED`     | `NO`     | Enable/Disable service over TCP (`YES/NO`)                                       |
 | `ONEAPP_VNF_DNS_UDP_DISABLED`     | `NO`     | Enable/Disable service over UDP (`YES/NO`)                                       |
 | `ONEAPP_VNF_DNS_CLUSTER_DOMAIN`   | `vr`     | Expose `ipX.ethY.vr`, `vipX.ethY.vr` and `epX.ethY.vr` DNS **local-zone** names  |
+| `ONEAPP_VNF_DNS_IPV6_UPSTREAM_DISABLED` | `NO`     | Disable IPv6 for upstream DNS queries (`YES/NO`)                           |
+
+## IPv6
+
+When IPv6 addresses are configured on the selected NICs, Unbound listens on those addresses, including IPv6 floating addresses. The floating addresses have local AAAA records in the configured cluster domain. For example, with the default domain `vr`, `vip-ip6.eth1.vr` and `ep-ip6.eth1.vr` resolve to the IPv6 floating address on `eth1`.
+
+IPv6 DNS clients can use the IPv6 address of the Virtual Router as their DNS server. This only provides IPv6 connectivity to the DNS service; it does not by itself enable IPv6 routing for other traffic. Enable [Router6](vr_router6) separately when the Virtual Router must forward IPv6 packets.
+
+Unbound enables IPv6 upstream queries when IPv6 upstreams are enabled and the Virtual Router has an IPv6 default route when DNS configuration is generated. Set `ONEAPP_VNF_DNS_IPV6_UPSTREAM_DISABLED` to `YES` to disable upstream IPv6. If there is no IPv6 default route, Unbound can still answer local records and serve clients over IPv6, while recursive upstream queries use IPv4. An explicitly configured IPv6 forwarder in `ONEAPP_VNF_DNS_NAMESERVERS` is still used when root-server recursion is disabled. The default-route check runs during DNS configuration; after changing IPv6 routes, recontextualize the Virtual Router or restart `one-dns` so it can regenerate its configuration.
 
 ## IP / VIP / EP Local-Zone Domain Names
 

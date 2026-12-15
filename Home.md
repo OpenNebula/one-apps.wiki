@@ -51,6 +51,8 @@ The OneApps project gives you the possibility of easily building your own custom
   * [OpenRC Services](vr_services)
   * Virtual Router Modules
     * [Router4](vr_router4)
+    * [Router6](vr_router6)
+    * [Management VRF](vr_mgmt_vrf)
     * [NAT4](vr_nat4)
     * [SDNAT4](vr_sdnat4)
     * [Load Balancing](vr_balancing)
@@ -58,6 +60,7 @@ The OneApps project gives you the possibility of easily building your own custom
     * [DHCP4](vr_dhcp4)
     * [Keepalived: Failover](vr_keepalive)
     * [Wireguard VPN](vr_wg)
+    * [GRE Tunnels](vr_gre)
   * [Glossary](vr_glossary)
 * WordPress
   * [Overview & Release Notes](wp_intro)
