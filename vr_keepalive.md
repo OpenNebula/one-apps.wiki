@@ -90,7 +90,7 @@ All module configuration attributes are set from the virtual router definition, 
 
 When a Virtual Router NIC has an IPv6 floating address, OpenNebula passes it to the VM as `ETHx_VROUTER_IP6`. Keepalived configures IPv6 VRRP for that address alongside IPv4 VRRP. Both instances use the same VRID and belong to the same sync group, so the IPv4 and IPv6 floating addresses move together during failover. The existing per-interface Keepalived settings, including priority and advertising interval, apply to both address families.
 
-The IPv6 floating address is configured with `preferred_lft 0`. It remains assigned and usable as the gateway address, but Linux does not select it as the source address for connections initiated by the Virtual Router itself. This does not prevent VMs from using it as their IPv6 default gateway.
+The IPv6 floating address is configured with `preferred_lft 0`. VMs can still use it as their IPv6 default gateway. For connections initiated by the Virtual Router, Linux prefers another suitable source address when one is available.
 
 Check the active and backup instances with:
 

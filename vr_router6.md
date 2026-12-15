@@ -20,7 +20,7 @@ CONTEXT = [
 
 IPv4 forwarding remains controlled separately by [Router4](vr_router4).
 
-When enabled, Router6 sets `net.ipv6.conf.all.forwarding = 1` and writes `/etc/sysctl.d/98-Router6.conf`. It also sets `accept_ra = 2` on the Virtual Router NICs so they can accept Router Advertisements while forwarding is enabled. NICs marked as management receive a per-interface `forwarding = 0` setting.
+Router6 writes its settings to `/etc/sysctl.d/98-Router6.conf`. When enabled with at least one non-management NIC, it sets `net.ipv6.conf.all.forwarding = 1` and `accept_ra = 2` on all detected NICs so they can accept Router Advertisements. It sets `forwarding = 0` on each management NIC. If all NICs are marked as management, global IPv6 forwarding stays disabled.
 
 IPv6 forwarding uses the Linux global forwarding switch; Router6 has no per-interface list like Router4. Enabling it allows forwarding between the Virtual Router's routed NICs. The appliance does not add firewall rules to restrict this traffic.
 
@@ -42,6 +42,6 @@ sysctl net.ipv6.conf.all.forwarding
 ip -6 route show
 ```
 
-When enabled, the service should be started and `net.ipv6.conf.all.forwarding` should be `1`. Check that the required IPv6 routes exist on the Virtual Router and on the communicating VMs. To verify transit, send traffic from a VM on one network to a destination on another network through the Virtual Router; pinging the Virtual Router's own address does not test forwarding.
+With Router6 enabled, the service should report `started`. Expect `net.ipv6.conf.all.forwarding` to be `1` when at least one detected NIC is a non-management NIC, or `0` when all NICs are marked as management. Check that the required IPv6 routes exist on the Virtual Router and on the communicating VMs. To verify transit, send traffic from a VM on one network to a destination on another network through the Virtual Router; pinging the Virtual Router's own address does not test forwarding.
 
 For high availability, see [IPv6 floating addresses](vr_keepalive#ipv6-floating-addresses). The DNS recursor can also listen and answer on IPv6; see [DNS](vr_dns#ipv6).
