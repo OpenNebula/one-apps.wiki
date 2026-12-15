@@ -69,18 +69,11 @@ $ ip route show table 1000 exact 198.51.100.123/32
 
 ### OneGate Connectivity
 
-For an IPv4 or IPv6 literal in `ONEGATE_ENDPOINT`, the module creates a destination policy rule with preference `100` that looks up the OneGate address in table `1000`.
+The VRouter uses a policy rule with priority `100` to look up locally initiated TCP traffic to the OneGate address and port in routing table `1000`. For example, with `ONEGATE_ENDPOINT="http://10.100.100.1:5030"`, the rule matches TCP traffic to `10.100.100.1` on destination port `5030`. SSH replies to a client at the same address follow their usual route.
 
-For example, `ONEGATE_ENDPOINT="http://10.100.100.1:5030"` produces:
+The endpoint can contain an IPv4 address, an IPv6 address, or a hostname. At service startup, the VRouter resolves a hostname through the management VRF first. If that lookup returns no addresses, it retries through the default VRF.
 
-```text
-100: from all to 10.100.100.1 lookup 1000
-```
-
-If table `1000` has no matching route, routing falls through to the main table. This is a routing lookup fallback, not a reachability check: an unreachable gateway in table `1000` does not trigger fallback to the service gateway.
-
-> [!NOTE]
-> An endpoint containing a hostname does not receive this policy rule. Other destinations, including DNS servers, do not receive rules from this module. Applications opening connections through the management network need an appropriate routing or VRF configuration.
+If the endpoint is directly connected in the main table and the management table offers only a default route, the VRouter keeps the directly connected route. When a policy rule is installed and table `1000` has no matching route, lookup continues in the main table. An unreachable gateway on a matching route does not trigger this fallback.
 
 ## Disabling Management VRF
 
@@ -115,10 +108,10 @@ ip rule show
 
 With the example configuration, table `1000` should contain the management default route through `10.10.0.1`, and the main table should contain the service default route through `172.20.0.1`.
 
-To check the selected route to the example OneGate address:
+To check which route a local TCP connection to the example OneGate endpoint would use, include its destination port in the lookup.
 
 ```shell
-ip route get 10.100.100.1
+ip route get 10.100.100.1 ipproto tcp dport 5030
 ```
 
 For IPv6, use `ip -6 route show table 1000` and `ip -6 rule show`.
