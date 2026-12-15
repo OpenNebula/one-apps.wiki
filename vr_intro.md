@@ -8,6 +8,7 @@ The VR brings a comprehensive set of features:
 
 - [Keepalive Failover](vr_keepalive), High-Availability for the Service Virtual Router itself.
 - [Router4](vr_router4), to fine-control routing between your virtual networks.
+- [Router6](vr_router6), to enable IPv6 forwarding between your virtual networks.
 - [Management VRF](vr_mgmt_vrf), to separate management routing from the interfaces used for VM traffic.
 - [NAT4](vr_nat4), which allows your private virtual networks to reach the Internet.
 - [HAProxy Load Balancer](vr_balancing), a robust layer4 (TCP) reverse-proxy/load-balancing solution.
